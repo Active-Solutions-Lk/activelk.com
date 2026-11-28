@@ -7,6 +7,7 @@ declare(strict_types=1);
 return [
     // Web Pages
     ['GET',  '/',                  'HomeController',       'index'],
+    ['GET',  '/about',             'AboutController',      'index'],
     ['GET',  '/solutions',         'SolutionController',   'index'],
     ['GET',  '/solutions/{slug}',  'SolutionController',   'show'],
     ['GET',  '/projects',          'ProjectController',    'index'],

@@ -31,7 +31,7 @@ return [
     // About / Services / Projects point to #contact for now: change them to your real pages.
     'nav' => [
         ['label' => 'Home', 'href' => '/', 'goto' => 0, 'icon' => 'home'],
-        ['label' => 'About', 'href' => '#contact'],
+        ['label' => 'About', 'href' => '/about'],
         ['label' => 'Services', 'href' => '#contact', 'children' => [
             ['label' => 'Consulting & design', 'href' => '#contact'],
             ['label' => 'Installation & integration', 'href' => '#contact'],
