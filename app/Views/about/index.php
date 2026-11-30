@@ -13,6 +13,7 @@ ob_start();
     grid-template-columns: 1.15fr 0.85fr;
     gap: 2rem;
     align-items: stretch;
+    margin-top: 2.5rem;
   }
   .vm-container {
     display: flex;
@@ -211,20 +212,40 @@ ob_start();
     overflow: hidden;
   }
   .brands-strip {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
+    overflow: hidden;
+    margin-top: 2.25rem;
+    padding: 0.5rem 0;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .brands-track {
+    display: flex;
+    width: max-content;
+    animation: brandMarqueeLTR 22s linear infinite;
+  }
+  .brands-strip:hover .brands-track {
+    animation-play-state: paused;
+  }
+  .brands-group {
+    display: flex;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  @keyframes brandMarqueeLTR {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
   }
   .brand-pill {
+    width: 190px;
+    flex-shrink: 0;
     background: rgba(197, 209, 227, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 14px;
-    padding: 0.9rem 1rem;
+    padding: 0.9rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 68px;
+    min-height: 70px;
     backdrop-filter: blur(8px);
     transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
   }
@@ -466,9 +487,6 @@ ob_start();
     .values-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .brands-strip {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
   @media (max-width: 640px) {
     .vm-container {
@@ -479,8 +497,7 @@ ob_start();
       transform: none;
     }
     .milestones-grid,
-    .values-grid,
-    .brands-strip {
+    .values-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -494,7 +511,7 @@ ob_start();
       <h1 class="text-[clamp(2.1rem,4vw,3.3rem)] font-bold mb-4 tracking-[-0.02em] leading-tight">
         Who We Are &amp; What We Do
       </h1>
-      <p class="text-navy-600 text-lg leading-relaxed">
+      <p class="text-navy-600 text-lg leading-relaxed ">
         We are your trusted IT solution provider assisting you in every technology requirement with industry-leading storage, networking, and security solutions.
       </p>
     </div>
@@ -572,11 +589,22 @@ ob_start();
       </p>
 
       <div class="brands-strip">
-        <div class="brand-pill"><img src="<?= asset('assets/img/brands/bdcom.png') ?>" alt="BDCOM"></div>
-        <div class="brand-pill"><img src="<?= asset('assets/img/brands/synology.png') ?>" alt="Synology"></div>
-        <div class="brand-pill"><img src="<?= asset('assets/img/brands/draytek.png') ?>" alt="DrayTek"></div>
-        <div class="brand-pill"><img src="<?= asset('assets/img/brands/acronis.png') ?>" alt="Acronis"></div>
-        <div class="brand-pill"><img src="<?= asset('assets/img/brands/gajshield.png') ?>" alt="GajShield"></div>
+        <div class="brands-track">
+          <div class="brands-group">
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/bdcom.png') ?>" alt="BDCOM"></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/synology.png') ?>" alt="Synology"></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/draytek.png') ?>" alt="DrayTek"></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/acronis.png') ?>" alt="Acronis"></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/gajshield.png') ?>" alt="GajShield"></div>
+          </div>
+          <div class="brands-group" aria-hidden="true">
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/bdcom.png') ?>" alt=""></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/synology.png') ?>" alt=""></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/draytek.png') ?>" alt=""></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/acronis.png') ?>" alt=""></div>
+            <div class="brand-pill"><img src="<?= asset('assets/img/brands/gajshield.png') ?>" alt=""></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
