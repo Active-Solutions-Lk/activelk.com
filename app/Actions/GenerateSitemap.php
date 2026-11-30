@@ -11,8 +11,8 @@ class GenerateSitemap {
         $baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
         $urls = [
             '/',
+            '/about',
             '/solutions',
-            '/projects',
             '/contact',
         ];
 

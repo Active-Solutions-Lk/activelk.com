@@ -41,7 +41,6 @@ return [
             ['label' => 'Switching (BDCOM)', 'goto' => 2],
             ['label' => 'Routing (DrayTek)', 'goto' => 3],
             ['label' => 'SYNALYZE log analytics', 'goto' => 4]]],
-        ['label' => 'Projects', 'href' => '#contact'],
         ['label' => 'Contact', 'href' => '#contact'],
     ],
     'sections' => [
