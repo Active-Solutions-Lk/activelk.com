@@ -36,11 +36,11 @@ return [
             ['label' => 'Consulting & design', 'href' => '#contact'],
             ['label' => 'Installation & integration', 'href' => '#contact'],
             ['label' => 'Support & maintenance', 'href' => '#contact']]],
-        ['label' => 'Solutions', 'href' => '/solutions', 'goto' => 1, 'children' => [
-            ['label' => 'Storage (Synology NAS)', 'goto' => 1],
-            ['label' => 'Switching (BDCOM)', 'goto' => 2],
-            ['label' => 'Routing (DrayTek)', 'goto' => 3],
-            ['label' => 'SYNALYZE log analytics', 'goto' => 4]]],
+        ['label' => 'Products', 'href' => '/products', 'goto' => 1, 'children' => [
+            ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology', 'goto' => 1],
+            ['label' => 'Switching (BDCOM)', 'href' => '/products?brand=bdcom', 'goto' => 2],
+            ['label' => 'Routing (DrayTek)', 'href' => '/products?brand=draytek', 'goto' => 3],
+            ['label' => 'Backup & Security (Acronis)', 'href' => '/products?brand=acronis', 'goto' => 4]]],
         ['label' => 'Contact', 'href' => '/contact'],
     ],
     'sections' => [

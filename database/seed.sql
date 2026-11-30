@@ -12,13 +12,6 @@ VALUES
   ('software', 'SYNALYZE', 'See every file event instantly', 'SYNALYZE turns NAS logs into real-time alerts and audit-ready reports.', 'bulb', 'left', 'light', 70, '[22, 24, 27.166, 27.166]', '[80, 200, 0]', 'Book a Demo', '#contact', 4, 1)
 ON DUPLICATE KEY UPDATE title=VALUES(title), body=VALUES(body);
 
--- Seed Projects
-INSERT INTO projects (slug, title, client, industry, summary, body, cover_img, tags, is_featured, is_active, published_at)
-VALUES
-  ('bank-datacenter-storage', 'High-Availability Synology NAS for Commercial Bank', 'National Commercial Bank', 'Finance', 'Multi-petabyte redundant backup and enterprise disaster recovery cluster implementation.', 'Detailed case study on how we engineered active-active redundant storage...', '', '["NAS", "Disaster Recovery", "Synology"]', 1, 1, '2026-01-15'),
-  ('university-campus-switching', 'Campus-Wide 10G BDCOM Switching Infrastructure', 'Metropolitan University', 'Education', 'High density core-distribution-access network connecting 15 faculties and research labs.', 'Deployment of 10G fiber backbone switches and PoE+ edge ports...', '', '["Switching", "10G", "BDCOM"]', 1, 1, '2026-02-10')
-ON DUPLICATE KEY UPDATE title=VALUES(title);
-
 -- Seed Site Settings
 INSERT INTO site_settings (`key`, `value`)
 VALUES
@@ -30,3 +23,10 @@ VALUES
   ('hero_badge', 'Value Added Distributor'),
   ('hero_tagline', 'Storage, networking and security solutions from the brands businesses trust.')
 ON DUPLICATE KEY UPDATE `value`=VALUES(`value`);
+
+-- Seed Default Admin User: admin / Admin@Active2026
+-- password_hash for 'Admin@Active2026'
+INSERT INTO admin_users (username, email, password_hash, full_name, role, is_active)
+VALUES
+  ('admin', 'admin@activelk.com', '$2y$10$LGOzQqfZGx2lf.wqTfZ7puHRO/YI7uR/8Ggu48JZVV4xz/vpdouIy', 'System Administrator', 'super_admin', 1)
+ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);

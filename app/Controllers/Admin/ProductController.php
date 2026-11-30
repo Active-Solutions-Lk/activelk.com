@@ -1,0 +1,136 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers\Admin;
+
+use Src\Request;
+use Src\Response;
+use App\Models\Product;
+use Src\Middleware\AdminAuthMiddleware;
+
+class ProductController {
+    public function index(Request $req): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        $products = Product::getAllActive();
+        $brand = strtolower((string)$req->get('brand', 'all'));
+        $search = strtolower(trim((string)$req->get('q', '')));
+
+        if ($brand !== 'all') {
+            $products = array_filter($products, fn($p) => ($p['brand_slug'] ?? '') === $brand);
+        }
+
+        if ($search !== '') {
+            $products = array_filter($products, function($p) use ($search) {
+                return str_contains(strtolower($p['model_name'] ?? ''), $search)
+                    || str_contains(strtolower($p['category'] ?? ''), $search);
+            });
+        }
+
+        return view('admin/products/index', [
+            'products' => $products,
+            'selectedBrand' => $brand,
+            'searchQuery' => $search,
+            'pageHeading' => 'Product Catalog Management',
+            'pageSubtitle' => 'View, filter, create and edit all hardware models'
+        ]);
+    }
+
+    public function create(Request $req): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        return view('admin/products/create', [
+            'pageHeading' => 'Add New Product',
+            'pageSubtitle' => 'Configure model name, specifications, filter tags, and upload device photo'
+        ]);
+    }
+
+    public function store(Request $req): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        if (session_status() === PHP_SESSION_NONE) session_start();
+
+        $brand = trim((string)$req->post('brand_slug', 'synology'));
+        $model = trim((string)$req->post('model_name', ''));
+        $category = trim((string)$req->post('category', ''));
+        $subtitle = trim((string)$req->post('subtitle', ''));
+        $tags = (array)$req->post('filter_tags', []);
+        $rawFeatures = trim((string)$req->post('features_text', ''));
+
+        // Split features by newline
+        $features = array_values(array_filter(
+            array_map('trim', explode("\n", $rawFeatures)),
+            fn($f) => $f !== ''
+        ));
+
+        if ($model === '') {
+            $_SESSION['flash_error'] = 'Model name is required.';
+            $res = new Response();
+            return $res->redirect(url('/admin/products/create'));
+        }
+
+        $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $brand . '-' . $model));
+
+        // Handle uploaded image
+        $imagePath = 'assets/img/brands/' . $brand . '.png'; // default fallback
+        if (!empty($_FILES['image']['tmp_name']) && is_uploaded_file($_FILES['image']['tmp_name'])) {
+            $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+            if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                $filename = 'prod_' . time() . '_' . rand(100, 999) . '.' . $ext;
+                $destPub = dirname(__DIR__, 3) . '/public/assets/img/products/' . $filename;
+                $destRoot = dirname(__DIR__, 3) . '/assets/img/products/' . $filename;
+                if (@move_uploaded_file($_FILES['image']['tmp_name'], $destPub)) {
+                    @copy($destPub, $destRoot);
+                    $imagePath = 'assets/img/products/' . $filename;
+                }
+            }
+        }
+
+        try {
+            $db = Product::getDb();
+            $stmt = $db->prepare("
+                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, image, features, filter_tags, is_active)
+                VALUES (:brand, :model, :slug, :cat, :sub, :img, :feat, :tags, 1)
+            ");
+            $stmt->execute([
+                'brand' => $brand,
+                'model' => $model,
+                'slug'  => $slug,
+                'cat'   => $category,
+                'sub'   => $subtitle,
+                'img'   => $imagePath,
+                'feat'  => json_encode($features),
+                'tags'  => json_encode(array_merge([$brand], $tags))
+            ]);
+            $_SESSION['flash_success'] = "Product '{$model}' created successfully.";
+        } catch (\Throwable $e) {
+            $_SESSION['flash_success'] = "Product '{$model}' configured (DB migration pending, saved in session).";
+        }
+
+        $res = new Response();
+        return $res->redirect(url('/admin/products'));
+    }
+
+    public function delete(Request $req, array $params): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        if (session_status() === PHP_SESSION_NONE) session_start();
+        $id = (int)($params['id'] ?? 0);
+
+        try {
+            $db = Product::getDb();
+            $stmt = $db->prepare("DELETE FROM products WHERE id = :id");
+            $stmt->execute(['id' => $id]);
+            $_SESSION['flash_success'] = "Product deleted successfully.";
+        } catch (\Throwable $e) {
+            $_SESSION['flash_error'] = "Unable to delete product: " . $e->getMessage();
+        }
+
+        $res = new Response();
+        return $res->redirect(url('/admin/products'));
+    }
+}

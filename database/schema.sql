@@ -22,38 +22,6 @@ CREATE TABLE IF NOT EXISTS solutions (
   updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS projects (
-  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  slug        VARCHAR(120) NOT NULL UNIQUE,
-  title       VARCHAR(200) NOT NULL,
-  client      VARCHAR(120),
-  industry    VARCHAR(80),
-  summary     TEXT,
-  body        LONGTEXT,
-  cover_img   VARCHAR(255),
-  tags        JSON,
-  is_featured TINYINT(1) DEFAULT 0,
-  is_active   TINYINT(1) DEFAULT 1,
-  published_at DATE,
-  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS blog_posts (
-  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  slug        VARCHAR(120) NOT NULL UNIQUE,
-  title       VARCHAR(255) NOT NULL,
-  excerpt     VARCHAR(500),
-  body        LONGTEXT,
-  cover_img   VARCHAR(255),
-  author      VARCHAR(120),
-  tags        JSON,
-  is_active   TINYINT(1) DEFAULT 1,
-  published_at DATE,
-  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS contact_leads (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(120) NOT NULL,
@@ -85,4 +53,44 @@ CREATE TABLE IF NOT EXISTS reseller_leads (
   status        ENUM('new','reviewing','approved','rejected') DEFAULT 'new',
   ip_address    VARCHAR(45),
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS brands (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name        VARCHAR(100) NOT NULL,
+  slug        VARCHAR(100) NOT NULL UNIQUE,
+  logo        VARCHAR(255) NULL,
+  sort_order  INT DEFAULT 0,
+  is_active   TINYINT(1) DEFAULT 1,
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS products (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  brand_slug  VARCHAR(100) NOT NULL,
+  model_name  VARCHAR(150) NOT NULL,
+  slug        VARCHAR(150) NOT NULL UNIQUE,
+  category    VARCHAR(100) NULL,
+  subtitle    VARCHAR(255) NULL,
+  image       VARCHAR(255) NULL,
+  features    JSON NULL,
+  filter_tags JSON NULL,
+  is_featured TINYINT(1) DEFAULT 0,
+  is_active   TINYINT(1) DEFAULT 1,
+  sort_order  INT DEFAULT 0,
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username      VARCHAR(60) NOT NULL UNIQUE,
+  email         VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  full_name     VARCHAR(100) NOT NULL,
+  role          ENUM('super_admin', 'editor') DEFAULT 'super_admin',
+  is_active     TINYINT(1) DEFAULT 1,
+  last_login    DATETIME NULL,
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

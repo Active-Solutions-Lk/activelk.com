@@ -12,7 +12,7 @@ class GenerateSitemap {
         $urls = [
             '/',
             '/about',
-            '/solutions',
+            '/products',
             '/contact',
         ];
 

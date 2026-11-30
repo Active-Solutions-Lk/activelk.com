@@ -8,12 +8,27 @@ return [
     // Web Pages
     ['GET',  '/',                  'HomeController',       'index'],
     ['GET',  '/about',             'AboutController',      'index'],
-    ['GET',  '/solutions',         'SolutionController',   'index'],
-    ['GET',  '/solutions/{slug}',  'SolutionController',   'show'],
+    ['GET',  '/products',          'ProductController',    'index'],
+    ['GET',  '/products/{slug}',   'ProductController',    'show'],
+    ['GET',  '/solutions',         'ProductController',    'index'],
+    ['GET',  '/solutions/{slug}',  'ProductController',    'show'],
     ['GET',  '/contact',           'ContactController',    'index'],
     ['POST', '/contact',           'ContactController',    'store'],
     ['GET',  '/reseller-register', 'ResellerController',   'index'],
     ['POST', '/reseller-register', 'ResellerController',   'store'],
+
+    // Admin Portal
+    ['GET',  '/admin/login',             'Admin\AuthController',      'showLogin'],
+    ['POST', '/admin/login',             'Admin\AuthController',      'login'],
+    ['POST', '/admin/logout',            'Admin\AuthController',      'logout'],
+    ['GET',  '/admin',                   'Admin\DashboardController', 'index'],
+    ['GET',  '/admin/products',          'Admin\ProductController',   'index'],
+    ['GET',  '/admin/products/create',   'Admin\ProductController',   'create'],
+    ['POST', '/admin/products/store',    'Admin\ProductController',   'store'],
+    ['POST', '/admin/products/{id}/delete', 'Admin\ProductController', 'delete'],
+    ['GET',  '/admin/leads',             'Admin\LeadController',      'index'],
+    ['GET',  '/admin/settings',          'Admin\SettingController',   'index'],
+    ['POST', '/admin/settings/update',   'Admin\SettingController',   'update'],
 
     // API endpoints
     ['GET',  '/api/v1/health',     'Api\HealthController',    'ping'],
