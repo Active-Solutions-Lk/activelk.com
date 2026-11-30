@@ -32,6 +32,32 @@ class Product extends Model {
         return static::getDefaultProducts();
     }
 
+    public static function findById(int $id): ?array {
+        try {
+            $db = static::getDb();
+            $stmt = $db->prepare("SELECT * FROM products WHERE id = :id LIMIT 1");
+            $stmt->execute(['id' => $id]);
+            $row = $stmt->fetch();
+            if ($row) {
+                if (isset($row['features']) && is_string($row['features'])) {
+                    $row['features'] = json_decode($row['features'], true);
+                }
+                if (isset($row['filter_tags']) && is_string($row['filter_tags'])) {
+                    $row['filter_tags'] = json_decode($row['filter_tags'], true);
+                }
+                return $row;
+            }
+        } catch (\Throwable $e) {}
+
+        $all = static::getDefaultProducts();
+        foreach ($all as $item) {
+            if ((int)($item['id'] ?? 0) === $id) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
     public static function findBySlug(string $slug): ?array {
         $all = static::getAllActive();
         foreach ($all as $item) {

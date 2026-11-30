@@ -25,6 +25,8 @@ return [
     ['GET',  '/admin/products',          'Admin\ProductController',   'index'],
     ['GET',  '/admin/products/create',   'Admin\ProductController',   'create'],
     ['POST', '/admin/products/store',    'Admin\ProductController',   'store'],
+    ['GET',  '/admin/products/{id}/edit', 'Admin\ProductController',  'edit'],
+    ['POST', '/admin/products/{id}/update', 'Admin\ProductController', 'update'],
     ['POST', '/admin/products/{id}/delete', 'Admin\ProductController', 'delete'],
     ['GET',  '/admin/leads',             'Admin\LeadController',      'index'],
     ['GET',  '/admin/settings',          'Admin\SettingController',   'index'],

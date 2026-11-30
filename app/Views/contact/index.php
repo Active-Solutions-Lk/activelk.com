@@ -1,5 +1,10 @@
 <?php
+use App\Models\Setting;
 $title = "Contact Us | Active Solutions";
+$contactEmail = Setting::get('contact_email', 'sales@activelk.com');
+$contactPhone = Setting::get('contact_phone', '011 2 818 691');
+$officeAddress = Setting::get('head_office_address', "32/2-2/1, Nandimithra Place,\nColombo 06, Sri Lanka");
+$phoneClean = preg_replace('/[^0-9+]/', '', $contactPhone);
 ob_start();
 ?>
 <style>
@@ -113,31 +118,30 @@ ob_start();
       <div>
         <h2 class="contact-info-label">Head Office</h2>
         <p class="contact-info-value mt-1">
-          32/2-2/1, Nandimithra Place,<br>
-          Colombo 06, Sri Lanka
+          <?= nl2br(e($officeAddress)) ?>
         </p>
         <p class="contact-info-hint">View on map ↓</p>
       </div>
     </a>
 
-    <a href="mailto:sales@activelk.com" class="standard-card as-3d-card contact-info-card no-underline cursor-pointer">
+    <a href="mailto:<?= e($contactEmail) ?>" class="standard-card as-3d-card contact-info-card no-underline cursor-pointer">
       <div class="contact-info-icon">
         <?= icon('mail') ?>
       </div>
       <div>
         <h2 class="contact-info-label">E-mail</h2>
-        <span class="contact-info-value inline-block mt-1">sales@activelk.com</span>
+        <span class="contact-info-value inline-block mt-1"><?= e($contactEmail) ?></span>
         <p class="contact-info-hint">Send us an inquiry anytime</p>
       </div>
     </a>
 
-    <a href="tel:+94112818691" class="standard-card as-3d-card contact-info-card no-underline cursor-pointer">
+    <a href="tel:<?= e($phoneClean) ?>" class="standard-card as-3d-card contact-info-card no-underline cursor-pointer">
       <div class="contact-info-icon">
         <?= icon('headset') ?>
       </div>
       <div>
         <h2 class="contact-info-label">Hot-line</h2>
-        <span class="contact-info-value inline-block mt-1">011 2 818 691</span>
+        <span class="contact-info-value inline-block mt-1"><?= e($contactPhone) ?></span>
         <p class="contact-info-hint">Talk directly with our team</p>
       </div>
     </a>
@@ -191,9 +195,9 @@ ob_start();
     <div class="p-6 flex flex-wrap items-center justify-between gap-4 border-b border-navy/10">
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wide text-navy-500">Our Location</h2>
-        <p class="text-[0.95rem] text-navy-800 mt-0.5">32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka</p>
+        <p class="text-[0.95rem] text-navy-800 mt-0.5"><?= e(str_replace("\n", ", ", $officeAddress)) ?></p>
       </div>
-      <a class="text-sm font-semibold text-brand hover:underline" href="https://maps.google.com/?q=32/2-2/1,+Nandimithra+Place,+Colombo+06,+Sri+Lanka" target="_blank" rel="noopener noreferrer">
+      <a class="text-sm font-semibold text-brand hover:underline" href="https://maps.google.com/?q=<?= urlencode(str_replace("\n", ", ", $officeAddress)) ?>" target="_blank" rel="noopener noreferrer">
         Open in Google Maps →
       </a>
     </div>

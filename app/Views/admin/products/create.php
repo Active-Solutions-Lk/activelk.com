@@ -2,9 +2,68 @@
 $title = "Add Product";
 ob_start();
 ?>
+<style>
+  .filter-matrix-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .filter-section-row {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .filter-section-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .filter-section-heading {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+  .filter-options-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.85rem;
+    align-items: center;
+  }
+  .filter-pill-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: #334155;
+    transition: all 0.15s ease;
+  }
+  .filter-pill-label:hover {
+    border-color: #0a5cff;
+    color: #0a5cff;
+    background: #f0f7ff;
+  }
+  .filter-pill-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #0a5cff;
+  }
+</style>
 <div class="max-w-4xl mx-auto">
   <div class="admin-card">
-    <form method="POST" action="<?= url('/admin/products/store') ?>" enctype="multipart/form-data" class="flex flex-col gap-5">
+    <form method="POST" action="<?= url('/admin/products/store') ?>" enctype="multipart/form-data" class="flex flex-col gap-6">
       <!-- Brand & Category -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
@@ -57,46 +116,54 @@ ob_start();
       <!-- Filter Tags Selection Matrix -->
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-2">Assign Filter Tags (Matches catalog sidebar)</label>
-        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-x-6 gap-y-3 text-xs">
-          <div>
-            <div class="font-bold text-navy-700 mb-1">Drive Bays:</div>
-            <div class="flex flex-wrap gap-2">
+        <div class="filter-matrix-card">
+          <!-- Drive Bays -->
+          <div class="filter-section-row">
+            <div class="filter-section-heading">Drive Bays:</div>
+            <div class="filter-options-flex">
               <?php foreach (['2 Bay', '4 Bay', '5 Bay', '8 Bay', '12 Bay', '16 Bay', '24 Bay'] as $tag): ?>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600">
-                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>" class="rounded text-brand"> <?= $tag ?>
+                <label class="filter-pill-label">
+                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>">
+                  <span><?= $tag ?></span>
                 </label>
               <?php endforeach; ?>
             </div>
           </div>
 
-          <div>
-            <div class="font-bold text-navy-700 mb-1">Form Factor:</div>
-            <div class="flex flex-wrap gap-2">
+          <!-- Form Factor -->
+          <div class="filter-section-row">
+            <div class="filter-section-heading">Form Factor:</div>
+            <div class="filter-options-flex">
               <?php foreach (['Desktop', 'Rack Mount'] as $tag): ?>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600">
-                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>" class="rounded text-brand"> <?= $tag ?>
+                <label class="filter-pill-label">
+                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>">
+                  <span><?= $tag ?></span>
                 </label>
               <?php endforeach; ?>
             </div>
           </div>
 
-          <div>
-            <div class="font-bold text-navy-700 mb-1">Ports &amp; Network Speed:</div>
-            <div class="flex flex-wrap gap-2">
+          <!-- Ports & Network Speed -->
+          <div class="filter-section-row">
+            <div class="filter-section-heading">Ports &amp; Network Speed:</div>
+            <div class="filter-options-flex">
               <?php foreach (['10/100', '1G', '2.5G', '10G', '25G'] as $tag): ?>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600">
-                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>" class="rounded text-brand"> <?= $tag ?>
+                <label class="filter-pill-label">
+                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>">
+                  <span><?= $tag ?></span>
                 </label>
               <?php endforeach; ?>
             </div>
           </div>
 
-          <div>
-            <div class="font-bold text-navy-700 mb-1">Device Role:</div>
-            <div class="flex flex-wrap gap-2">
+          <!-- Device Role -->
+          <div class="filter-section-row">
+            <div class="filter-section-heading">Device Role:</div>
+            <div class="filter-options-flex">
               <?php foreach (['PoE', 'Non-PoE', 'Manageable', 'Un-Manageable', 'Switch', 'Router / File wall'] as $tag): ?>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600">
-                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>" class="rounded text-brand"> <?= $tag ?>
+                <label class="filter-pill-label">
+                  <input type="checkbox" name="filter_tags[]" value="<?= e($tag) ?>">
+                  <span><?= $tag ?></span>
                 </label>
               <?php endforeach; ?>
             </div>

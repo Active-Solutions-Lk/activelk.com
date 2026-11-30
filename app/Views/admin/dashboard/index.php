@@ -6,7 +6,7 @@ ob_start();
   .dashboard-container {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 2rem;
   }
   .kpi-row-grid {
     display: grid;
@@ -21,6 +21,10 @@ ob_start();
     min-height: 135px;
     position: relative;
     overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
   }
   .kpi-card::before {
     content: "";
@@ -37,10 +41,22 @@ ob_start();
     flex-direction: column;
     gap: 0.6rem;
   }
+  .dashboard-action-banner {
+    background: linear-gradient(135deg, #0b2545 0%, #081225 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.15);
+  }
   .dashboard-section-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem;
+    gap: 2rem;
   }
   @media (max-width: 1024px) {
     .kpi-row-grid {
@@ -54,12 +70,16 @@ ob_start();
     .kpi-row-grid {
       grid-template-columns: 1fr;
     }
+    .dashboard-action-banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>
 <div class="dashboard-container">
   <!-- KPI Metrics Grid: 1 Row 4 Columns -->
   <div class="kpi-row-grid">
-    <div class="admin-card kpi-card">
+    <div class="kpi-card">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Total Products</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$totalProducts ?></div>
@@ -67,7 +87,7 @@ ob_start();
       </div>
     </div>
 
-    <div class="admin-card kpi-card">
+    <div class="kpi-card">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Synology NAS</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)($brandCounts['SYNOLOGY'] ?? 0) ?></div>
@@ -75,7 +95,7 @@ ob_start();
       </div>
     </div>
 
-    <div class="admin-card kpi-card">
+    <div class="kpi-card">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Contact Inquiries</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$contactCount ?></div>
@@ -83,7 +103,7 @@ ob_start();
       </div>
     </div>
 
-    <div class="admin-card kpi-card">
+    <div class="kpi-card">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Reseller Leads</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$resellerCount ?></div>
@@ -93,18 +113,18 @@ ob_start();
   </div>
 
   <!-- Quick Action Banner -->
-  <div class="admin-card bg-gradient-to-r from-[#0b2c59] to-[#081225] text-white p-6 flex items-center justify-between flex-wrap gap-4">
-    <div>
-      <h2 class="text-lg font-bold">Catalog &amp; Product Management</h2>
-      <p class="text-xs text-white/70 mt-1 max-w-xl">
+  <div class="dashboard-action-banner">
+    <div style="flex: 1; min-width: 260px;">
+      <h2 style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0 0 0.35rem 0;">Catalog &amp; Product Management</h2>
+      <p style="font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); margin: 0; line-height: 1.5; max-width: 650px;">
         Add new Synology, BDCOM, DrayTek, or Acronis devices, update specifications, and assign filter tags matching customer preferences.
       </p>
     </div>
-    <div class="flex gap-3">
-      <a href="<?= url('/admin/products/create') ?>" class="btn h-10 px-5 text-xs font-semibold bg-white text-navy hover:bg-slate-100">
+    <div style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap;">
+      <a href="<?= url('/admin/products/create') ?>" style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 1.25rem; background: #ffffff; color: #0b1f3a; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
         + Add New Product
       </a>
-      <a href="<?= url('/admin/products') ?>" class="btn h-10 px-5 text-xs font-semibold bg-white/10 text-white border border-white/20 hover:bg-white/20">
+      <a href="<?= url('/admin/products') ?>" style="display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 1.25rem; background: #0a5cff; color: #ffffff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(10,92,255,0.3);">
         View All Products
       </a>
     </div>

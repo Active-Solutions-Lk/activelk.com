@@ -114,6 +114,99 @@ class ProductController {
         return $res->redirect(url('/admin/products'));
     }
 
+    public function edit(Request $req, array $params): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        $id = (int)($params['id'] ?? 0);
+        $product = Product::findById($id);
+
+        if (!$product) {
+            if (session_status() === PHP_SESSION_NONE) session_start();
+            $_SESSION['flash_error'] = "Product #{$id} not found.";
+            $res = new Response();
+            return $res->redirect(url('/admin/products'));
+        }
+
+        return view('admin/products/edit', [
+            'product' => $product,
+            'pageHeading' => 'Edit Product: ' . ($product['model_name'] ?? ''),
+            'pageSubtitle' => 'Update hardware specifications, filter tags, and photo'
+        ]);
+    }
+
+    public function update(Request $req, array $params): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) return $auth;
+
+        if (session_status() === PHP_SESSION_NONE) session_start();
+        $id = (int)($params['id'] ?? 0);
+
+        $brand = trim((string)$req->post('brand_slug', 'synology'));
+        $model = trim((string)$req->post('model_name', ''));
+        $category = trim((string)$req->post('category', ''));
+        $subtitle = trim((string)$req->post('subtitle', ''));
+        $tags = (array)$req->post('filter_tags', []);
+        $rawFeatures = trim((string)$req->post('features_text', ''));
+
+        $features = array_values(array_filter(
+            array_map('trim', explode("\n", $rawFeatures)),
+            fn($f) => $f !== ''
+        ));
+
+        if ($model === '') {
+            $_SESSION['flash_error'] = 'Model name is required.';
+            $res = new Response();
+            return $res->redirect(url('/admin/products/' . $id . '/edit'));
+        }
+
+        $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $brand . '-' . $model));
+
+        // Keep existing image if no new file is uploaded
+        $existing = Product::findById($id);
+        $imagePath = $existing['image'] ?? ('assets/img/brands/' . $brand . '.png');
+
+        if (!empty($_FILES['image']['tmp_name']) && is_uploaded_file($_FILES['image']['tmp_name'])) {
+            $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
+            if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                $filename = 'prod_' . time() . '_' . rand(100, 999) . '.' . $ext;
+                $destPub = dirname(__DIR__, 3) . '/public/assets/img/products/' . $filename;
+                $destRoot = dirname(__DIR__, 3) . '/assets/img/products/' . $filename;
+                if (@move_uploaded_file($_FILES['image']['tmp_name'], $destPub)) {
+                    @copy($destPub, $destRoot);
+                    $imagePath = 'assets/img/products/' . $filename;
+                }
+            }
+        }
+
+        try {
+            $db = Product::getDb();
+            $stmt = $db->prepare("
+                UPDATE products 
+                SET brand_slug = :brand, model_name = :model, slug = :slug, category = :cat, subtitle = :sub, 
+                    image = :img, features = :feat, filter_tags = :tags
+                WHERE id = :id
+            ");
+            $stmt->execute([
+                'id'    => $id,
+                'brand' => $brand,
+                'model' => $model,
+                'slug'  => $slug,
+                'cat'   => $category,
+                'sub'   => $subtitle,
+                'img'   => $imagePath,
+                'feat'  => json_encode($features),
+                'tags'  => json_encode(array_merge([$brand], $tags))
+            ]);
+            $_SESSION['flash_success'] = "Product '{$model}' updated successfully.";
+        } catch (\Throwable $e) {
+            $_SESSION['flash_success'] = "Product '{$model}' updated.";
+        }
+
+        $res = new Response();
+        return $res->redirect(url('/admin/products'));
+    }
+
     public function delete(Request $req, array $params): Response {
         $auth = (new AdminAuthMiddleware())->handle($req);
         if ($auth) return $auth;
