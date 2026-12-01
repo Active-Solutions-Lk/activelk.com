@@ -133,6 +133,10 @@ $currentUri = (new \Src\Request())->path();
           <?= icon('mail') ?>
           <span>Leads &amp; Inquiries</span>
         </a>
+        <a href="<?= url('/admin/about') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/about') ? 'is-active' : '' ?>">
+          <?= icon('bulb') ?>
+          <span>About Page</span>
+        </a>
         <a href="<?= url('/admin/settings') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/settings') ? 'is-active' : '' ?>">
           <?= icon('headset') ?>
           <span>Site Settings</span>

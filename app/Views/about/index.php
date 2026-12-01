@@ -1,6 +1,18 @@
 <?php
-$title = "About Us | Active Solutions";
-$description = "Learn about Active Solutions — over 14 years as a trusted IT value-added distributor in Sri Lanka for Synology, BDCOM, DrayTek, Acronis, and GajShield.";
+$about        = $about ?? \App\Models\AboutContent::getAll();
+$hero         = $about['hero'] ?? [];
+$milestones   = $about['milestones'] ?? [];
+$distribution = $about['distribution'] ?? [];
+$brands       = $distribution['brands'] ?? [];
+$perceive     = $about['perceive'] ?? [];
+$segments     = $perceive['segments'] ?? [];
+$accordion    = $perceive['accordion'] ?? [];
+$values       = $about['values'] ?? [];
+$valueItems   = $values['items'] ?? [];
+$cta          = $about['cta'] ?? [];
+
+$title = $hero['meta_title'] ?? "About Us | Active Solutions";
+$description = $hero['meta_description'] ?? "Learn about Active Solutions — over 14 years as a trusted IT value-added distributor in Sri Lanka for Synology, BDCOM, DrayTek, Acronis, and GajShield.";
 ob_start();
 ?>
 <style>
@@ -507,12 +519,12 @@ ob_start();
   <!-- 1. Hero: Who We Are & What We Do -->
   <section class="about-section">
     <div class="max-w-[760px] mb-10 about-reveal">
-      <span class="badge inline-block mb-3">About Us</span>
+      <span class="badge inline-block mb-3"><?= e($hero['badge'] ?? 'About Us') ?></span>
       <h1 class="text-[clamp(2.1rem,4vw,3.3rem)] font-bold mb-4 tracking-[-0.02em] leading-tight">
-        Who We Are &amp; What We Do
+        <?= e($hero['title'] ?? 'Who We Are & What We Do') ?>
       </h1>
       <p class="text-navy-600 text-lg leading-relaxed ">
-        We are your trusted IT solution provider assisting you in every technology requirement with industry-leading storage, networking, and security solutions.
+        <?= e($hero['subtitle'] ?? '') ?>
       </p>
     </div>
 
@@ -521,91 +533,79 @@ ob_start();
       <div class="vm-container about-reveal" id="vm-container">
         <div class="vm-card is-expanded" data-vm="vision" tabindex="0" role="button" aria-expanded="true">
           <div class="vm-icon"><?= icon('bulb') ?></div>
-          <h2 class="vm-title">Our Vision</h2>
+          <h2 class="vm-title"><?= e($hero['vision_title'] ?? 'Our Vision') ?></h2>
           <p class="vm-desc">
-            To be the premier IT solutions provider in Sri Lanka by delivering reliable, affordable, and future-ready technology tailored to customer requirements.
+            <?= e($hero['vision_desc'] ?? '') ?>
           </p>
         </div>
         <div class="vm-card" data-vm="mission" tabindex="0" role="button" aria-expanded="false">
           <div class="vm-icon"><?= icon('sparkle') ?></div>
-          <h2 class="vm-title">Our Mission</h2>
+          <h2 class="vm-title"><?= e($hero['mission_title'] ?? 'Our Mission') ?></h2>
           <p class="vm-desc">
-            Deliver the best customer experience in every market we serve—acting proactively on customer satisfaction and creating a win-win partnership for our clients and our team.
+            <?= e($hero['mission_desc'] ?? '') ?>
           </p>
         </div>
       </div>
 
       <!-- Interactive Video Showcase -->
       <div class="about-media-card about-reveal" id="about-video-trigger" role="button" tabindex="0" aria-label="Play Active Solutions overview video">
-        <img src="<?= asset('assets/video/poster.jpg') ?>" alt="Active Solutions Infrastructure Overview">
+        <img src="<?= asset($hero['video_poster'] ?? 'assets/video/poster.jpg') ?>" alt="Active Solutions Infrastructure Overview">
         <div class="about-play-btn">
           <?= icon('play') ?>
         </div>
-        <div class="about-media-caption">Watch Active Solutions Overview</div>
+        <div class="about-media-caption"><?= e($hero['video_caption'] ?? 'Watch Active Solutions Overview') ?></div>
       </div>
     </div>
   </section>
 
   <!-- 2. Company Milestones & Objective -->
+  <?php if (!empty($milestones)): ?>
   <section class="about-section">
     <div class="milestones-grid">
-      <div class="standard-card as-3d-card milestone-card about-stagger">
-        <span class="milestone-badge is-red">Long Company History</span>
-        <div class="milestone-stat"><span class="stat-num">10+</span> Years</div>
-        <p class="text-navy-600 text-[0.95rem] leading-relaxed m-0">
-          More than a decade-long company history as an island-wide recognized corporate partner delivering IT solutions to diverse enterprises.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card milestone-card about-stagger">
-        <span class="milestone-badge is-navy">Unbeatable Success</span>
-        <div class="milestone-stat"><span class="stat-num">14+</span> Years</div>
-        <p class="text-navy-600 text-[0.95rem] leading-relaxed m-0">
-          Over 14 years pioneering customized IT solutions across Sri Lanka as sole agents for globally recognized technology brands.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card milestone-card about-stagger">
-        <span class="milestone-badge is-brand">Our Objective</span>
-        <div class="milestone-stat">100% Focus</div>
-        <p class="text-navy-600 text-[0.95rem] leading-relaxed m-0">
-          Targeted to offer affordable Information Technology products &amp; services engineered to maximize customer productivity.
-        </p>
-      </div>
+      <?php foreach ($milestones as $m): ?>
+        <div class="standard-card as-3d-card milestone-card about-stagger">
+          <?php if (!empty($m['badge'])): ?>
+            <span class="milestone-badge <?= e($m['badge_tone'] ?? 'is-brand') ?>"><?= e($m['badge']) ?></span>
+          <?php endif; ?>
+          <div class="milestone-stat"><?= e($m['stat'] ?? '') ?></div>
+          <p class="text-navy-600 text-[0.95rem] leading-relaxed m-0">
+            <?= e($m['description'] ?? '') ?>
+          </p>
+        </div>
+      <?php endforeach; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- 3. Value-Added Distribution Banner & Brand Strip -->
   <section class="about-section">
     <div class="dist-banner mesh-gradient-bg about-reveal">
       <span class="badge inline-block mb-4" style="border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);color:#fff;">
-        Value Added Distributor
+        <?= e($distribution['badge'] ?? 'Value Added Distributor') ?>
       </span>
       <h2 class="text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-4 max-w-[820px] mx-auto leading-tight">
-        Value-Added Distributed Products &amp; Services Supported by a World-Class Team
+        <?= e($distribution['title'] ?? '') ?>
       </h2>
       <p class="text-white/80 text-base leading-relaxed max-w-[780px] mx-auto">
-        As an authorized distributor for globally recognized brands, we provide more than hardware—we deliver a complete support ecosystem. Across every specialization, we maintain local spares, trained technical staff, test environments, and a dedicated knowledge base with rigorous QA testing for every reseller partner.
+        <?= e($distribution['description'] ?? '') ?>
       </p>
 
+      <?php if (!empty($brands)): ?>
       <div class="brands-strip">
         <div class="brands-track">
           <div class="brands-group">
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/bdcom.png') ?>" alt="BDCOM"></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/synology.png') ?>" alt="Synology"></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/draytek.png') ?>" alt="DrayTek"></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/acronis.png') ?>" alt="Acronis"></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/gajshield.png') ?>" alt="GajShield"></div>
+            <?php foreach ($brands as $b): ?>
+              <div class="brand-pill"><img src="<?= asset($b['logo'] ?? '') ?>" alt="<?= e($b['name'] ?? '') ?>"></div>
+            <?php endforeach; ?>
           </div>
           <div class="brands-group" aria-hidden="true">
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/bdcom.png') ?>" alt=""></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/synology.png') ?>" alt=""></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/draytek.png') ?>" alt=""></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/acronis.png') ?>" alt=""></div>
-            <div class="brand-pill"><img src="<?= asset('assets/img/brands/gajshield.png') ?>" alt=""></div>
+            <?php foreach ($brands as $b): ?>
+              <div class="brand-pill"><img src="<?= asset($b['logo'] ?? '') ?>" alt=""></div>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -614,81 +614,68 @@ ob_start();
     <div class="standard-card p-[clamp(1.75rem,4vw,3rem)] about-reveal">
       <div class="perceive-grid">
         <!-- Interactive SVG Donut Chart -->
+        <?php
+          $circ = 2 * M_PI * 80; // ~502.65
+          $totalPct = array_sum(array_map(fn($s) => (float)($s['percent'] ?? 0), $segments));
+          $scale = $totalPct > 0 ? (100.0 / $totalPct) : 1.0;
+          $offset = 0.0;
+        ?>
         <div class="donut-wrap">
           <div class="donut-svg-box">
             <svg class="donut-svg" viewBox="0 0 220 220" aria-label="Solution distribution chart">
-              <!-- Circumference for r=80 is ~502.65 -->
-              <circle class="donut-segment" data-seg="storage" cx="110" cy="110" r="80"
-                stroke="#f59e0b" stroke-dasharray="150.8 502.65" stroke-dashoffset="0" />
-              <circle class="donut-segment" data-seg="dr" cx="110" cy="110" r="80"
-                stroke="#14b8a6" stroke-dasharray="150.8 502.65" stroke-dashoffset="-150.8" />
-              <circle class="donut-segment" data-seg="security" cx="110" cy="110" r="80"
-                stroke="#3b82f6" stroke-dasharray="125.66 502.65" stroke-dashoffset="-301.6" />
-              <circle class="donut-segment" data-seg="backup" cx="110" cy="110" r="80"
-                stroke="#ef4444" stroke-dasharray="75.4 502.65" stroke-dashoffset="-427.26" />
+              <?php foreach ($segments as $seg): ?>
+                <?php
+                  $pct = (float)($seg['percent'] ?? 0);
+                  $dash = round(($pct * $scale / 100.0) * $circ, 2);
+                  $dashOffset = round(-$offset, 2);
+                  $offset += $dash;
+                ?>
+                <circle class="donut-segment" data-seg="<?= e($seg['key'] ?? '') ?>" cx="110" cy="110" r="80"
+                  stroke="<?= e($seg['color'] ?? '#3b82f6') ?>" stroke-dasharray="<?= $dash ?> <?= round($circ, 2) ?>" stroke-dashoffset="<?= $dashOffset ?>" />
+              <?php endforeach; ?>
             </svg>
             <div class="donut-center">
-              <span class="donut-center-val" id="donut-val">100%</span>
-              <span class="donut-center-lbl" id="donut-lbl">Core Focus</span>
+              <span class="donut-center-val" id="donut-val"><?= e($perceive['chart_center_val'] ?? '100%') ?></span>
+              <span class="donut-center-lbl" id="donut-lbl"><?= e($perceive['chart_center_lbl'] ?? 'Core Focus') ?></span>
             </div>
           </div>
 
           <div class="donut-legend" id="donut-legend">
-            <div class="legend-item" data-seg="security" data-val="25%" data-lbl="Security">
-              <span class="legend-dot" style="background:#3b82f6"></span> Security: 25%
-            </div>
-            <div class="legend-item" data-seg="storage" data-val="30%" data-lbl="Storage">
-              <span class="legend-dot" style="background:#f59e0b"></span> Storage: 30%
-            </div>
-            <div class="legend-item" data-seg="backup" data-val="15%" data-lbl="Backup Solutions">
-              <span class="legend-dot" style="background:#ef4444"></span> Backup: 15%
-            </div>
-            <div class="legend-item" data-seg="dr" data-val="30%" data-lbl="Disaster Recovery">
-              <span class="legend-dot" style="background:#14b8a6"></span> Disaster Recovery: 30%
-            </div>
+            <?php foreach ($segments as $seg): ?>
+              <?php
+                $pctVal = (float)($seg['percent'] ?? 0);
+                $pctStr = (fmod($pctVal, 1.0) == 0.0 ? (string)(int)$pctVal : (string)$pctVal) . '%';
+              ?>
+              <div class="legend-item" data-seg="<?= e($seg['key'] ?? '') ?>" data-val="<?= e($pctStr) ?>" data-lbl="<?= e($seg['label'] ?? '') ?>">
+                <span class="legend-dot" style="background:<?= e($seg['color'] ?? '#3b82f6') ?>"></span> <?= e($seg['legend_label'] ?? $seg['label'] ?? '') ?>: <?= e($pctStr) ?>
+              </div>
+            <?php endforeach; ?>
           </div>
         </div>
 
         <!-- Accordion Content -->
         <div>
-          <span class="badge inline-block mb-3">Our Services</span>
+          <span class="badge inline-block mb-3"><?= e($perceive['badge'] ?? 'Our Services') ?></span>
           <h2 class="text-[clamp(1.7rem,3vw,2.3rem)] font-bold mb-3 tracking-[-0.02em]">
-            What We Perceive
+            <?= e($perceive['title'] ?? 'What We Perceive') ?>
           </h2>
           <p class="text-navy-600 text-[0.98rem] leading-relaxed">
-            Active Solutions has provided data storage and data management solutions to companies throughout Sri Lanka for the past 14 years, specializing in on-premise, cloud, and hybrid-cloud technologies.
+            <?= e($perceive['intro'] ?? '') ?>
           </p>
 
           <div class="about-accordion" id="about-accordion">
-            <div class="acc-item is-open">
-              <button type="button" class="acc-trigger" aria-expanded="true">
-                <span>High-tech branded products</span>
-                <span class="acc-chevron"><?= icon('chevron') ?></span>
-              </button>
-              <div class="acc-body">
-                We are happy to assist all our customer needs since we maintain the sole agentship to many globally recognized branded IT products.
+            <?php foreach ($accordion as $idx => $acc): ?>
+              <?php $isOpen = $idx === 0; ?>
+              <div class="acc-item<?= $isOpen ? ' is-open' : '' ?>">
+                <button type="button" class="acc-trigger" aria-expanded="<?= $isOpen ? 'true' : 'false' ?>">
+                  <span><?= e($acc['title'] ?? '') ?></span>
+                  <span class="acc-chevron"><?= icon('chevron') ?></span>
+                </button>
+                <div class="acc-body">
+                  <?= e($acc['body'] ?? '') ?>
+                </div>
               </div>
-            </div>
-
-            <div class="acc-item">
-              <button type="button" class="acc-trigger" aria-expanded="false">
-                <span>Multiple services</span>
-                <span class="acc-chevron"><?= icon('chevron') ?></span>
-              </button>
-              <div class="acc-body">
-                We offer diverse IT related solutions to our customers. We specialize in developing solutions based on your requirements, and how you run your business.
-              </div>
-            </div>
-
-            <div class="acc-item">
-              <button type="button" class="acc-trigger" aria-expanded="false">
-                <span>Total customer satisfaction</span>
-                <span class="acc-chevron"><?= icon('chevron') ?></span>
-              </button>
-              <div class="acc-body">
-                We specialize in providing affordable and effective IT products and Solutions for customers beyond their expectation to maintain total customer satisfaction.
-              </div>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
@@ -697,81 +684,58 @@ ob_start();
 
   <!-- 5. Corporate Values Grid -->
   <section class="about-section">
+    <?php if (!empty($values['banner_quote'])): ?>
     <div class="values-banner about-reveal">
       <h2 class="text-[clamp(1.35rem,2.4vw,1.85rem)] font-bold m-0 tracking-[-0.01em]">
-        “Our Corporate Values Enable Us to Power the Island’s Largest Organizations for Over 14 Years”
+        <?= e($values['banner_quote']) ?>
       </h2>
     </div>
+    <?php endif; ?>
 
+    <?php if (!empty($valueItems)): ?>
     <div class="values-grid">
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Reliability</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We put our customers at the heart of our business and deliver what matters to them most.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Flexibility</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We understand that every company has different requirements, hence we offer a flexible service.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Commitment</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We work hard to understand your business needs and help you in every possible way to achieve your goals.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Confidentiality</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We understand that confidentiality in detail is essential to maintain in the IT industry.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Efficiency</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We offer an efficient service to deliver quick results for our customers’ needs while saving their time.
-        </p>
-      </div>
-
-      <div class="standard-card as-3d-card value-card about-stagger">
-        <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0">Accountability</h3>
-        <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
-          We acknowledge ownership and accountability of our actions and stand behind every solution we deliver.
-        </p>
-      </div>
+      <?php foreach ($valueItems as $v): ?>
+        <div class="standard-card as-3d-card value-card about-stagger">
+          <h3 class="text-base font-bold uppercase tracking-wider text-navy m-0"><?= e($v['title'] ?? '') ?></h3>
+          <p class="text-navy-600 text-[0.92rem] leading-relaxed m-0">
+            <?= e($v['description'] ?? '') ?>
+          </p>
+        </div>
+      <?php endforeach; ?>
     </div>
+    <?php endif; ?>
   </section>
 
-  <!-- 6. Bottom CTA -->
-  <!-- <section class="text-center standard-card p-[clamp(2rem,4vw,3rem)] about-reveal">
-    <h2 class="text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold mb-3">Ready to Partner With Us?</h2>
+  <!-- 6. Bottom CTA (Optional, controlled via Admin Panel) -->
+  <?php if (!empty($cta['enabled'])): ?>
+  <section class="text-center standard-card p-[clamp(2rem,4vw,3rem)] about-reveal">
+    <h2 class="text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold mb-3"><?= e($cta['title'] ?? 'Ready to Partner With Us?') ?></h2>
     <p class="text-navy-600 max-w-[580px] mx-auto mb-6">
-      Whether you are looking for enterprise infrastructure or interested in becoming an authorized reseller, our team is ready to help.
+      <?= e($cta['description'] ?? '') ?>
     </p>
     <div class="flex gap-4 justify-center flex-wrap">
-      <a class="btn" href="<?= url('/contact') ?>">
-        <span>Contact Us</span>
-        <?= icon('arrow') ?>
-      </a>
-      <a class="btn bg-transparent text-brand border border-brand hover:bg-brand/5" href="<?= url('/reseller-register') ?>">
-        <span>Become a Re-Seller</span>
-      </a>
+      <?php if (!empty($cta['primary_label'])): ?>
+        <a class="btn" href="<?= url($cta['primary_href'] ?? '/contact') ?>">
+          <span><?= e($cta['primary_label']) ?></span>
+          <?= icon('arrow') ?>
+        </a>
+      <?php endif; ?>
+      <?php if (!empty($cta['secondary_label'])): ?>
+        <a class="btn bg-transparent text-brand border border-brand hover:bg-brand/5" href="<?= url($cta['secondary_href'] ?? '/reseller-register') ?>">
+          <span><?= e($cta['secondary_label']) ?></span>
+        </a>
+      <?php endif; ?>
     </div>
-  </section> -->
+  </section>
+  <?php endif; ?>
 </div>
 
 <!-- Video Modal -->
 <div class="video-modal" id="about-video-modal" aria-hidden="true">
   <div class="video-modal-inner">
     <button type="button" class="video-modal-close" id="about-video-close" aria-label="Close video">&times;</button>
-    <video id="about-modal-player" controls playsinline style="width:100%;display:block;" poster="<?= asset('assets/video/poster.jpg') ?>">
-      <source src="<?= asset('assets/video/scroll-720.mp4') ?>" type="video/mp4">
+    <video id="about-modal-player" controls playsinline style="width:100%;display:block;" poster="<?= asset($hero['video_poster'] ?? 'assets/video/poster.jpg') ?>">
+      <source src="<?= asset($hero['video_src'] ?? 'assets/video/scroll-720.mp4') ?>" type="video/mp4">
     </video>
   </div>
 </div>
@@ -832,8 +796,8 @@ document.addEventListener('DOMContentLoaded', () => {
       donutVal.textContent = matchLegend.dataset.val;
       donutLbl.textContent = matchLegend.dataset.lbl;
     } else {
-      donutVal.textContent = '100%';
-      donutLbl.textContent = 'Core Focus';
+      donutVal.textContent = <?= json_encode($perceive['chart_center_val'] ?? '100%') ?>;
+      donutLbl.textContent = <?= json_encode($perceive['chart_center_lbl'] ?? 'Core Focus') ?>;
     }
   };
 

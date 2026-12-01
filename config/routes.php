@@ -30,6 +30,8 @@ return [
     ['POST', '/admin/products/{id}/update', 'Admin\ProductController', 'update'],
     ['POST', '/admin/products/{id}/delete', 'Admin\ProductController', 'delete'],
     ['GET',  '/admin/leads',             'Admin\LeadController',      'index'],
+    ['GET',  '/admin/about',             'Admin\AboutController',     'edit'],
+    ['POST', '/admin/about/update',      'Admin\AboutController',     'update'],
     ['GET',  '/admin/settings',          'Admin\SettingController',   'index'],
     ['POST', '/admin/settings/update',   'Admin\SettingController',   'update'],
 
