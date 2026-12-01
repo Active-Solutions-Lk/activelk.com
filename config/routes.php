@@ -8,6 +8,7 @@ return [
     // Web Pages
     ['GET',  '/',                  'HomeController',       'index'],
     ['GET',  '/about',             'AboutController',      'index'],
+    ['GET',  '/services',          'ServiceController',    'index'],
     ['GET',  '/products',          'ProductController',    'index'],
     ['GET',  '/products/{slug}',   'ProductController',    'show'],
     ['GET',  '/solutions',         'ProductController',    'index'],

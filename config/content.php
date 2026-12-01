@@ -32,10 +32,10 @@ return [
     'nav' => [
         ['label' => 'Home', 'href' => '/', 'goto' => 0, 'icon' => 'home'],
         ['label' => 'About', 'href' => '/about'],
-        ['label' => 'Services', 'href' => '#contact', 'children' => [
-            ['label' => 'Consulting & design', 'href' => '#contact'],
-            ['label' => 'Installation & integration', 'href' => '#contact'],
-            ['label' => 'Support & maintenance', 'href' => '#contact']]],
+        ['label' => 'Services', 'href' => '/services', 'children' => [
+            ['label' => 'Consulting & design', 'href' => '/services#consulting'],
+            ['label' => 'Installation & integration', 'href' => '/services#installation'],
+            ['label' => 'Support & maintenance', 'href' => '/services#support']]],
         ['label' => 'Products', 'href' => '/products', 'children' => [
             ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology'],
             ['label' => 'Switching (BDCOM)', 'href' => '/products?brand=bdcom'],
