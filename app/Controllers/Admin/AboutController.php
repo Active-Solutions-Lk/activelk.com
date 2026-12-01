@@ -61,15 +61,16 @@ class AboutController {
             'video_src'        => $videoSrc,
         ];
 
-        // 2. Milestones
+        // 2. Milestones (badge colors remain fixed)
         $milestones = [];
-        $allowedTones = ['is-red', 'is-navy', 'is-brand'];
-        foreach ((array)$req->post('milestones', []) as $m) {
+        $defaultTones = ['is-red', 'is-navy', 'is-brand'];
+        $currentMilestones = $current['milestones'] ?? [];
+        foreach ((array)$req->post('milestones', []) as $idx => $m) {
             $badge = trim((string)($m['badge'] ?? ''));
             $stat  = trim((string)($m['stat'] ?? ''));
             $desc  = trim((string)($m['description'] ?? ''));
-            $tone  = in_array($m['badge_tone'] ?? '', $allowedTones, true) ? $m['badge_tone'] : 'is-brand';
             if ($badge === '' && $stat === '' && $desc === '') continue;
+            $tone = $currentMilestones[$idx]['badge_tone'] ?? $defaultTones[count($milestones) % count($defaultTones)];
             $milestones[] = [
                 'badge'       => $badge,
                 'badge_tone'  => $tone,
@@ -163,16 +164,16 @@ class AboutController {
             'items'        => $valueItems,
         ];
 
-        // 6. Optional Bottom CTA
+        // 6. Optional Bottom CTA (button labels & links remain fixed)
         $ctaIn = (array)$req->post('cta', []);
         $cta = [
             'enabled'         => !empty($ctaIn['enabled']),
             'title'           => trim((string)($ctaIn['title'] ?? '')),
             'description'     => trim((string)($ctaIn['description'] ?? '')),
-            'primary_label'   => trim((string)($ctaIn['primary_label'] ?? '')),
-            'primary_href'    => trim((string)($ctaIn['primary_href'] ?? '/contact')),
-            'secondary_label' => trim((string)($ctaIn['secondary_label'] ?? '')),
-            'secondary_href'  => trim((string)($ctaIn['secondary_href'] ?? '/reseller-register')),
+            'primary_label'   => $current['cta']['primary_label'] ?? 'Contact Us',
+            'primary_href'    => $current['cta']['primary_href'] ?? '/contact',
+            'secondary_label' => $current['cta']['secondary_label'] ?? 'Become a Re-Seller',
+            'secondary_href'  => $current['cta']['secondary_href'] ?? '/reseller-register',
         ];
 
         AboutContent::saveAll([

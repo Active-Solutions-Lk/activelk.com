@@ -17,7 +17,6 @@ ob_start();
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.5rem;
   }
   .about-admin-tab {
     padding: 0.6rem 1.05rem;
@@ -105,11 +104,41 @@ ob_start();
   .btn-add-row:hover {
     background: #dbeafe;
   }
+  .segment-fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 140px 100px;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  @media (max-width: 768px) {
+    .segment-fields-row,
+    .admin-row-2,
+    .admin-row-3,
+    .admin-row-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+  .admin-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .admin-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .admin-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    align-items: end;
+  }
 </style>
 
 <div class="max-w-5xl mx-auto">
   <!-- Header Actions -->
-  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+  <div class="flex flex-wrap items-center justify-between gap-3" style="margin-bottom: 1.75rem;">
     <div class="about-admin-tabs m-0" id="about-admin-tabs">
       <button type="button" class="about-admin-tab is-active" data-tab="hero">1. Hero &amp; Vision</button>
       <button type="button" class="about-admin-tab" data-tab="milestones">2. Milestones</button>
@@ -132,7 +161,7 @@ ob_start();
     <div class="about-tab-panel is-active" data-panel="hero">
       <div class="admin-card flex flex-col gap-5">
         <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3">Page Meta &amp; Hero Header</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="admin-row-2">
           <div>
             <label class="about-field-label">Page Meta Title</label>
             <input type="text" name="hero[meta_title]" value="<?= e($hero['meta_title'] ?? '') ?>" class="about-input" required>
@@ -156,7 +185,7 @@ ob_start();
         </div>
 
         <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3 pt-2">Vision &amp; Mission Cards</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="admin-row-2">
           <div class="repeater-row flex flex-col gap-3">
             <div>
               <label class="about-field-label">Vision Title</label>
@@ -180,7 +209,7 @@ ob_start();
         </div>
 
         <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3 pt-2">Video Showcase</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="admin-row-3">
           <div>
             <label class="about-field-label">Video Caption</label>
             <input type="text" name="hero[video_caption]" value="<?= e($hero['video_caption'] ?? '') ?>" class="about-input">
@@ -210,25 +239,17 @@ ob_start();
           <button type="button" class="btn-add-row" data-add-target="milestones-list" data-template="tpl-milestone">+ Add Milestone</button>
         </div>
 
-        <div id="milestones-list" class="flex flex-col gap-3" data-next-index="<?= count($milestones) ?>">
+        <div id="milestones-list" class="admin-row-2" data-next-index="<?= count($milestones) ?>">
           <?php foreach ($milestones as $i => $m): ?>
             <div class="repeater-row">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold text-navy-500">Milestone Card</span>
                 <button type="button" class="btn-remove-row">Delete</button>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+              <div class="admin-row-2 mb-3">
                 <div>
                   <label class="about-field-label">Badge Text</label>
                   <input type="text" name="milestones[<?= $i ?>][badge]" value="<?= e($m['badge'] ?? '') ?>" class="about-input">
-                </div>
-                <div>
-                  <label class="about-field-label">Badge Color</label>
-                  <select name="milestones[<?= $i ?>][badge_tone]" class="about-select">
-                    <option value="is-red" <?= ($m['badge_tone'] ?? '') === 'is-red' ? 'selected' : '' ?>>Red (History)</option>
-                    <option value="is-navy" <?= ($m['badge_tone'] ?? '') === 'is-navy' ? 'selected' : '' ?>>Navy (Success)</option>
-                    <option value="is-brand" <?= ($m['badge_tone'] ?? '') === 'is-brand' ? 'selected' : '' ?>>Brand Blue (Objective)</option>
-                  </select>
                 </div>
                 <div>
                   <label class="about-field-label">Stat / Headline</label>
@@ -249,7 +270,7 @@ ob_start();
     <div class="about-tab-panel" data-panel="distribution">
       <div class="admin-card flex flex-col gap-5">
         <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3">Value-Added Distribution Banner</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="admin-row-3">
           <div>
             <label class="about-field-label">Banner Badge</label>
             <input type="text" name="distribution[badge]" value="<?= e($distribution['badge'] ?? '') ?>" class="about-input">
@@ -272,7 +293,7 @@ ob_start();
           <button type="button" class="btn-add-row" data-add-target="brands-list" data-template="tpl-brand">+ Add Brand</button>
         </div>
 
-        <div id="brands-list" class="grid grid-cols-1 md:grid-cols-2 gap-3" data-next-index="<?= count($brands) ?>">
+        <div id="brands-list" class="admin-row-3" data-next-index="<?= count($brands) ?>">
           <?php foreach ($brands as $i => $b): ?>
             <div class="repeater-row flex flex-col gap-3">
               <div class="flex items-center justify-between">
@@ -303,7 +324,7 @@ ob_start();
     <div class="about-tab-panel" data-panel="perceive">
       <div class="admin-card flex flex-col gap-5">
         <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3">What We Perceive Header</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="admin-row-4">
           <div>
             <label class="about-field-label">Section Badge</label>
             <input type="text" name="perceive[badge]" value="<?= e($perceive['badge'] ?? '') ?>" class="about-input">
@@ -312,15 +333,13 @@ ob_start();
             <label class="about-field-label">Section Title</label>
             <input type="text" name="perceive[title]" value="<?= e($perceive['title'] ?? '') ?>" class="about-input">
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="about-field-label">Chart Center Value</label>
-              <input type="text" name="perceive[chart_center_val]" value="<?= e($perceive['chart_center_val'] ?? '100%') ?>" class="about-input">
-            </div>
-            <div>
-              <label class="about-field-label">Chart Center Label</label>
-              <input type="text" name="perceive[chart_center_lbl]" value="<?= e($perceive['chart_center_lbl'] ?? 'Core Focus') ?>" class="about-input">
-            </div>
+          <div>
+            <label class="about-field-label">Chart Center Value</label>
+            <input type="text" name="perceive[chart_center_val]" value="<?= e($perceive['chart_center_val'] ?? '100%') ?>" class="about-input">
+          </div>
+          <div>
+            <label class="about-field-label">Chart Center Label</label>
+            <input type="text" name="perceive[chart_center_lbl]" value="<?= e($perceive['chart_center_lbl'] ?? 'Core Focus') ?>" class="about-input">
           </div>
         </div>
         <div>
@@ -343,7 +362,7 @@ ob_start();
                 <span class="text-xs font-bold text-navy-500">Chart Segment</span>
                 <button type="button" class="btn-remove-row">Delete</button>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class="segment-fields-row">
                 <div>
                   <label class="about-field-label">Hover Center Label</label>
                   <input type="text" name="perceive[segments][<?= $i ?>][label]" value="<?= e($seg['label'] ?? '') ?>" class="about-input">
@@ -373,7 +392,7 @@ ob_start();
           <button type="button" class="btn-add-row" data-add-target="accordion-list" data-template="tpl-accordion">+ Add Accordion Item</button>
         </div>
 
-        <div id="accordion-list" class="flex flex-col gap-3" data-next-index="<?= count($accordion) ?>">
+        <div id="accordion-list" class="admin-row-2" data-next-index="<?= count($accordion) ?>">
           <?php foreach ($accordion as $i => $acc): ?>
             <div class="repeater-row flex flex-col gap-3">
               <div class="flex items-center justify-between">
@@ -411,7 +430,7 @@ ob_start();
           <button type="button" class="btn-add-row" data-add-target="values-list" data-template="tpl-value">+ Add Value Card</button>
         </div>
 
-        <div id="values-list" class="grid grid-cols-1 md:grid-cols-2 gap-3" data-next-index="<?= count($valueItems) ?>">
+        <div id="values-list" class="admin-row-3" data-next-index="<?= count($valueItems) ?>">
           <?php foreach ($valueItems as $i => $v): ?>
             <div class="repeater-row flex flex-col gap-3">
               <div class="flex items-center justify-between">
@@ -435,7 +454,7 @@ ob_start();
           <input type="checkbox" name="cta[enabled]" value="1" <?= !empty($cta['enabled']) ? 'checked' : '' ?>>
           Show Bottom CTA Section on About Page
         </label>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="admin-row-2">
           <div>
             <label class="about-field-label">CTA Headline</label>
             <input type="text" name="cta[title]" value="<?= e($cta['title'] ?? '') ?>" class="about-input">
@@ -443,20 +462,6 @@ ob_start();
           <div>
             <label class="about-field-label">CTA Description</label>
             <input type="text" name="cta[description]" value="<?= e($cta['description'] ?? '') ?>" class="about-input">
-          </div>
-          <div>
-            <label class="about-field-label">Primary Button Label &amp; Link</label>
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" name="cta[primary_label]" value="<?= e($cta['primary_label'] ?? '') ?>" class="about-input" placeholder="Label">
-              <input type="text" name="cta[primary_href]" value="<?= e($cta['primary_href'] ?? '/contact') ?>" class="about-input" placeholder="/contact">
-            </div>
-          </div>
-          <div>
-            <label class="about-field-label">Secondary Button Label &amp; Link</label>
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" name="cta[secondary_label]" value="<?= e($cta['secondary_label'] ?? '') ?>" class="about-input" placeholder="Label">
-              <input type="text" name="cta[secondary_href]" value="<?= e($cta['secondary_href'] ?? '/reseller-register') ?>" class="about-input" placeholder="/reseller-register">
-            </div>
           </div>
         </div>
       </div>
@@ -477,18 +482,10 @@ ob_start();
       <span class="text-xs font-bold text-navy-500">New Milestone Card</span>
       <button type="button" class="btn-remove-row">Delete</button>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+    <div class="admin-row-2 mb-3">
       <div>
         <label class="about-field-label">Badge Text</label>
         <input type="text" name="milestones[__IDX__][badge]" class="about-input">
-      </div>
-      <div>
-        <label class="about-field-label">Badge Color</label>
-        <select name="milestones[__IDX__][badge_tone]" class="about-select">
-          <option value="is-red">Red (History)</option>
-          <option value="is-navy">Navy (Success)</option>
-          <option value="is-brand" selected>Brand Blue (Objective)</option>
-        </select>
       </div>
       <div>
         <label class="about-field-label">Stat / Headline</label>

@@ -32,6 +32,8 @@ return [
     ['GET',  '/admin/leads',             'Admin\LeadController',      'index'],
     ['GET',  '/admin/about',             'Admin\AboutController',     'edit'],
     ['POST', '/admin/about/update',      'Admin\AboutController',     'update'],
+    ['GET',  '/admin/services',          'Admin\ServiceController',   'edit'],
+    ['POST', '/admin/services/update',   'Admin\ServiceController',   'update'],
     ['GET',  '/admin/settings',          'Admin\SettingController',   'index'],
     ['POST', '/admin/settings/update',   'Admin\SettingController',   'update'],
 

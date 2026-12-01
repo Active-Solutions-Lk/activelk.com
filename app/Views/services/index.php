@@ -1,134 +1,26 @@
 <?php
-use App\Models\Setting;
+$services      = $services ?? \App\Models\ServiceContent::getAll();
+$hero          = $services['hero'] ?? [];
+$pillars       = $services['pillars'] ?? [];
+$pillarItems   = $pillars['items'] ?? [];
+$domains       = $services['domains'] ?? [];
+$domainItems   = $domains['items'] ?? [];
+$partner       = $services['partner'] ?? [];
+$perks         = $partner['perks'] ?? [];
+$workflow      = $services['workflow'] ?? [];
+$workflowItems = $workflow['items'] ?? [];
+$kwsa          = $services['kwsa'] ?? [];
+$kwsaItems     = $kwsa['items'] ?? [];
 
-$title = "Services & Support | Active Solutions";
-$description = "End-to-end IT infrastructure services in Sri Lanka: consulting & solution design, turnkey installation & integration, 24/7 SLA support, and reseller enablement.";
+$title = $hero['meta_title'] ?? "Services & Support | Active Solutions";
+$description = $hero['meta_description'] ?? "End-to-end IT infrastructure services in Sri Lanka: consulting & solution design, turnkey installation & integration, 24/7 SLA support, and reseller enablement.";
 
-$contactEmail = Setting::get('contact_email', 'sales@activelk.com');
-$contactPhone = Setting::get('contact_phone', '011 2 818 691');
-$officeAddress = Setting::get('head_office_address', '32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka');
-$phoneClean = preg_replace('/[^0-9+]/', '', $contactPhone);
-
-$pillars = [
-    [
-        'id' => 'consulting',
-        'icon' => 'bulb',
-        'tag' => '01 / Architecture',
-        'title' => 'Consulting & Solution Design',
-        'summary' => 'Pre-sales technical advisory and capacity planning tailored for on-premise, cloud, and hybrid-cloud enterprise environments.',
-        'points' => [
-            'Storage sizing & SAN/NAS workload assessment',
-            'Business continuity & Disaster Recovery (DR) architecture',
-            'Network security, routing & managed Wi-Fi planning',
-            'Bill of Materials (BoM) & multi-brand integration design',
-        ],
-        'ctaLabel' => 'Book a Consultation',
-        'ctaHref' => '/contact?reason=consulting',
-    ],
-    [
-        'id' => 'installation',
-        'icon' => 'shield',
-        'tag' => '02 / Deployment',
-        'title' => 'Installation & Integration',
-        'summary' => 'Seamless turnkey deployment and configuration so hardware and software embed cleanly into your corporate infrastructure.',
-        'points' => [
-            'Pre-deployment QA testing in local lab environments',
-            'On-site & remote setup, data migration, and cutover',
-            'Multi-site file sync, VPN & firewall policy configuration',
-            'IP surveillance & SYNALYZE log monitoring integration',
-        ],
-        'ctaLabel' => 'Schedule Deployment',
-        'ctaHref' => '/contact?reason=installation',
-    ],
-    [
-        'id' => 'support',
-        'icon' => 'headset',
-        'tag' => '03 / Lifecycle Care',
-        'title' => 'Support & Maintenance',
-        'summary' => 'Localized technical support backed by trained engineers, local spares inventory, and flexible SLA coverage.',
-        'points' => [
-            'Up to 24/7 support packages for mission-critical workloads',
-            'Advanced Warranty Replacement (AWR) on eligible tiers',
-            'Local spares stock & dedicated RMA warranty handling',
-            'Direct VIP support channel via vipsupport@activelk.com',
-        ],
-        'ctaLabel' => 'Request Support Plan',
-        'ctaHref' => '/contact?reason=support',
-    ],
-];
-
-$specializations = [
-    [
-        'badge' => 'Synology',
-        'title' => 'Data Storage & Hybrid Cloud',
-        'desc' => 'High-availability SAN/NAS clusters, immutable snapshots, and hybrid-cloud sync engineered for zero-bottleneck team collaboration.',
-        'href' => '/products?brand=synology',
-        'linkText' => 'Explore Synology NAS',
-    ],
-    [
-        'badge' => 'Acronis',
-        'title' => 'Disaster Recovery & Cyber Protection',
-        'desc' => 'Unified endpoint, server, and Microsoft 365 backup paired with AI-driven anti-ransomware defense and rapid DR failover.',
-        'href' => '/products?brand=acronis',
-        'linkText' => 'Explore Acronis',
-    ],
-    [
-        'badge' => 'BDCOM',
-        'title' => 'Enterprise Switching & Core Networks',
-        'desc' => 'High-density managed and PoE enterprise switches engineered for reliable campus, CCTV, and data-center switching.',
-        'href' => '/products?brand=bdcom',
-        'linkText' => 'Explore BDCOM Switches',
-    ],
-    [
-        'badge' => 'DrayTek',
-        'title' => 'Secure Routing, VPN & Managed Wi-Fi',
-        'desc' => 'Multi-WAN VPN routers, robust firewalls, and centralized AP/switch management for branches and growing teams.',
-        'href' => '/products?brand=draytek',
-        'linkText' => 'Explore DrayTek Routers',
-    ],
-    [
-        'badge' => 'SYNALYZE',
-        'title' => 'Surveillance & Audit Analytics',
-        'desc' => 'Centralized IP camera management and real-time NAS file-event auditing with instant alerts and compliance-ready reporting.',
-        'href' => 'https://www.synalyze.net/',
-        'external' => true,
-        'linkText' => 'Visit SYNALYZE',
-    ],
-];
-
-$workflow = [
-    ['step' => '01', 'title' => 'Discovery & Sizing', 'desc' => 'We map your storage growth, user concurrency, security posture, and recovery objectives.'],
-    ['step' => '02', 'title' => 'Architecture & PoC', 'desc' => 'Our pre-sales engineers design the solution and validate compatibility in local test labs.'],
-    ['step' => '03', 'title' => 'Deployment & QA', 'desc' => 'Certified specialists handle installation, migration, hardening, and team handover.'],
-    ['step' => '04', 'title' => 'Lifecycle & VIP SLA', 'desc' => 'Ongoing maintenance, local spares, AWR swaps, and proactive VIP support keep you online.'],
-];
-
-$kwsa = [
-    [
-        'key' => 'knowledge',
-        'icon' => 'bulb',
-        'title' => 'Knowledge',
-        'desc' => 'We have unrivaled knowledge; our expert team of professionals is capable of providing solutions for all your network and infrastructure needs.',
-    ],
-    [
-        'key' => 'warranty',
-        'icon' => 'shield',
-        'title' => 'Warranty',
-        'desc' => 'Being your trusted IT partner for more than a decade, we are committed to delivering one- to five-year warranty coverage across our products, backed by local spares.',
-    ],
-    [
-        'key' => 'support',
-        'icon' => 'headset',
-        'title' => 'Support',
-        'desc' => 'Our in-house team of experts is dedicated to delivering indisputable support service beyond your expectations whenever your business requires it.',
-    ],
-    [
-        'key' => 'availability',
-        'icon' => 'sparkle',
-        'title' => 'Availability',
-        'desc' => 'We never put you in trouble—maintaining ready local stock, spares availability, and dedicated technical resources to ensure continuous operational readiness.',
-    ],
-];
+$resolveHref = function (string $href): string {
+    if ($href === '' || str_starts_with($href, '#') || str_starts_with($href, 'http://') || str_starts_with($href, 'https://') || str_starts_with($href, 'mailto:') || str_starts_with($href, 'tel:')) {
+        return $href;
+    }
+    return url($href);
+};
 
 ob_start();
 ?>
@@ -188,7 +80,7 @@ ob_start();
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
   .pillar-card {
     display: flex;
@@ -259,19 +151,24 @@ ob_start();
   }
   .spec-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
+  }
+  .spec-grid.spec-grid--5 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .spec-card {
-    grid-column: span 2;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     padding: 1.85rem;
   }
-  .spec-card:nth-child(4),
-  .spec-card:nth-child(5) {
+  .spec-grid--5 .spec-card {
+    grid-column: span 2;
+  }
+  .spec-grid--5 .spec-card:nth-child(4),
+  .spec-grid--5 .spec-card:nth-child(5) {
     grid-column: span 3;
   }
   .spec-link {
@@ -324,7 +221,7 @@ ob_start();
   }
   .workflow-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.25rem;
     margin-top: 2.5rem;
   }
@@ -339,17 +236,6 @@ ob_start();
     font-weight: 800;
     color: #0a5cff;
     line-height: 1;
-  }
-  .support-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .support-box {
-    padding: 1.6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
   }
   /* Why Choose Us (KWSA Accordion) */
   .kwsa-grid {
@@ -458,15 +344,15 @@ ob_start();
   @media (max-width: 960px) {
     .pillars-grid,
     .spec-grid,
+    .spec-grid.spec-grid--5,
     .partner-banner,
     .workflow-grid,
-    .support-strip,
     .kwsa-grid {
       grid-template-columns: 1fr;
     }
-    .spec-card,
-    .spec-card:nth-child(4),
-    .spec-card:nth-child(5) {
+    .spec-grid--5 .spec-card,
+    .spec-grid--5 .spec-card:nth-child(4),
+    .spec-grid--5 .spec-card:nth-child(5) {
       grid-column: span 1;
     }
     .kwsa-container {
@@ -488,188 +374,226 @@ ob_start();
 <div class="page-container">
   <!-- 1. Hero Banner -->
   <section class="services-hero-banner">
-    <span class="badge inline-block mb-3 relative z-10" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;">
-      Value-Added Services &amp; Support
-    </span>
+    <?php if (!empty($hero['badge'])): ?>
+      <span class="badge inline-block mb-3 relative z-10" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;">
+        <?= e($hero['badge']) ?>
+      </span>
+    <?php endif; ?>
     <h1 class="text-[clamp(2.1rem,4vw,3.3rem)] font-bold mb-4 tracking-[-0.02em] leading-tight relative z-10">
-      End-to-End IT Infrastructure Services
+      <?= e($hero['title'] ?? 'End-to-End IT Infrastructure Services') ?>
     </h1>
-    <p class="text-white/85 text-lg leading-relaxed max-w-[760px] mx-auto relative z-10">
-      Operating since 2003, Active Solutions goes beyond hardware supply—delivering architecture consulting, certified deployment, local spares, and 24/7 enterprise support across Sri Lanka.
-    </p>
+    <?php if (!empty($hero['subtitle'])): ?>
+      <p class="text-white/85 text-lg leading-relaxed max-w-[760px] mx-auto relative z-10">
+        <?= e($hero['subtitle']) ?>
+      </p>
+    <?php endif; ?>
     <div class="services-hero-actions">
-      <a class="btn" href="<?= url('/contact') ?>">
-        <span>Request a Consultation</span>
-        <?= icon('arrow') ?>
-      </a>
-      <a class="services-hero-secondary" href="<?= url('/reseller-register') ?>">
-        <span>Partner With Us</span>
-        <?= icon('arrow') ?>
-      </a>
+      <?php if (!empty($hero['primary_label'])): ?>
+        <a class="btn" href="<?= e($resolveHref($hero['primary_href'] ?? '/contact')) ?>">
+          <span><?= e($hero['primary_label']) ?></span>
+          <?= icon('arrow') ?>
+        </a>
+      <?php endif; ?>
+      <?php if (!empty($hero['secondary_label'])): ?>
+        <a class="services-hero-secondary" href="<?= e($resolveHref($hero['secondary_href'] ?? '/reseller-register')) ?>">
+          <span><?= e($hero['secondary_label']) ?></span>
+          <?= icon('arrow') ?>
+        </a>
+      <?php endif; ?>
     </div>
   </section>
 
   <!-- 2. Core Service Pillars -->
+  <?php if (!empty($pillarItems)): ?>
   <section class="services-section">
     <div class="text-center max-w-[680px] mx-auto mb-10">
-      <span class="badge inline-block mb-3">Core Capabilities</span>
+      <?php if (!empty($pillars['badge'])): ?>
+        <span class="badge inline-block mb-3"><?= e($pillars['badge']) ?></span>
+      <?php endif; ?>
       <h2 class="text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-navy mb-3 tracking-[-0.02em]">
-        Complete Lifecycle Infrastructure Delivery
+        <?= e($pillars['title'] ?? '') ?>
       </h2>
-      <p class="text-navy-600 text-base leading-relaxed">
-        From initial sizing and PoC validation to mission-critical maintenance and Advanced Warranty Replacements.
-      </p>
+      <?php if (!empty($pillars['subtitle'])): ?>
+        <p class="text-navy-600 text-base leading-relaxed">
+          <?= e($pillars['subtitle']) ?>
+        </p>
+      <?php endif; ?>
     </div>
 
     <div class="pillars-grid">
-      <?php foreach ($pillars as $p): ?>
-        <article id="<?= e($p['id']) ?>" class="standard-card as-3d-card pillar-card services-anchor">
+      <?php foreach ($pillarItems as $p): ?>
+        <article id="<?= e($p['id'] ?? '') ?>" class="standard-card as-3d-card pillar-card services-anchor">
           <div class="pillar-head">
-            <div class="pillar-icon"><?= icon($p['icon']) ?></div>
-            <span class="pillar-tag"><?= e($p['tag']) ?></span>
+            <div class="pillar-icon"><?= icon($p['icon'] ?? 'shield') ?></div>
+            <span class="pillar-tag"><?= e($p['tag'] ?? '') ?></span>
           </div>
-          <h3 class="text-xl font-bold text-navy m-0"><?= e($p['title']) ?></h3>
-          <p class="text-navy-600 text-[0.94rem] leading-relaxed m-0"><?= e($p['summary']) ?></p>
-          <ul class="pillar-list">
-            <?php foreach ($p['points'] as $pt): ?>
-              <li><?= e($pt) ?></li>
-            <?php endforeach; ?>
-          </ul>
-          <a class="btn w-full justify-center" href="<?= url($p['ctaHref']) ?>">
-            <span><?= e($p['ctaLabel']) ?></span>
-            <?= icon('arrow') ?>
-          </a>
+          <h3 class="text-xl font-bold text-navy m-0"><?= e($p['title'] ?? '') ?></h3>
+          <p class="text-navy-600 text-[0.94rem] leading-relaxed m-0"><?= e($p['summary'] ?? '') ?></p>
+          <?php if (!empty($p['points'])): ?>
+            <ul class="pillar-list">
+              <?php foreach ($p['points'] as $pt): ?>
+                <li><?= e($pt) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+          <?php if (!empty($p['ctaLabel'])): ?>
+            <a class="btn w-full justify-center" href="<?= e($resolveHref($p['ctaHref'] ?? '/contact')) ?>">
+              <span><?= e($p['ctaLabel']) ?></span>
+              <?= icon('arrow') ?>
+            </a>
+          <?php endif; ?>
         </article>
       <?php endforeach; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- 3. Technology Specializations -->
+  <?php if (!empty($domainItems)): ?>
   <section class="services-section">
     <div class="text-center max-w-[680px] mx-auto mb-10">
-      <span class="badge inline-block mb-3">Technology Domains</span>
+      <?php if (!empty($domains['badge'])): ?>
+        <span class="badge inline-block mb-3"><?= e($domains['badge']) ?></span>
+      <?php endif; ?>
       <h2 class="text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-navy mb-3 tracking-[-0.02em]">
-        Specialized Across Every Layer
+        <?= e($domains['title'] ?? '') ?>
       </h2>
-      <p class="text-navy-600 text-base leading-relaxed">
-        Backed by sole agencies and authorized partnerships with globally trusted enterprise brands.
-      </p>
+      <?php if (!empty($domains['subtitle'])): ?>
+        <p class="text-navy-600 text-base leading-relaxed">
+          <?= e($domains['subtitle']) ?>
+        </p>
+      <?php endif; ?>
     </div>
 
-    <div class="spec-grid">
-      <?php foreach ($specializations as $sp): ?>
+    <div class="spec-grid<?= count($domainItems) === 5 ? ' spec-grid--5' : '' ?>">
+      <?php foreach ($domainItems as $sp): ?>
         <?php
-          $href = !empty($sp['external']) ? $sp['href'] : url($sp['href']);
+          $href = $resolveHref($sp['href'] ?? '/products');
           $extAttr = !empty($sp['external']) ? ' target="_blank" rel="noopener noreferrer"' : '';
         ?>
         <article class="standard-card as-3d-card spec-card">
-          <span class="badge w-fit"><?= e($sp['badge']) ?></span>
-          <h3 class="text-xl font-bold text-navy m-0"><?= e($sp['title']) ?></h3>
-          <p class="text-navy-600 text-[0.94rem] leading-relaxed m-0"><?= e($sp['desc']) ?></p>
-          <a class="spec-link" href="<?= e($href) ?>"<?= $extAttr ?>>
-            <span><?= e($sp['linkText']) ?></span>
-            <?= icon('arrow') ?>
-          </a>
+          <?php if (!empty($sp['badge'])): ?>
+            <span class="badge w-fit"><?= e($sp['badge']) ?></span>
+          <?php endif; ?>
+          <h3 class="text-xl font-bold text-navy m-0"><?= e($sp['title'] ?? '') ?></h3>
+          <p class="text-navy-600 text-[0.94rem] leading-relaxed m-0"><?= e($sp['desc'] ?? '') ?></p>
+          <?php if (!empty($sp['linkText'])): ?>
+            <a class="spec-link" href="<?= e($href) ?>"<?= $extAttr ?>>
+              <span><?= e($sp['linkText']) ?></span>
+              <?= icon('arrow') ?>
+            </a>
+          <?php endif; ?>
         </article>
       <?php endforeach; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- 4. Value-Added Reseller Enablement -->
+  <?php if (!empty($partner['title']) || !empty($perks)): ?>
   <section class="services-section">
     <div class="partner-banner mesh-gradient-bg">
       <div>
-        <span class="badge inline-block mb-3" style="border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;">
-          Channel &amp; Reseller Ecosystem
-        </span>
+        <?php if (!empty($partner['badge'])): ?>
+          <span class="badge inline-block mb-3" style="border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;">
+            <?= e($partner['badge']) ?>
+          </span>
+        <?php endif; ?>
         <h2 class="text-[clamp(1.6rem,3vw,2.25rem)] font-bold mb-3 leading-tight">
-          Built to Empower Sri Lanka’s Reseller Network
+          <?= e($partner['title'] ?? '') ?>
         </h2>
         <p class="text-white/85 text-base leading-relaxed mb-6">
-          We equip system integrators and channel partners with pre-sales engineering, hands-on training, test environments, and local warranty infrastructure to win enterprise deployments.
+          <?= e($partner['description'] ?? '') ?>
         </p>
-        <a class="btn" href="<?= url('/reseller-register') ?>">
-          <span>Register as a Re-Seller</span>
-          <?= icon('arrow') ?>
-        </a>
+        <?php if (!empty($partner['cta_label'])): ?>
+          <a class="btn" href="<?= e($resolveHref($partner['cta_href'] ?? '/reseller-register')) ?>">
+            <span><?= e($partner['cta_label']) ?></span>
+            <?= icon('arrow') ?>
+          </a>
+        <?php endif; ?>
       </div>
-      <div class="partner-perks">
-        <div class="partner-perk">
-          <strong>Technical Training</strong>
-          Partner enablement sessions &amp; product certification guidance.
+      <?php if (!empty($perks)): ?>
+        <div class="partner-perks">
+          <?php foreach ($perks as $pk): ?>
+            <div class="partner-perk">
+              <strong><?= e($pk['title'] ?? '') ?></strong>
+              <?= e($pk['description'] ?? '') ?>
+            </div>
+          <?php endforeach; ?>
         </div>
-        <div class="partner-perk">
-          <strong>Local Test Labs</strong>
-          Pre-sales PoC validation and rigorous QA testing before rollout.
-        </div>
-        <div class="partner-perk">
-          <strong>Local Spares &amp; AWR</strong>
-          Rapid hardware replacement and local spares to minimize downtime.
-        </div>
-        <div class="partner-perk">
-          <strong>Knowledge Base &amp; VIP</strong>
-          Dedicated engineering escalation and VIP partner support desk.
-        </div>
-      </div>
+      <?php endif; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- 5. Engagement Workflow -->
+  <?php if (!empty($workflowItems)): ?>
   <section class="services-section">
     <div class="text-center max-w-[660px] mx-auto mb-10">
-      <span class="badge inline-block mb-3">How We Deliver</span>
+      <?php if (!empty($workflow['badge'])): ?>
+        <span class="badge inline-block mb-3"><?= e($workflow['badge']) ?></span>
+      <?php endif; ?>
       <h2 class="text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-navy mb-3 tracking-[-0.02em]">
-        Our 4-Step Service Process
+        <?= e($workflow['title'] ?? '') ?>
       </h2>
     </div>
 
     <div class="workflow-grid">
-      <?php foreach ($workflow as $wf): ?>
+      <?php foreach ($workflowItems as $wf): ?>
         <div class="standard-card workflow-card">
-          <div class="workflow-num"><?= e($wf['step']) ?></div>
-          <h3 class="text-lg font-bold text-navy m-0"><?= e($wf['title']) ?></h3>
-          <p class="text-navy-600 text-sm leading-relaxed m-0"><?= e($wf['desc']) ?></p>
+          <div class="workflow-num"><?= e($wf['step'] ?? '') ?></div>
+          <h3 class="text-lg font-bold text-navy m-0"><?= e($wf['title'] ?? '') ?></h3>
+          <p class="text-navy-600 text-sm leading-relaxed m-0"><?= e($wf['desc'] ?? '') ?></p>
         </div>
       <?php endforeach; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- 6. Why Choose Us (Knowledge, Warranty, Support, Availability) -->
+  <?php if (!empty($kwsaItems)): ?>
   <section class="services-section">
     <div class="kwsa-grid">
       <div class="kwsa-intro">
-        <span class="kwsa-watermark" aria-hidden="true">WHY CHOOSE US</span>
-        <span class="badge inline-block mb-3 relative z-10">Why Choose Us</span>
+        <?php if (!empty($kwsa['watermark'])): ?>
+          <span class="kwsa-watermark" aria-hidden="true"><?= e($kwsa['watermark']) ?></span>
+        <?php endif; ?>
+        <?php if (!empty($kwsa['badge'])): ?>
+          <span class="badge inline-block mb-3 relative z-10"><?= e($kwsa['badge']) ?></span>
+        <?php endif; ?>
         <h2 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold text-navy mb-3 tracking-[-0.02em] leading-tight uppercase relative z-10">
-          We Are Experts in the IT Industry
+          <?= e($kwsa['title'] ?? '') ?>
         </h2>
         <p class="text-navy-600 text-base leading-relaxed mb-6 relative z-10">
-          Our diverse expertise in IT solutions has helped us and our clients leverage higher efficiencies in their IT infrastructure investments.
+          <?= e($kwsa['description'] ?? '') ?>
         </p>
-        <a class="btn relative z-10" href="<?= url('/reseller-register') ?>">
-          <span>Re-Seller Register</span>
-          <?= icon('arrow') ?>
-        </a>
+        <?php if (!empty($kwsa['cta_label'])): ?>
+          <a class="btn relative z-10" href="<?= e($resolveHref($kwsa['cta_href'] ?? '/reseller-register')) ?>">
+            <span><?= e($kwsa['cta_label']) ?></span>
+            <?= icon('arrow') ?>
+          </a>
+        <?php endif; ?>
       </div>
 
       <div class="kwsa-container" id="kwsa-container">
-        <?php foreach ($kwsa as $idx => $item): ?>
+        <?php foreach ($kwsaItems as $idx => $item): ?>
           <?php $expanded = $idx === 0; ?>
           <div class="kwsa-card<?= $expanded ? ' is-expanded' : '' ?>"
-               data-kwsa="<?= e($item['key']) ?>"
+               data-kwsa="<?= e($item['key'] ?? '') ?>"
                tabindex="0"
                role="button"
                aria-expanded="<?= $expanded ? 'true' : 'false' ?>">
-            <div class="kwsa-icon"><?= icon($item['icon']) ?></div>
-            <h3 class="kwsa-title"><?= e($item['title']) ?></h3>
-            <p class="kwsa-desc"><?= e($item['desc']) ?></p>
+            <div class="kwsa-icon"><?= icon($item['icon'] ?? 'bulb') ?></div>
+            <h3 class="kwsa-title"><?= e($item['title'] ?? '') ?></h3>
+            <p class="kwsa-desc"><?= e($item['desc'] ?? '') ?></p>
           </div>
         <?php endforeach; ?>
       </div>
     </div>
   </section>
-
+  <?php endif; ?>
 </div>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const kwsaCards = document.querySelectorAll('.kwsa-card');
