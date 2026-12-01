@@ -3,7 +3,7 @@
 $tone = $card['tone'] ?? 'light';
 $i    = $card['i'] ?? 1;
 ?>
-<article class="card tone-<?= e($tone) ?> as-3d-card" data-i="<?= (int)$i ?>" style="opacity:0">
+<article class="card tone-<?= e($tone) ?>" data-i="<?= (int)$i ?>" style="opacity:0">
   <?php if (!empty($card['badge'])): ?>
     <span class="badge"><?= e($card['badge']) ?></span>
   <?php endif; ?>
