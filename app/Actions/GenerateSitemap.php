@@ -12,17 +12,10 @@ class GenerateSitemap {
         $urls = [
             '/',
             '/about',
+            '/services',
             '/products',
             '/contact',
         ];
-
-        // Dynamic solutions
-        $solutions = Solution::getActiveSolutions();
-        foreach ($solutions as $s) {
-            if (($s['id'] ?? '') !== 'intro') {
-                $urls[] = '/solutions/' . $s['id'];
-            }
-        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

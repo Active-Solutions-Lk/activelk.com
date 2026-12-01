@@ -2,37 +2,120 @@
 $title = "Site Settings";
 ob_start();
 ?>
-<div class="max-w-3xl mx-auto">
-  <div class="admin-card">
-    <form method="POST" action="<?= url('/admin/settings/update') ?>" class="flex flex-col gap-5">
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_email">Head Office Sales Email</label>
-        <input type="email" id="contact_email" name="contact_email" value="<?= e($settings['contact_email'] ?? '') ?>" required
-               class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+<style>
+  .settings-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 768px) {
+    .settings-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="max-w-4xl mx-auto">
+  <form method="POST" action="<?= url('/admin/settings/update') ?>" class="flex flex-col" style="gap: 1.75rem;">
+    <!-- General & Contact Info -->
+    <div class="admin-card flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base font-bold text-navy m-0">General &amp; Head Office Details</h2>
+        <a href="<?= url('/contact') ?>" target="_blank" class="text-xs font-bold text-brand no-underline hover:underline">View Contact Page ↗</a>
       </div>
 
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_phone">Hot-line Number</label>
-        <input type="text" id="contact_phone" name="contact_phone" value="<?= e($settings['contact_phone'] ?? '') ?>" required
-               class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_email">Head Office Sales Email</label>
+          <input type="email" id="contact_email" name="contact_email" value="<?= e($settings['contact_email'] ?? '') ?>" required
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_phone">Hot-line Number</label>
+          <input type="text" id="contact_phone" name="contact_phone" value="<?= e($settings['contact_phone'] ?? '') ?>" required
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="head_office_address">Head Office Address</label>
-        <textarea id="head_office_address" name="head_office_address" rows="3" required
+        <textarea id="head_office_address" name="head_office_address" rows="2" required
                   class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($settings['head_office_address'] ?? '') ?></textarea>
       </div>
 
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="site_title">Global Site Title</label>
-        <input type="text" id="site_title" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>" required
-               class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="site_title">Global Site Title</label>
+          <input type="text" id="site_title" name="site_title" value="<?= e($settings['site_title'] ?? '') ?>" required
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="site_description">Meta Description</label>
+          <input type="text" id="site_description" name="site_description" value="<?= e($settings['site_description'] ?? '') ?>"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Page Header & Location Map -->
+    <div class="admin-card flex flex-col gap-5">
+      <h2 class="text-base font-bold text-navy m-0 border-b border-slate-100 pb-3">Contact Page Content &amp; Location Map</h2>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_badge">Contact Page Badge</label>
+          <input type="text" id="contact_badge" name="contact_badge" value="<?= e($settings['contact_badge'] ?? '') ?>" required
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_title">Contact Page Headline</label>
+          <input type="text" id="contact_title" name="contact_title" value="<?= e($settings['contact_title'] ?? '') ?>" required
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
       </div>
 
       <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="site_description">Meta Description</label>
-        <textarea id="site_description" name="site_description" rows="2"
-                  class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($settings['site_description'] ?? '') ?></textarea>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_subtitle">Contact Page Subtitle</label>
+        <textarea id="contact_subtitle" name="contact_subtitle" rows="2" required
+                  class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($settings['contact_subtitle'] ?? '') ?></textarea>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_email_hint">E-mail Card Hint</label>
+          <input type="text" id="contact_email_hint" name="contact_email_hint" value="<?= e($settings['contact_email_hint'] ?? '') ?>"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_phone_hint">Hot-line Card Hint</label>
+          <input type="text" id="contact_phone_hint" name="contact_phone_hint" value="<?= e($settings['contact_phone_hint'] ?? '') ?>"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_location_heading">Location Section Heading</label>
+          <input type="text" id="contact_location_heading" name="contact_location_heading" value="<?= e($settings['contact_location_heading'] ?? '') ?>"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_map_link_url">Open in Google Maps Link (Optional)</label>
+          <input type="url" id="contact_map_link_url" name="contact_map_link_url" value="<?= e($settings['contact_map_link_url'] ?? '') ?>"
+                 placeholder="Leave blank to auto-generate from address"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="contact_map_embed_url">Google Maps Embed / Street View URL (or iframe code)</label>
+        <textarea id="contact_map_embed_url" name="contact_map_embed_url" rows="3" required
+                  class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($settings['contact_map_embed_url'] ?? '') ?></textarea>
       </div>
 
       <div class="flex justify-end pt-3 border-t border-slate-100">
@@ -40,8 +123,8 @@ ob_start();
           Save Settings
         </button>
       </div>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
 <?php
 $content = ob_get_clean();

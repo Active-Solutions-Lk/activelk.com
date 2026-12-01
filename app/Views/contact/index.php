@@ -5,6 +5,15 @@ $contactEmail = Setting::get('contact_email', 'sales@activelk.com');
 $contactPhone = Setting::get('contact_phone', '011 2 818 691');
 $officeAddress = Setting::get('head_office_address', "32/2-2/1, Nandimithra Place,\nColombo 06, Sri Lanka");
 $phoneClean = preg_replace('/[^0-9+]/', '', $contactPhone);
+$contactBadge = Setting::get('contact_badge', 'Get in Touch');
+$contactTitle = Setting::get('contact_title', 'Let’s Build Something Reliable');
+$contactSubtitle = Setting::get('contact_subtitle', 'If you would like further information on us or our products, please write to us. We will get back at the earliest.');
+$contactEmailHint = Setting::get('contact_email_hint', 'Send us an inquiry anytime');
+$contactPhoneHint = Setting::get('contact_phone_hint', 'Talk directly with our team');
+$locationHeading = Setting::get('contact_location_heading', 'Our Location');
+$mapEmbedUrl = Setting::get('contact_map_embed_url', 'https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469');
+$mapLinkOverride = trim((string)Setting::get('contact_map_link_url', ''));
+$mapLinkUrl = $mapLinkOverride !== '' ? $mapLinkOverride : ('https://maps.google.com/?q=' . urlencode(str_replace("\n", ", ", $officeAddress)));
 ob_start();
 ?>
 <style>
@@ -101,12 +110,12 @@ ob_start();
 </style>
 <div class="page-container">
   <div class="text-center max-w-[680px] mx-auto mb-12">
-    <span class="badge inline-block mb-3">Get in Touch</span>
+    <span class="badge inline-block mb-3"><?= e($contactBadge) ?></span>
     <h1 class="text-[clamp(2rem,4vw,3.2rem)] font-bold mb-4 tracking-[-0.02em] leading-tight">
-      Let’s Build Something Reliable
+      <?= e($contactTitle) ?>
     </h1>
     <p class="text-navy-600 text-lg leading-relaxed">
-      If you would like further information on us or our products, please write to us. We will get back at the earliest.
+      <?= e($contactSubtitle) ?>
     </p>
   </div>
 
@@ -131,7 +140,7 @@ ob_start();
       <div>
         <h2 class="contact-info-label">E-mail</h2>
         <span class="contact-info-value inline-block mt-1"><?= e($contactEmail) ?></span>
-        <p class="contact-info-hint">Send us an inquiry anytime</p>
+        <p class="contact-info-hint"><?= e($contactEmailHint) ?></p>
       </div>
     </a>
 
@@ -142,7 +151,7 @@ ob_start();
       <div>
         <h2 class="contact-info-label">Hot-line</h2>
         <span class="contact-info-value inline-block mt-1"><?= e($contactPhone) ?></span>
-        <p class="contact-info-hint">Talk directly with our team</p>
+        <p class="contact-info-hint"><?= e($contactPhoneHint) ?></p>
       </div>
     </a>
   </div>
@@ -194,10 +203,10 @@ ob_start();
   <div id="our-location" class="standard-card contact-map-card">
     <div class="p-6 flex flex-wrap items-center justify-between gap-4 border-b border-navy/10">
       <div>
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-navy-500">Our Location</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-navy-500"><?= e($locationHeading) ?></h2>
         <p class="text-[0.95rem] text-navy-800 mt-0.5"><?= e(str_replace("\n", ", ", $officeAddress)) ?></p>
       </div>
-      <a class="text-sm font-semibold text-brand hover:underline" href="https://maps.google.com/?q=<?= urlencode(str_replace("\n", ", ", $officeAddress)) ?>" target="_blank" rel="noopener noreferrer">
+      <a class="text-sm font-semibold text-brand hover:underline" href="<?= e($mapLinkUrl) ?>" target="_blank" rel="noopener noreferrer">
         Open in Google Maps →
       </a>
     </div>
@@ -206,7 +215,7 @@ ob_start();
       title="Active Solutions Head Office Map"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+      src="<?= e($mapEmbedUrl) ?>" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
     </iframe>
   </div>
 </div>

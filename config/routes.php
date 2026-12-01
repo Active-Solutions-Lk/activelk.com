@@ -11,8 +11,6 @@ return [
     ['GET',  '/services',          'ServiceController',    'index'],
     ['GET',  '/products',          'ProductController',    'index'],
     ['GET',  '/products/{slug}',   'ProductController',    'show'],
-    ['GET',  '/solutions',         'ProductController',    'index'],
-    ['GET',  '/solutions/{slug}',  'ProductController',    'show'],
     ['GET',  '/contact',           'ContactController',    'index'],
     ['POST', '/contact',           'ContactController',    'store'],
     ['GET',  '/reseller-register', 'ResellerController',   'index'],

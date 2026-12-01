@@ -14,11 +14,19 @@ class SettingController {
         if ($auth) return $auth;
 
         $settings = [
-            'contact_email' => Setting::get('contact_email', 'sales@activelk.com'),
-            'contact_phone' => Setting::get('contact_phone', '011 2 818 691'),
-            'head_office_address' => Setting::get('head_office_address', '32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka'),
-            'site_title' => Setting::get('site_title', 'Active Solutions | Value Added Distributor'),
-            'site_description' => Setting::get('site_description', 'Storage, networking and security solutions from the brands businesses trust.')
+            'contact_email'            => Setting::get('contact_email', 'sales@activelk.com'),
+            'contact_phone'            => Setting::get('contact_phone', '011 2 818 691'),
+            'head_office_address'      => Setting::get('head_office_address', '32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka'),
+            'site_title'               => Setting::get('site_title', 'Active Solutions | Value Added Distributor'),
+            'site_description'         => Setting::get('site_description', 'Storage, networking and security solutions from the brands businesses trust.'),
+            'contact_badge'            => Setting::get('contact_badge', 'Get in Touch'),
+            'contact_title'            => Setting::get('contact_title', 'Let’s Build Something Reliable'),
+            'contact_subtitle'         => Setting::get('contact_subtitle', 'If you would like further information on us or our products, please write to us. We will get back at the earliest.'),
+            'contact_email_hint'       => Setting::get('contact_email_hint', 'Send us an inquiry anytime'),
+            'contact_phone_hint'       => Setting::get('contact_phone_hint', 'Talk directly with our team'),
+            'contact_location_heading' => Setting::get('contact_location_heading', 'Our Location'),
+            'contact_map_embed_url'    => Setting::get('contact_map_embed_url', 'https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469'),
+            'contact_map_link_url'     => Setting::get('contact_map_link_url', ''),
         ];
 
         return view('admin/settings/index', [
@@ -34,13 +42,32 @@ class SettingController {
 
         if (session_status() === PHP_SESSION_NONE) session_start();
 
-        $keys = ['contact_email', 'contact_phone', 'head_office_address', 'site_title', 'site_description'];
-        foreach ($keys as $k) {
+        $requiredKeys = [
+            'contact_email',
+            'contact_phone',
+            'head_office_address',
+            'site_title',
+            'site_description',
+            'contact_badge',
+            'contact_title',
+            'contact_subtitle',
+            'contact_email_hint',
+            'contact_phone_hint',
+            'contact_location_heading',
+            'contact_map_embed_url',
+        ];
+        foreach ($requiredKeys as $k) {
             $val = trim((string)$req->post($k, ''));
+            if ($k === 'contact_map_embed_url' && preg_match('/src=["\']([^"\']+)["\']/i', $val, $m)) {
+                $val = trim($m[1]);
+            }
             if ($val !== '') {
                 Setting::set($k, $val);
             }
         }
+
+        // Optional override for Google Maps link (empty falls back to address query)
+        Setting::set('contact_map_link_url', trim((string)$req->post('contact_map_link_url', '')));
 
         $_SESSION['flash_success'] = 'Site settings updated successfully.';
         $res = new Response();
