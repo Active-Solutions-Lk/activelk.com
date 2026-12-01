@@ -10,7 +10,11 @@ use App\Models\Product;
 class ProductController {
     public function index(Request $req): Response {
         $products = Product::getAllActive();
+        $allowedBrands = ['all', 'acronis', 'bdcom', 'draytek', 'synology'];
         $selectedBrand = strtolower((string)$req->get('brand', 'all'));
+        if (!in_array($selectedBrand, $allowedBrands, true)) {
+            $selectedBrand = 'all';
+        }
         
         return view('products/index', [
             'products' => $products,

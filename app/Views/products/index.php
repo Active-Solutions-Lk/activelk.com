@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Entrance Reveal Animation with GSAP
   if (typeof gsap !== 'undefined') {
-    gsap.from('.product-card', {
+    gsap.from('.product-card:not([style*="display: none"])', {
       opacity: 0,
       y: 20,
       duration: 0.5,
