@@ -27,6 +27,11 @@ class SettingController {
             'contact_location_heading' => Setting::get('contact_location_heading', 'Our Location'),
             'contact_map_embed_url'    => Setting::get('contact_map_embed_url', 'https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469'),
             'contact_map_link_url'     => Setting::get('contact_map_link_url', ''),
+            'social_linkedin'          => Setting::get('social_linkedin', 'https://lk.linkedin.com/company/active-solutions-sri-lanka'),
+            'social_facebook'          => Setting::get('social_facebook', 'https://www.facebook.com/activelk/'),
+            'social_instagram'         => Setting::get('social_instagram', 'https://www.instagram.com/activesolutionssl/'),
+            'social_youtube'           => Setting::get('social_youtube', ''),
+            'social_x'                 => Setting::get('social_x', ''),
         ];
 
         return view('admin/settings/index', [
@@ -68,6 +73,12 @@ class SettingController {
 
         // Optional override for Google Maps link (empty falls back to address query)
         Setting::set('contact_map_link_url', trim((string)$req->post('contact_map_link_url', '')));
+
+        // Social media links (empty hides the icon on the frontend)
+        $socialKeys = ['social_linkedin', 'social_facebook', 'social_instagram', 'social_youtube', 'social_x'];
+        foreach ($socialKeys as $sk) {
+            Setting::set($sk, trim((string)$req->post($sk, '')));
+        }
 
         $_SESSION['flash_success'] = 'Site settings updated successfully.';
         $res = new Response();

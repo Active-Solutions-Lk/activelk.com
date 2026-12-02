@@ -156,6 +156,23 @@ ob_start();
     </a>
   </div>
 
+  <?php $contactSocials = social_links(); if ($contactSocials): ?>
+  <div class="flex flex-wrap items-center justify-center gap-3 max-w-[1000px] mx-auto mb-10">
+    <span class="text-xs font-bold uppercase tracking-wider text-navy-600 mr-1">Connect with us:</span>
+    <?php foreach ($contactSocials as $soc): ?>
+      <a href="<?= e($soc['href']) ?>"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-pill bg-white border border-navy/10 text-sm font-semibold text-navy no-underline shadow-sm transition-all duration-200 hover:border-brand hover:text-brand hover:-translate-y-0.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <?= $soc['svg'] ?>
+        </svg>
+        <span><?= e($soc['label']) ?></span>
+      </a>
+    <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
+
   <div class="standard-card contact-form-card p-[clamp(2rem,4vw,3rem)]">
       <div id="form-alert" class="hidden p-4 rounded-lg mb-6 text-[0.95rem]"></div>
 

@@ -117,6 +117,55 @@ ob_start();
         <textarea id="contact_map_embed_url" name="contact_map_embed_url" rows="3" required
                   class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($settings['contact_map_embed_url'] ?? '') ?></textarea>
       </div>
+    </div>
+
+    <!-- Social Media Pages -->
+    <div class="admin-card flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base font-bold text-navy m-0">Social Media Pages</h2>
+        <span class="text-xs text-slate-500">Leave blank to hide a platform from the website &amp; footer</span>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="social_linkedin">LinkedIn URL</label>
+          <input type="url" id="social_linkedin" name="social_linkedin" value="<?= e($settings['social_linkedin'] ?? '') ?>"
+                 placeholder="https://lk.linkedin.com/company/active-solutions-sri-lanka"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="social_facebook">Facebook URL</label>
+          <input type="url" id="social_facebook" name="social_facebook" value="<?= e($settings['social_facebook'] ?? '') ?>"
+                 placeholder="https://www.facebook.com/activelk/"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="social_instagram">Instagram URL</label>
+          <input type="url" id="social_instagram" name="social_instagram" value="<?= e($settings['social_instagram'] ?? '') ?>"
+                 placeholder="https://www.instagram.com/activesolutionssl/"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="social_youtube">YouTube URL (Optional)</label>
+          <input type="url" id="social_youtube" name="social_youtube" value="<?= e($settings['social_youtube'] ?? '') ?>"
+                 placeholder="https://www.youtube.com/@..."
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="social_x">X (Twitter) URL (Optional)</label>
+          <input type="url" id="social_x" name="social_x" value="<?= e($settings['social_x'] ?? '') ?>"
+                 placeholder="https://x.com/..."
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
 
       <div class="flex justify-end pt-3 border-t border-slate-100">
         <button type="submit" class="btn h-10 px-6 text-xs font-semibold cursor-pointer border-0">
