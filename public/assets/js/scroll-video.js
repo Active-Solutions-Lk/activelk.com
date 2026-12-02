@@ -57,9 +57,6 @@
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, stopTour, { passive: true }));
 
   const toggle = $('.nav-toggle');
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(topbar.classList.toggle('is-open')));
-  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-tour]');
     if (t) { if (!isStatic) startTour(); return; }
@@ -68,7 +65,8 @@
     if (g || c) {
       e.preventDefault(); stopTour();
       if (g) goTo(+g.dataset.goto); else $('#contact').scrollIntoView({ behavior: 'smooth' });
-      topbar.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false');
+      topbar.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
     }
   });
   dots.forEach((d) => d.addEventListener('click', () => { stopTour(); goTo(+d.dataset.i); }));
