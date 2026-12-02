@@ -46,6 +46,23 @@ try {
         echo "[WARN] schema.sql not found at {$schemaFile}\n";
     }
 
+    // Ensure new product detail columns exist on existing installations
+    $existingCols = $pdo->query("SHOW COLUMNS FROM products")->fetchAll(PDO::FETCH_COLUMN);
+    $alterStmts = [];
+    if (!in_array('description', $existingCols, true)) {
+        $alterStmts[] = "ADD COLUMN description TEXT NULL AFTER subtitle";
+    }
+    if (!in_array('specifications', $existingCols, true)) {
+        $alterStmts[] = "ADD COLUMN specifications JSON NULL AFTER features";
+    }
+    if (!in_array('datasheet_url', $existingCols, true)) {
+        $alterStmts[] = "ADD COLUMN datasheet_url VARCHAR(255) NULL AFTER specifications";
+    }
+    if (!empty($alterStmts)) {
+        $pdo->exec("ALTER TABLE products " . implode(', ', $alterStmts));
+        echo "[OK] Added product detail columns (" . count($alterStmts) . ").\n\n";
+    }
+
     $seedFile = __DIR__ . '/seed.sql';
     if (file_exists($seedFile)) {
         echo "Seeding initial data from database/seed.sql...\n";

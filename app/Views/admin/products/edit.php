@@ -124,6 +124,39 @@ $currentTags = (array)($product['filter_tags'] ?? []);
                   class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($featuresText) ?></textarea>
       </div>
 
+      <!-- Product Overview & Datasheet -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="description">Product Overview / Detailed Description</label>
+        <textarea id="description" name="description" rows="3" placeholder="Detailed overview shown on the product detail page..."
+                  class="w-full p-3 rounded-lg border border-slate-200 text-xs font-inherit resize-y leading-relaxed"><?= e($product['description'] ?? '') ?></textarea>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="datasheet_url">Datasheet PDF (Path/URL or Upload PDF)</label>
+        <input type="text" id="datasheet_url" name="datasheet_url" value="<?= e($product['datasheet_url'] ?? '') ?>" placeholder="https://... or assets/datasheets/..."
+               class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit mb-2">
+        <input type="file" name="datasheet_file" accept=".pdf"
+               class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100">
+      </div>
+
+      <!-- Technical Specifications Table -->
+      <?php $currentSpecs = is_array($product['specifications'] ?? null) ? $product['specifications'] : []; ?>
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 m-0">Technical Specifications Table</label>
+          <button type="button" id="add-spec-row" class="text-xs font-bold text-brand bg-sky-50 border border-sky-200 rounded-lg px-3 py-1.5 cursor-pointer">+ Add Spec Row</button>
+        </div>
+        <div id="specs-list" class="flex flex-col gap-2" data-next-index="<?= count($currentSpecs) ?>">
+          <?php foreach ($currentSpecs as $si => $sp): ?>
+            <div style="display:grid;grid-template-columns:1fr 1.6fr auto;gap:0.6rem;align-items:center;" class="spec-row">
+              <input type="text" name="specifications[<?= $si ?>][label]" value="<?= e($sp['label'] ?? '') ?>" placeholder="Specification" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+              <input type="text" name="specifications[<?= $si ?>][value]" value="<?= e($sp['value'] ?? '') ?>" placeholder="Detail" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+              <button type="button" class="remove-spec-row text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 cursor-pointer">Delete</button>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
       <!-- Filter Tags Selection Matrix -->
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-2">Assign Filter Tags (Matches catalog sidebar)</label>
@@ -190,6 +223,31 @@ $currentTags = (array)($product['filter_tags'] ?? []);
     </form>
   </div>
 </div>
+
+<template id="tpl-spec-row">
+  <div style="display:grid;grid-template-columns:1fr 1.6fr auto;gap:0.6rem;align-items:center;" class="spec-row">
+    <input type="text" name="specifications[__IDX__][label]" placeholder="Specification (e.g. PoE Budget)" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+    <input type="text" name="specifications[__IDX__][value]" placeholder="Detail (e.g. 180W IEEE 802.3af/at)" class="h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+    <button type="button" class="remove-spec-row text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 cursor-pointer">Delete</button>
+  </div>
+</template>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const list = document.getElementById('specs-list');
+  const tpl = document.getElementById('tpl-spec-row');
+  document.getElementById('add-spec-row')?.addEventListener('click', () => {
+    const idx = parseInt(list.dataset.nextIndex || '0', 10);
+    list.dataset.nextIndex = String(idx + 1);
+    const wrap = document.createElement('div');
+    wrap.innerHTML = tpl.innerHTML.replace(/__IDX__/g, String(idx)).trim();
+    if (wrap.firstElementChild) list.appendChild(wrap.firstElementChild);
+  });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.remove-spec-row');
+    if (btn) btn.closest('.spec-row')?.remove();
+  });
+});
+</script>
 <?php
 $content = ob_get_clean();
 require dirname(__DIR__) . '/layout/base.php';

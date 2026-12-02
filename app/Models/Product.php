@@ -19,6 +19,9 @@ class Product extends Model {
                     if (isset($row['features']) && is_string($row['features'])) {
                         $row['features'] = json_decode($row['features'], true);
                     }
+                    if (isset($row['specifications']) && is_string($row['specifications'])) {
+                        $row['specifications'] = json_decode($row['specifications'], true);
+                    }
                     if (isset($row['filter_tags']) && is_string($row['filter_tags'])) {
                         $row['filter_tags'] = json_decode($row['filter_tags'], true);
                     }
@@ -41,6 +44,9 @@ class Product extends Model {
             if ($row) {
                 if (isset($row['features']) && is_string($row['features'])) {
                     $row['features'] = json_decode($row['features'], true);
+                }
+                if (isset($row['specifications']) && is_string($row['specifications'])) {
+                    $row['specifications'] = json_decode($row['specifications'], true);
                 }
                 if (isset($row['filter_tags']) && is_string($row['filter_tags'])) {
                     $row['filter_tags'] = json_decode($row['filter_tags'], true);
@@ -66,6 +72,18 @@ class Product extends Model {
             }
         }
         return null;
+    }
+
+    public static function getRelated(string $brandSlug, string $excludeSlug, int $limit = 4): array {
+        $all = static::getAllActive();
+        $related = [];
+        foreach ($all as $item) {
+            if (($item['brand_slug'] ?? '') === $brandSlug && ($item['slug'] ?? '') !== $excludeSlug) {
+                $related[] = $item;
+                if (count($related) >= $limit) break;
+            }
+        }
+        return $related;
     }
 
     public static function getDefaultProducts(): array {

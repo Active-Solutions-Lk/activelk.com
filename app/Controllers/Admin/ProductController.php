@@ -59,6 +59,12 @@ class ProductController {
         $subtitle = trim((string)$req->post('subtitle', ''));
         $tags = (array)$req->post('filter_tags', []);
         $rawFeatures = trim((string)$req->post('features_text', ''));
+        $description = trim((string)$req->post('description', ''));
+        $specs = $this->parseSpecs($req);
+        $datasheetUrl = trim((string)$req->post('datasheet_url', ''));
+        if ($uploadedSheet = $this->handleDatasheetUpload($_FILES['datasheet_file'] ?? null)) {
+            $datasheetUrl = $uploadedSheet;
+        }
 
         // Split features by newline
         $features = array_values(array_filter(
@@ -92,8 +98,8 @@ class ProductController {
         try {
             $db = Product::getDb();
             $stmt = $db->prepare("
-                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, image, features, filter_tags, is_active)
-                VALUES (:brand, :model, :slug, :cat, :sub, :img, :feat, :tags, 1)
+                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, description, image, features, specifications, datasheet_url, filter_tags, is_active)
+                VALUES (:brand, :model, :slug, :cat, :sub, :desc, :img, :feat, :specs, :sheet, :tags, 1)
             ");
             $stmt->execute([
                 'brand' => $brand,
@@ -101,8 +107,11 @@ class ProductController {
                 'slug'  => $slug,
                 'cat'   => $category,
                 'sub'   => $subtitle,
+                'desc'  => $description !== '' ? $description : null,
                 'img'   => $imagePath,
                 'feat'  => json_encode($features),
+                'specs' => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+                'sheet' => $datasheetUrl !== '' ? $datasheetUrl : null,
                 'tags'  => json_encode(array_merge([$brand], $tags))
             ]);
             $_SESSION['flash_success'] = "Product '{$model}' created successfully.";
@@ -148,6 +157,12 @@ class ProductController {
         $subtitle = trim((string)$req->post('subtitle', ''));
         $tags = (array)$req->post('filter_tags', []);
         $rawFeatures = trim((string)$req->post('features_text', ''));
+        $description = trim((string)$req->post('description', ''));
+        $specs = $this->parseSpecs($req);
+        $datasheetUrl = trim((string)$req->post('datasheet_url', ''));
+        if ($uploadedSheet = $this->handleDatasheetUpload($_FILES['datasheet_file'] ?? null)) {
+            $datasheetUrl = $uploadedSheet;
+        }
 
         $features = array_values(array_filter(
             array_map('trim', explode("\n", $rawFeatures)),
@@ -184,7 +199,7 @@ class ProductController {
             $stmt = $db->prepare("
                 UPDATE products 
                 SET brand_slug = :brand, model_name = :model, slug = :slug, category = :cat, subtitle = :sub, 
-                    image = :img, features = :feat, filter_tags = :tags
+                    description = :desc, image = :img, features = :feat, specifications = :specs, datasheet_url = :sheet, filter_tags = :tags
                 WHERE id = :id
             ");
             $stmt->execute([
@@ -194,8 +209,11 @@ class ProductController {
                 'slug'  => $slug,
                 'cat'   => $category,
                 'sub'   => $subtitle,
+                'desc'  => $description !== '' ? $description : null,
                 'img'   => $imagePath,
                 'feat'  => json_encode($features),
+                'specs' => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+                'sheet' => $datasheetUrl !== '' ? $datasheetUrl : null,
                 'tags'  => json_encode(array_merge([$brand], $tags))
             ]);
             $_SESSION['flash_success'] = "Product '{$model}' updated successfully.";
@@ -225,5 +243,42 @@ class ProductController {
 
         $res = new Response();
         return $res->redirect(url('/admin/products'));
+    }
+
+    private function parseSpecs(Request $req): array {
+        $specs = [];
+        foreach ((array)$req->post('specifications', []) as $row) {
+            $label = trim((string)($row['label'] ?? ''));
+            $value = trim((string)($row['value'] ?? ''));
+            if ($label === '' && $value === '') continue;
+            $specs[] = ['label' => $label, 'value' => $value];
+        }
+        return $specs;
+    }
+
+    private function handleDatasheetUpload(?array $file): ?string {
+        if (!$file || empty($file['tmp_name']) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            return null;
+        }
+        if (!is_uploaded_file($file['tmp_name'])) {
+            return null;
+        }
+        $ext = strtolower(pathinfo((string)($file['name'] ?? ''), PATHINFO_EXTENSION));
+        if ($ext !== 'pdf') {
+            return null;
+        }
+
+        $rootDir = dirname(__DIR__, 3);
+        $pubDir  = $rootDir . '/public/assets/datasheets';
+        $altDir  = $rootDir . '/assets/datasheets';
+        if (!is_dir($pubDir)) @mkdir($pubDir, 0775, true);
+        if (!is_dir($altDir)) @mkdir($altDir, 0775, true);
+
+        $filename = 'datasheet_' . time() . '_' . mt_rand(100, 999) . '.pdf';
+        if (@move_uploaded_file($file['tmp_name'], $pubDir . '/' . $filename)) {
+            @copy($pubDir . '/' . $filename, $altDir . '/' . $filename);
+            return 'assets/datasheets/' . $filename;
+        }
+        return null;
     }
 }

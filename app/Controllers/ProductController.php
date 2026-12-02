@@ -31,7 +31,8 @@ class ProductController {
         }
 
         return view('products/show', [
-            'product' => $product
+            'product' => $product,
+            'related' => Product::getRelated((string)($product['brand_slug'] ?? ''), $slug, 4),
         ]);
     }
 }

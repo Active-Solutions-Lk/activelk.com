@@ -81,6 +81,24 @@ ob_start();
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     position: sticky;
     top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(10, 92, 255, 0.3) transparent;
+  }
+  .filter-sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .filter-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .filter-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(10, 92, 255, 0.25);
+    border-radius: 999px;
+  }
+  .filter-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 92, 255, 0.45);
   }
   .filter-header {
     border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -246,22 +264,44 @@ ob_start();
     margin-top: auto;
   }
   .product-inquire-btn {
-    width: 100%;
+    flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     height: 42px;
     border-radius: 9999px;
     background: #0284c7;
     color: #fff;
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     transition: background 0.2s ease, transform 0.2s ease;
   }
   .product-inquire-btn:hover {
     background: #0369a1;
+    transform: translateY(-1px);
+  }
+  .product-details-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 42px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    color: #0b2c59;
+    border: 1px solid #cbd5e1;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .product-details-btn:hover {
+    border-color: #0a5cff;
+    color: #0a5cff;
+    background: #eff6ff;
     transform: translateY(-1px);
   }
 
@@ -283,6 +323,8 @@ ob_start();
     }
     .filter-sidebar {
       position: static;
+      max-height: none;
+      overflow-y: visible;
       margin-bottom: 1.5rem;
     }
   }
@@ -314,7 +356,7 @@ ob_start();
   <!-- Catalog Layout: Filters Sidebar + Grid -->
   <div class="catalog-layout">
     <!-- Filters Sidebar -->
-    <aside class="filter-sidebar">
+    <aside class="filter-sidebar" data-lenis-prevent>
       <div class="filter-header">
         <h2 class="text-lg font-bold text-navy m-0">FILTERS</h2>
         <p class="text-xs text-navy-400 mt-1 m-0">Adjust filters to match your preferences</p>
@@ -375,12 +417,15 @@ ob_start();
                    data-brand="<?= e($p['brand_slug']) ?>"
                    data-tags='<?= json_encode($p['filter_tags'] ?? []) ?>'>
             
-            <div class="product-img-box">
+            <?php $detailUrl = url('/products/' . e($p['slug'])); ?>
+            <a class="product-img-box block" href="<?= $detailUrl ?>">
               <img src="<?= asset($p['image']) ?>" alt="<?= e($p['model_name']) ?>" loading="lazy">
-            </div>
+            </a>
 
             <div class="product-model-row">
-              <h3 class="product-model-name"><?= e($p['model_name']) ?></h3>
+              <h3 class="product-model-name">
+                <a href="<?= $detailUrl ?>" class="text-inherit no-underline hover:text-brand"><?= e($p['model_name']) ?></a>
+              </h3>
               <span class="product-subtitle"><?= e($p['subtitle'] ?? '') ?></span>
             </div>
 
@@ -391,8 +436,11 @@ ob_start();
             </ul>
 
             <div class="product-card-footer">
+              <a class="product-details-btn" href="<?= $detailUrl ?>">
+                <span>View Details</span>
+              </a>
               <a class="product-inquire-btn" href="<?= url('/contact?product=' . urlencode($p['model_name'])) ?>">
-                <span>Inquire Details</span>
+                <span>Inquire</span>
                 <?= icon('arrow') ?>
               </a>
             </div>
