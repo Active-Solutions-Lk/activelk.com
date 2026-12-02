@@ -177,9 +177,15 @@ $currentUri = (new \Src\Request())->path();
           <?php endif; ?>
         </div>
         <div class="flex items-center gap-3">
-          <a href="<?= url('/admin/products/create') ?>" class="btn h-9 px-4 text-xs font-semibold">
-            <span>+ Add Product</span>
-          </a>
+          <?php if ($currentUri === '/admin/products/create' || preg_match('#^/admin/products/\d+/edit$#', $currentUri)): ?>
+            <a href="<?= url('/admin/products') ?>" class="btn h-9 px-4 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <span>← Back to Products</span>
+            </a>
+          <?php else: ?>
+            <a href="<?= url('/admin/products/create') ?>" class="btn h-9 px-4 text-xs font-semibold">
+              <span>+ Add Product</span>
+            </a>
+          <?php endif; ?>
         </div>
       </header>
 
