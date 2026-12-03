@@ -346,11 +346,10 @@ ob_start();
 
   <!-- Top Brand Filter Bar -->
   <div class="brand-filter-bar" id="brand-filter-bar">
-    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? 'all') === 'all' ? 'is-active' : '' ?>" data-brand="all">ALL</button>
-    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'acronis' ? 'is-active' : '' ?>" data-brand="acronis">ACRONIS</button>
+    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? 'synology') === 'synology' ? 'is-active' : '' ?>" data-brand="synology">SYNOLOGY</button>
     <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'bdcom' ? 'is-active' : '' ?>" data-brand="bdcom">BDCOM</button>
     <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'draytek' ? 'is-active' : '' ?>" data-brand="draytek">DRAYTEK</button>
-    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'synology' ? 'is-active' : '' ?>" data-brand="synology">SYNOLOGY</button>
+    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'acronis' ? 'is-active' : '' ?>" data-brand="acronis">ACRONIS</button>
   </div>
 
   <!-- Catalog Layout: Filters Sidebar + Grid -->
@@ -467,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resetBtn = document.getElementById('reset-filters');
   const clearBtn = document.getElementById('clear-filters-btn');
 
-  let currentBrand = '<?= e($selectedBrand ?? "all") ?>';
+  let currentBrand = '<?= e($selectedBrand ?? "synology") ?>';
 
   const applyFilters = () => {
     const selectedTags = Array.from(checkboxes)
@@ -522,15 +521,12 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.addEventListener('click', () => {
       brandTabs.forEach(t => t.classList.remove('is-active'));
       tab.classList.add('is-active');
-      currentBrand = tab.getAttribute('data-brand') || 'all';
+      currentBrand = tab.getAttribute('data-brand') || 'synology';
+      checkboxes.forEach(cb => cb.checked = false);
 
       // Update URL query state without page reload
       const newUrl = new URL(window.location);
-      if (currentBrand === 'all') {
-        newUrl.searchParams.delete('brand');
-      } else {
-        newUrl.searchParams.set('brand', currentBrand);
-      }
+      newUrl.searchParams.set('brand', currentBrand);
       window.history.replaceState({}, '', newUrl);
 
       applyFilters();
@@ -553,10 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reset Filters
   const resetAll = () => {
     checkboxes.forEach(cb => cb.checked = false);
-    brandTabs.forEach(t => t.classList.remove('is-active'));
-    document.querySelector('.brand-tab-btn[data-brand="all"]')?.classList.add('is-active');
-    currentBrand = 'all';
-    window.history.replaceState({}, '', window.location.pathname);
     applyFilters();
   };
 
