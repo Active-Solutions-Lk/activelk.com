@@ -1,4 +1,64 @@
-node_modules/
+# ------------------------------------------------------------------
+# Environment & Secrets
+# ------------------------------------------------------------------
 .env
-storage/logs/*
-!storage/logs/.gitkeep
+.env.*
+!.env.example
+
+# ------------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------------
+# PHP / Composer
+/vendor/
+composer.phar
+
+# Node.js / Tailwind CSS / Puppeteer
+/node_modules/
+/.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------------------------------------------
+# Runtime Storage, Logs & Cache
+# ------------------------------------------------------------------
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+/storage/cache/*
+!/storage/cache/.gitkeep
+
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+
+*.log
+
+# ------------------------------------------------------------------
+# Testing & Debug Artifacts
+# ------------------------------------------------------------------
+.phpunit.result.cache
+/coverage/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ------------------------------------------------------------------
+# IDE & Editors
+# ------------------------------------------------------------------
+/.vscode/
+/.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------
+# OS Generated Files (Windows / macOS / Linux)
+# ------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
