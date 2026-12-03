@@ -54,7 +54,7 @@ ob_start();
   <div class="admin-card flex flex-wrap items-center justify-between gap-4">
     <div class="flex items-center gap-2 flex-wrap">
       <span class="text-xs font-bold uppercase text-navy-400 mr-2">Brand:</span>
-      <?php foreach (['all' => 'All Brands', 'synology' => 'Synology', 'bdcom' => 'BDCOM', 'draytek' => 'DrayTek', 'acronis' => 'Acronis'] as $slug => $label): ?>
+      <?php foreach (['all' => 'All Brands', 'synology' => 'Synology', 'bdcom' => 'BDCOM', 'draytek' => 'DrayTek', 'acronis' => 'Acronis', 'synalyze' => 'SYNALYZE', 'vaultnx' => 'VaultNX'] as $slug => $label): ?>
         <a href="<?= url('/admin/products?brand=' . $slug . ($searchQuery ? '&q=' . urlencode($searchQuery) : '')) ?>"
            class="px-3 py-1 rounded-full text-xs font-semibold <?= ($selectedBrand ?? 'all') === $slug ? 'bg-brand text-white shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' ?>">
           <?= $label ?>

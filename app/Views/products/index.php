@@ -350,6 +350,8 @@ ob_start();
     <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'bdcom' ? 'is-active' : '' ?>" data-brand="bdcom">BDCOM</button>
     <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'draytek' ? 'is-active' : '' ?>" data-brand="draytek">DRAYTEK</button>
     <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'acronis' ? 'is-active' : '' ?>" data-brand="acronis">ACRONIS</button>
+    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'synalyze' ? 'is-active' : '' ?>" data-brand="synalyze">SYNALYZE</button>
+    <button type="button" class="brand-tab-btn <?= ($selectedBrand ?? '') === 'vaultnx' ? 'is-active' : '' ?>" data-brand="vaultnx">VAULTNX</button>
   </div>
 
   <!-- Catalog Layout: Filters Sidebar + Grid -->

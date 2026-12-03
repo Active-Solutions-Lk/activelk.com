@@ -431,6 +431,57 @@ class Product extends Model {
                     'Protects endpoints, servers, Microsoft 365, and NAS datasets'
                 ],
                 'filter_tags' => ['acronis', 'Manageable']
+            ],
+            // SYNALYZE & VAULTNX
+            [
+                'id' => 21,
+                'brand_slug' => 'synalyze',
+                'brand_name' => 'SYNALYZE',
+                'model_name' => 'SYNALYZE NAS Log Analytics',
+                'slug' => 'synalyze-nas-log-analytics',
+                'category' => 'NAS Log Analytics & Security Auditing',
+                'subtitle' => 'Real-Time NAS File Event Auditing',
+                'description' => 'SYNALYZE is a cloud-based NAS log analysis and security auditing platform that monitors storage trends, tracks user file activity, and detects potential security threats on Synology and QNAP devices.',
+                'image' => 'assets/img/brands/synology.png',
+                'datasheet_url' => 'https://www.synalyze.net/',
+                'features' => [
+                    'Real-time SMB/CIFS file access, modification, and deletion auditing',
+                    'Automated alerts for bulk file downloads and suspicious activity',
+                    'Storage capacity trends and user activity compliance reports',
+                    'Purpose-built for Synology and QNAP NAS environments'
+                ],
+                'specifications' => [
+                    ['label' => 'Deployment', 'value' => 'Cloud-Based Log Analytics & Auditing'],
+                    ['label' => 'Supported Platforms', 'value' => 'Synology & QNAP NAS'],
+                    ['label' => 'Key Capabilities', 'value' => 'User Activity Tracking, Bulk Download Alerts, Compliance Reports'],
+                    ['label' => 'Official Website', 'value' => 'https://www.synalyze.net/'],
+                ],
+                'filter_tags' => ['synalyze', 'Manageable']
+            ],
+            [
+                'id' => 22,
+                'brand_slug' => 'vaultnx',
+                'brand_name' => 'VaultNX',
+                'model_name' => 'VaultNX Encrypted NAS Vault',
+                'slug' => 'vaultnx-encrypted-nas-vault',
+                'category' => 'Encrypted NAS File Vault',
+                'subtitle' => 'Local-First AES-256 NAS Encryption',
+                'description' => 'VaultNX is a local-first encrypted NAS file vault solution using per-file AES-256 authenticated encryption over SMB without requiring cloud subscriptions.',
+                'image' => 'assets/img/logo.png',
+                'datasheet_url' => 'https://www.vaultnx.com/',
+                'features' => [
+                    'Per-file AES-256 authenticated encryption with unique nonces',
+                    'Local-first architecture with zero cloud subscriptions required',
+                    'Direct SMB-based NAS connectivity — plaintext never touches the wire',
+                    'Drag-and-drop vault browsing with self-contained Windows installer'
+                ],
+                'specifications' => [
+                    ['label' => 'Encryption Standard', 'value' => 'Per-File AES-256 Authenticated Encryption'],
+                    ['label' => 'Architecture', 'value' => 'Local-First (No Cloud Subscription Required)'],
+                    ['label' => 'Storage Protocol', 'value' => 'SMB-Based NAS Connectivity'],
+                    ['label' => 'Official Website', 'value' => 'https://www.vaultnx.com/'],
+                ],
+                'filter_tags' => ['vaultnx', 'Manageable']
             ]
         ];
     }

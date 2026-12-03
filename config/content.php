@@ -37,7 +37,9 @@ return [
             ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology'],
             ['label' => 'Switching (BDCOM)', 'href' => '/products?brand=bdcom'],
             ['label' => 'Routing (DrayTek)', 'href' => '/products?brand=draytek'],
-            ['label' => 'Backup & Security (Acronis)', 'href' => '/products?brand=acronis']]],
+            ['label' => 'Backup & Security (Acronis)', 'href' => '/products?brand=acronis'],
+            ['label' => 'NAS Log Analytics (SYNALYZE)', 'href' => '/products?brand=synalyze'],
+            ['label' => 'Encrypted NAS Vault (VaultNX)', 'href' => '/products?brand=vaultnx']]],
         ['label' => 'Contact', 'href' => '/contact'],
     ],
     'sections' => [

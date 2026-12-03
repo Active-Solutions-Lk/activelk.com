@@ -22,6 +22,8 @@ $brandEmblems = [
     'bdcom'    => asset('assets/img/brands/bdcom.png'),
     'draytek'  => asset('assets/img/brands/draytek.png'),
     'acronis'  => asset('assets/img/brands/acronis.png'),
+    'synalyze' => asset('assets/img/brands/synology.png'),
+    'vaultnx'  => asset('assets/img/logo.png'),
 ];
 $initialPreviewImg = $currentImage !== '' ? asset($currentImage) : ($brandEmblems[$brandSlug] ?? $brandEmblems['synology']);
 
@@ -52,7 +54,9 @@ $tagGroupsByBrand = [
             'Router / File wall' => 'Router / Firewall', 'Manageable' => 'Manageable',
         ],
     ],
-    'acronis' => [],
+    'acronis'  => [],
+    'synalyze' => [],
+    'vaultnx'  => [],
 ];
 ?>
 <style>
@@ -634,6 +638,8 @@ $tagGroupsByBrand = [
                 <option value="bdcom" <?= $brandSlug === 'bdcom' ? 'selected' : '' ?>>BDCOM (Enterprise Switches)</option>
                 <option value="draytek" <?= $brandSlug === 'draytek' ? 'selected' : '' ?>>DrayTek (Routers &amp; Firewalls)</option>
                 <option value="acronis" <?= $brandSlug === 'acronis' ? 'selected' : '' ?>>Acronis (Cyber Protect)</option>
+                <option value="synalyze" <?= $brandSlug === 'synalyze' ? 'selected' : '' ?>>SYNALYZE (NAS Log Analytics)</option>
+                <option value="vaultnx" <?= $brandSlug === 'vaultnx' ? 'selected' : '' ?>>VaultNX (Encrypted NAS Vault)</option>
               </select>
             </div>
 
@@ -931,13 +937,27 @@ document.addEventListener('DOMContentLoaded', () => {
       ['Backup Storage', ''],
       ['Ransomware Protection', ''],
       ['Management Console', '']
+    ],
+    synalyze: [
+      ['Deployment', ''],
+      ['Supported Platforms', ''],
+      ['Key Capabilities', ''],
+      ['Official Website', '']
+    ],
+    vaultnx: [
+      ['Encryption Standard', ''],
+      ['Architecture', ''],
+      ['Storage Protocol', ''],
+      ['Official Website', '']
     ]
   };
   const presetLabels = {
     synology: '+ Load Synology NAS Preset',
     bdcom: '+ Load BDCOM Switch Preset',
     draytek: '+ Load DrayTek Router Preset',
-    acronis: '+ Load Acronis Cyber Protect Preset'
+    acronis: '+ Load Acronis Cyber Protect Preset',
+    synalyze: '+ Load SYNALYZE Preset',
+    vaultnx: '+ Load VaultNX Preset'
   };
   const categoriesByBrand = {
     synology: {
@@ -955,6 +975,14 @@ document.addEventListener('DOMContentLoaded', () => {
     acronis: {
       placeholder: 'e.g. Cyber Backup & Security',
       items: ['Cyber Backup & Security', 'Endpoint Protection', 'Disaster Recovery', 'Cloud Backup', 'Email Security']
+    },
+    synalyze: {
+      placeholder: 'e.g. NAS Log Analytics & Security Auditing',
+      items: ['NAS Log Analytics & Security Auditing', 'Compliance & Audit Reporting', 'File Event Monitoring']
+    },
+    vaultnx: {
+      placeholder: 'e.g. Encrypted NAS File Vault',
+      items: ['Encrypted NAS File Vault', 'Local-First File Encryption', 'NAS Security Software']
     }
   };
 
@@ -1055,7 +1083,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const syncTagsState = () => {
     const activeBrand = brandEl.value || 'synology';
-    const brandNames = { synology: 'Synology', bdcom: 'BDCOM', draytek: 'DrayTek', acronis: 'Acronis' };
+    const brandNames = { synology: 'Synology', bdcom: 'BDCOM', draytek: 'DrayTek', acronis: 'Acronis', synalyze: 'SYNALYZE', vaultnx: 'VaultNX' };
     const subEl = document.getElementById('filter-brand-sub');
     if (subEl) subEl.textContent = 'Showing filter tags for ' + (brandNames[activeBrand] || activeBrand);
 

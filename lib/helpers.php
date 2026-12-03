@@ -187,3 +187,49 @@ if (!function_exists('social_links')) {
         return array_values(array_filter($items, static fn(array $item): bool => trim((string) $item['href']) !== ''));
     }
 }
+
+if (!function_exists('footer_link_href')) {
+    /**
+     * Resolves an internal path or external URL for footer links.
+     */
+    function footer_link_href(string $href): string {
+        $href = trim($href);
+        if (
+            $href === ''
+            || str_starts_with($href, '#')
+            || str_starts_with($href, 'http://')
+            || str_starts_with($href, 'https://')
+            || str_starts_with($href, 'mailto:')
+            || str_starts_with($href, 'tel:')
+        ) {
+            return $href !== '' ? $href : '#';
+        }
+        return url($href);
+    }
+}
+
+if (!function_exists('footer_default_links')) {
+    /**
+     * Default link lists for the footer Company and Solutions columns.
+     */
+    function footer_default_links(): array {
+        return [
+            'company' => [
+                ['label' => 'Home', 'href' => '/', 'external' => false],
+                ['label' => 'About Us', 'href' => '/about', 'external' => false],
+                ['label' => 'Services & Support', 'href' => '/services', 'external' => false],
+                ['label' => 'Products Catalog', 'href' => '/products', 'external' => false],
+                ['label' => 'Re-Seller Register', 'href' => '/reseller-register', 'external' => false],
+                ['label' => 'Contact Us', 'href' => '/contact', 'external' => false],
+            ],
+            'solutions' => [
+                ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology', 'external' => false],
+                ['label' => 'Switching (BDCOM)', 'href' => '/products?brand=bdcom', 'external' => false],
+                ['label' => 'Routing (DrayTek)', 'href' => '/products?brand=draytek', 'external' => false],
+                ['label' => 'Backup & Security (Acronis)', 'href' => '/products?brand=acronis', 'external' => false],
+                ['label' => 'NAS Log Analytics (SYNALYZE) ↗', 'href' => 'https://www.synalyze.net/', 'external' => true],
+                ['label' => 'Encrypted NAS Vault (VaultNX) ↗', 'href' => 'https://www.vaultnx.com/', 'external' => true],
+            ],
+        ];
+    }
+}

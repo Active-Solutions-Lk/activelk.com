@@ -10,7 +10,7 @@ use App\Models\Product;
 class ProductController {
     public function index(Request $req): Response {
         $products = Product::getAllActive();
-        $allowedBrands = ['synology', 'bdcom', 'draytek', 'acronis'];
+        $allowedBrands = ['synology', 'bdcom', 'draytek', 'acronis', 'synalyze', 'vaultnx'];
         $selectedBrand = strtolower((string)$req->get('brand', 'synology'));
         if (!in_array($selectedBrand, $allowedBrands, true)) {
             $selectedBrand = 'synology';

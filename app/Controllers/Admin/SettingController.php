@@ -13,25 +13,47 @@ class SettingController {
         $auth = (new AdminAuthMiddleware())->handle($req);
         if ($auth) return $auth;
 
+        $footerDefaults = footer_default_links();
+        $decodeFooterList = static function (string $key, array $fallback): array {
+            $raw = Setting::get($key, '');
+            if (is_string($raw) && trim($raw) !== '') {
+                $parsed = json_decode($raw, true);
+                if (is_array($parsed)) {
+                    return $parsed;
+                }
+            }
+            return $fallback;
+        };
+
         $settings = [
-            'contact_email'            => Setting::get('contact_email', 'sales@activelk.com'),
-            'contact_phone'            => Setting::get('contact_phone', '011 2 818 691'),
-            'head_office_address'      => Setting::get('head_office_address', '32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka'),
-            'site_title'               => Setting::get('site_title', 'Active Solutions | Value Added Distributor'),
-            'site_description'         => Setting::get('site_description', 'Storage, networking and security solutions from the brands businesses trust.'),
-            'contact_badge'            => Setting::get('contact_badge', 'Get in Touch'),
-            'contact_title'            => Setting::get('contact_title', 'Let’s Build Something Reliable'),
-            'contact_subtitle'         => Setting::get('contact_subtitle', 'If you would like further information on us or our products, please write to us. We will get back at the earliest.'),
-            'contact_email_hint'       => Setting::get('contact_email_hint', 'Send us an inquiry anytime'),
-            'contact_phone_hint'       => Setting::get('contact_phone_hint', 'Talk directly with our team'),
-            'contact_location_heading' => Setting::get('contact_location_heading', 'Our Location'),
-            'contact_map_embed_url'    => Setting::get('contact_map_embed_url', 'https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469'),
-            'contact_map_link_url'     => Setting::get('contact_map_link_url', ''),
-            'social_linkedin'          => Setting::get('social_linkedin', 'https://lk.linkedin.com/company/active-solutions-sri-lanka'),
-            'social_facebook'          => Setting::get('social_facebook', 'https://www.facebook.com/activelk/'),
-            'social_instagram'         => Setting::get('social_instagram', 'https://www.instagram.com/activesolutionssl/'),
-            'social_youtube'           => Setting::get('social_youtube', ''),
-            'social_x'                 => Setting::get('social_x', ''),
+            'contact_email'              => Setting::get('contact_email', 'sales@activelk.com'),
+            'contact_phone'              => Setting::get('contact_phone', '011 2 818 691'),
+            'head_office_address'        => Setting::get('head_office_address', '32/2-2/1, Nandimithra Place, Colombo 06, Sri Lanka'),
+            'site_title'                 => Setting::get('site_title', 'Active Solutions | Value Added Distributor'),
+            'site_description'           => Setting::get('site_description', 'Storage, networking and security solutions from the brands businesses trust.'),
+            'contact_badge'              => Setting::get('contact_badge', 'Get in Touch'),
+            'contact_title'              => Setting::get('contact_title', 'Let’s Build Something Reliable'),
+            'contact_subtitle'           => Setting::get('contact_subtitle', 'If you would like further information on us or our products, please write to us. We will get back at the earliest.'),
+            'contact_email_hint'         => Setting::get('contact_email_hint', 'Send us an inquiry anytime'),
+            'contact_phone_hint'         => Setting::get('contact_phone_hint', 'Talk directly with our team'),
+            'contact_location_heading'   => Setting::get('contact_location_heading', 'Our Location'),
+            'contact_map_embed_url'      => Setting::get('contact_map_embed_url', 'https://www.google.com/maps/embed?pb=!4v1795601004405!6m8!1m7!1snHSIFx6oE1gTtcdjzksy_g!2m2!1d6.874474966925741!2d79.87511424812617!3f5.25404768750202!4f-4.821043657171302!5f0.7820865974627469'),
+            'contact_map_link_url'       => Setting::get('contact_map_link_url', ''),
+            'social_linkedin'            => Setting::get('social_linkedin', 'https://lk.linkedin.com/company/active-solutions-sri-lanka'),
+            'social_facebook'            => Setting::get('social_facebook', 'https://www.facebook.com/activelk/'),
+            'social_instagram'           => Setting::get('social_instagram', 'https://www.instagram.com/activesolutionssl/'),
+            'social_youtube'             => Setting::get('social_youtube', ''),
+            'social_x'                   => Setting::get('social_x', ''),
+            'footer_cta_primary_label'   => Setting::get('footer_cta_primary_label', 'Get In Touch'),
+            'footer_cta_primary_href'    => Setting::get('footer_cta_primary_href', '/contact'),
+            'footer_cta_secondary_label' => Setting::get('footer_cta_secondary_label', 'Browse Solutions'),
+            'footer_cta_secondary_href'  => Setting::get('footer_cta_secondary_href', '/products'),
+            'footer_partner_cta_label'   => Setting::get('footer_partner_cta_label', 'Become a Partner'),
+            'footer_partner_cta_href'    => Setting::get('footer_partner_cta_href', '/reseller-register'),
+            'footer_support_label'       => Setting::get('footer_support_label', 'Support'),
+            'footer_support_href'        => Setting::get('footer_support_href', '/contact'),
+            'footer_company_links'       => $decodeFooterList('footer_company_links', $footerDefaults['company']),
+            'footer_solutions_links'     => $decodeFooterList('footer_solutions_links', $footerDefaults['solutions']),
         ];
 
         return view('admin/settings/index', [
@@ -79,6 +101,42 @@ class SettingController {
         foreach ($socialKeys as $sk) {
             Setting::set($sk, trim((string)$req->post($sk, '')));
         }
+
+        // Footer CTA & button links
+        $footerButtonKeys = [
+            'footer_cta_primary_label',
+            'footer_cta_primary_href',
+            'footer_cta_secondary_label',
+            'footer_cta_secondary_href',
+            'footer_partner_cta_label',
+            'footer_partner_cta_href',
+            'footer_support_label',
+            'footer_support_href',
+        ];
+        foreach ($footerButtonKeys as $fk) {
+            Setting::set($fk, trim((string)$req->post($fk, '')));
+        }
+
+        // Footer link columns (Company & Solutions)
+        $parseFooterLinks = static function (array $rows): array {
+            $out = [];
+            foreach ($rows as $row) {
+                $label = trim((string)($row['label'] ?? ''));
+                $href  = trim((string)($row['href'] ?? ''));
+                if ($label === '' && $href === '') continue;
+                $out[] = [
+                    'label'    => $label !== '' ? $label : $href,
+                    'href'     => $href !== '' ? $href : '#',
+                    'external' => !empty($row['external']),
+                ];
+            }
+            return $out;
+        };
+
+        $companyLinks   = $parseFooterLinks((array)$req->post('footer_company_links', []));
+        $solutionsLinks = $parseFooterLinks((array)$req->post('footer_solutions_links', []));
+        Setting::set('footer_company_links', json_encode($companyLinks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        Setting::set('footer_solutions_links', json_encode($solutionsLinks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
         $_SESSION['flash_success'] = 'Site settings updated successfully.';
         $res = new Response();

@@ -311,6 +311,20 @@ ob_start();
                 <label class="svc-field-label">Description</label>
                 <textarea name="domains[items][<?= $i ?>][desc]" rows="2" class="svc-textarea"><?= e($d['desc'] ?? '') ?></textarea>
               </div>
+              <div class="domain-fields-row">
+                <div>
+                  <label class="svc-field-label">Link Label</label>
+                  <input type="text" name="domains[items][<?= $i ?>][linkText]" value="<?= e($d['linkText'] ?? 'Explore Products') ?>" placeholder="e.g. Explore Synology NAS" class="svc-input">
+                </div>
+                <div>
+                  <label class="svc-field-label">Link URL / Path</label>
+                  <input type="text" name="domains[items][<?= $i ?>][href]" value="<?= e($d['href'] ?? '/products') ?>" placeholder="e.g. /products?brand=synology or https://..." class="svc-input">
+                </div>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.75rem;color:#475569;cursor:pointer;width:fit-content;">
+                <input type="checkbox" name="domains[items][<?= $i ?>][external]" value="1" <?= !empty($d['external']) ? 'checked' : '' ?> style="accent-color:#0a5cff;">
+                <span>Open link in new tab (External site)</span>
+              </label>
             </div>
           <?php endforeach; ?>
         </div>
@@ -497,6 +511,14 @@ ob_start();
       <div><label class="svc-field-label">Card Title</label><input type="text" name="domains[items][__IDX__][title]" class="svc-input"></div>
     </div>
     <div><label class="svc-field-label">Description</label><textarea name="domains[items][__IDX__][desc]" rows="2" class="svc-textarea"></textarea></div>
+    <div class="domain-fields-row">
+      <div><label class="svc-field-label">Link Label</label><input type="text" name="domains[items][__IDX__][linkText]" value="Explore Products" placeholder="e.g. Explore Synology NAS" class="svc-input"></div>
+      <div><label class="svc-field-label">Link URL / Path</label><input type="text" name="domains[items][__IDX__][href]" value="/products" placeholder="e.g. /products?brand=synology or https://..." class="svc-input"></div>
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.75rem;color:#475569;cursor:pointer;width:fit-content;">
+      <input type="checkbox" name="domains[items][__IDX__][external]" value="1" style="accent-color:#0a5cff;">
+      <span>Open link in new tab (External site)</span>
+    </label>
   </div>
 </template>
 

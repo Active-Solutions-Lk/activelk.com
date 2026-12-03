@@ -7,6 +7,30 @@ $footerAddress = Setting::get('head_office_address', "32/2-2/1, Nandimithra Plac
 $footerPhoneClean = preg_replace('/[^0-9+]/', '', (string) $footerPhone);
 
 $socialLinks = social_links();
+
+$footerDefaults = footer_default_links();
+$decodeFooterLinks = static function (string $key, array $fallback): array {
+    $raw = Setting::get($key, '');
+    if (is_string($raw) && trim($raw) !== '') {
+        $parsed = json_decode($raw, true);
+        if (is_array($parsed)) {
+            return $parsed;
+        }
+    }
+    return $fallback;
+};
+
+$footerCompanyLinks   = $decodeFooterLinks('footer_company_links', $footerDefaults['company']);
+$footerSolutionsLinks = $decodeFooterLinks('footer_solutions_links', $footerDefaults['solutions']);
+
+$ctaPrimaryLabel   = trim((string) Setting::get('footer_cta_primary_label', 'Get In Touch'));
+$ctaPrimaryHref    = trim((string) Setting::get('footer_cta_primary_href', '/contact'));
+$ctaSecondaryLabel = trim((string) Setting::get('footer_cta_secondary_label', 'Browse Solutions'));
+$ctaSecondaryHref  = trim((string) Setting::get('footer_cta_secondary_href', '/products'));
+$partnerCtaLabel   = trim((string) Setting::get('footer_partner_cta_label', 'Become a Partner'));
+$partnerCtaHref    = trim((string) Setting::get('footer_partner_cta_href', '/reseller-register'));
+$supportLinkLabel  = trim((string) Setting::get('footer_support_label', 'Support'));
+$supportLinkHref   = trim((string) Setting::get('footer_support_href', '/contact'));
 ?>
 <footer id="contact" class="footer">
   <!-- Top Pre-Footer CTA -->
@@ -15,8 +39,12 @@ $socialLinks = social_links();
       <h2>Let’s talk about your next infrastructure project</h2>
       <p>Empowering businesses with enterprise storage, high-density switching, and robust routing.</p>
       <div class="footer-cta-actions">
-        <a class="btn" href="<?= url('/contact') ?>">Get In Touch</a>
-        <a class="footer-cta-secondary" href="<?= url('/products') ?>">Browse Solutions</a>
+        <?php if ($ctaPrimaryLabel !== ''): ?>
+          <a class="btn" href="<?= e(footer_link_href($ctaPrimaryHref)) ?>"><?= e($ctaPrimaryLabel) ?></a>
+        <?php endif; ?>
+        <?php if ($ctaSecondaryLabel !== ''): ?>
+          <a class="footer-cta-secondary" href="<?= e(footer_link_href($ctaSecondaryHref)) ?>"><?= e($ctaSecondaryLabel) ?></a>
+        <?php endif; ?>
       </div>
     </div>
   </div>
@@ -54,12 +82,13 @@ $socialLinks = social_links();
         <div>
           <h3 class="footer-col-title">Company</h3>
           <ul class="footer-links">
-            <li><a href="<?= url('/') ?>">Home</a></li>
-            <li><a href="<?= url('/about') ?>">About Us</a></li>
-            <li><a href="<?= url('/services') ?>">Services &amp; Support</a></li>
-            <li><a href="<?= url('/products') ?>">Products Catalog</a></li>
-            <li><a href="<?= url('/reseller-register') ?>">Re-Seller Register</a></li>
-            <li><a href="<?= url('/contact') ?>">Contact Us</a></li>
+            <?php foreach ($footerCompanyLinks as $link): ?>
+              <li>
+                <a href="<?= e(footer_link_href((string)($link['href'] ?? '#'))) ?>"<?= !empty($link['external']) ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                  <?= e($link['label'] ?? '') ?>
+                </a>
+              </li>
+            <?php endforeach; ?>
           </ul>
         </div>
 
@@ -67,11 +96,13 @@ $socialLinks = social_links();
         <div>
           <h3 class="footer-col-title">Solutions</h3>
           <ul class="footer-links">
-            <li><a href="<?= url('/products?brand=synology') ?>">Storage (Synology NAS)</a></li>
-            <li><a href="<?= url('/products?brand=bdcom') ?>">Switching (BDCOM)</a></li>
-            <li><a href="<?= url('/products?brand=draytek') ?>">Routing (DrayTek)</a></li>
-            <li><a href="<?= url('/products?brand=acronis') ?>">Backup &amp; Security (Acronis)</a></li>
-            <li><a href="https://www.synalyze.net/" target="_blank" rel="noopener noreferrer">SYNALYZE Analytics ↗</a></li>
+            <?php foreach ($footerSolutionsLinks as $link): ?>
+              <li>
+                <a href="<?= e(footer_link_href((string)($link['href'] ?? '#'))) ?>"<?= !empty($link['external']) ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                  <?= e($link['label'] ?? '') ?>
+                </a>
+              </li>
+            <?php endforeach; ?>
           </ul>
         </div>
 
@@ -101,10 +132,12 @@ $socialLinks = social_links();
             </li>
           </ul>
 
-          <a class="footer-partner-cta" href="<?= url('/reseller-register') ?>">
-            <span>Become a Partner</span>
-            <?= icon('arrow') ?>
-          </a>
+          <?php if ($partnerCtaLabel !== ''): ?>
+            <a class="footer-partner-cta" href="<?= e(footer_link_href($partnerCtaHref)) ?>">
+              <span><?= e($partnerCtaLabel) ?></span>
+              <?= icon('arrow') ?>
+            </a>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -113,7 +146,9 @@ $socialLinks = social_links();
         <p class="m-0 text-slate-400">© <?= date('Y') ?> Active Solutions. All rights reserved.</p>
         <div class="footer-bottom-links">
           <span>Value Added Distributor · Sri Lanka</span>
-          <a href="<?= url('/contact') ?>">Support</a>
+          <?php if ($supportLinkLabel !== ''): ?>
+            <a href="<?= e(footer_link_href($supportLinkHref)) ?>"><?= e($supportLinkLabel) ?></a>
+          <?php endif; ?>
           <button type="button" class="footer-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
             Back to top ↑
           </button>

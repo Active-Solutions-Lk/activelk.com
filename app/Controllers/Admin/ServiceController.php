@@ -86,14 +86,16 @@ class ServiceController {
             'items'    => $pillarItems,
         ];
 
-        // 3. Technology Domains (link labels & URLs remain fixed)
+        // 3. Technology Domains
         $domainsIn = (array)$req->post('domains', []);
         $currentDomains = $current['domains']['items'] ?? [];
         $domainItems = [];
         foreach ((array)($domainsIn['items'] ?? []) as $idx => $d) {
-            $badge = trim((string)($d['badge'] ?? ''));
-            $title = trim((string)($d['title'] ?? ''));
-            $desc  = trim((string)($d['desc'] ?? ''));
+            $badge    = trim((string)($d['badge'] ?? ''));
+            $title    = trim((string)($d['title'] ?? ''));
+            $desc     = trim((string)($d['desc'] ?? ''));
+            $href     = trim((string)($d['href'] ?? ''));
+            $linkText = trim((string)($d['linkText'] ?? ''));
             if ($badge === '' && $title === '' && $desc === '') continue;
 
             $existingDomain = $currentDomains[$idx] ?? [];
@@ -101,9 +103,9 @@ class ServiceController {
                 'badge'    => $badge,
                 'title'    => $title,
                 'desc'     => $desc,
-                'href'     => $existingDomain['href'] ?? '/products',
-                'external' => !empty($existingDomain['external']),
-                'linkText' => $existingDomain['linkText'] ?? 'Explore Products',
+                'href'     => $href !== '' ? $href : ($existingDomain['href'] ?? '/products'),
+                'external' => !empty($d['external']),
+                'linkText' => $linkText !== '' ? $linkText : ($existingDomain['linkText'] ?? 'Explore Products'),
             ];
         }
         $domains = [

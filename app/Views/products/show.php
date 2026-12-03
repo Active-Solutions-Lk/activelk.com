@@ -333,9 +333,11 @@ ob_start();
           </a>
         <?php endif; ?>
 
-        <a class="pd-btn-secondary" href="<?= url('/products' . ($brandSlug !== '' ? '?brand=' . urlencode($brandSlug) : '')) ?>">
-          <span>All <?= e($brandName) ?> Products</span>
-        </a>
+        <?php if (!in_array(strtolower($brandSlug), ['synalyze', 'vaultnx'], true)): ?>
+          <a class="pd-btn-secondary" href="<?= url('/products' . ($brandSlug !== '' ? '?brand=' . urlencode($brandSlug) : '')) ?>">
+            <span>All <?= e($brandName) ?> Products</span>
+          </a>
+        <?php endif; ?>
       </div>
     </div>
   </section>
