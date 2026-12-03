@@ -86,8 +86,13 @@ ob_start();
     margin-top: 0.15rem;
   }
   .contact-form-card {
-    max-width: 680px;
+    max-width: 1000px;
     margin: 0 auto;
+  }
+  .contact-form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
   .contact-map-card {
     max-width: 1000px;
@@ -103,7 +108,8 @@ ob_start();
     display: block;
   }
   @media (max-width: 768px) {
-    .contact-cards-grid {
+    .contact-cards-grid,
+    .contact-form-row-2 {
       grid-template-columns: 1fr;
     }
   }
@@ -163,7 +169,7 @@ ob_start();
       <div id="form-alert" class="hidden p-4 rounded-lg mb-6 text-[0.95rem]"></div>
 
       <form id="contact-form" class="flex flex-col gap-5" method="POST" action="<?= url('/contact') ?>">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="contact-form-row-2">
           <div>
             <label class="block text-sm font-semibold mb-1.5" for="name">Name <span class="text-brand">*</span></label>
             <input class="w-full h-[46px] px-4 rounded-[10px] border border-navy/15 font-inherit text-base focus:border-brand focus:ring-1 focus:ring-brand" type="text" id="name" name="name" required placeholder="John Doe">
@@ -175,7 +181,7 @@ ob_start();
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="contact-form-row-2">
           <div>
             <label class="block text-sm font-semibold mb-1.5" for="reason">Reason</label>
             <select class="w-full h-[46px] px-4 rounded-[10px] border border-navy/15 font-inherit text-base bg-white focus:border-brand focus:ring-1 focus:ring-brand" id="reason" name="reason">
