@@ -187,21 +187,23 @@ ob_start();
   }
 
   .product-img-box {
-    height: 140px;
-    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+    height: 180px;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
+    padding: 0;
     margin-bottom: 1.25rem;
     position: relative;
     overflow: hidden;
   }
   .product-img-box img {
-    max-height: 90px;
-    max-width: 90%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    display: block;
     transition: transform 0.4s ease;
   }
   .product-card:hover .product-img-box img {

@@ -76,17 +76,19 @@ ob_start();
     background: #fff;
     border: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 24px;
-    padding: 2.5rem;
+    padding: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 360px;
     box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
   }
   .pd-image-card img {
-    max-width: 100%;
-    max-height: 290px;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
     object-fit: contain;
+    display: block;
   }
   .pd-info-card {
     display: flex;
