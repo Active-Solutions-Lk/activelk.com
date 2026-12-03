@@ -296,14 +296,16 @@ ob_start();
         <div id="brands-list" class="admin-row-3" data-next-index="<?= count($brands) ?>">
           <?php foreach ($brands as $i => $b): ?>
             <div class="repeater-row flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <?php if (!empty($b['logo'])): ?>
-                    <img src="<?= asset($b['logo']) ?>" alt="<?= e($b['name'] ?? '') ?>" class="h-6 w-auto object-contain bg-white px-2 py-0.5 rounded border border-slate-200">
+                    <div style="width:96px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:4px 8px;overflow:hidden;">
+                      <img src="<?= asset($b['logo']) ?>" alt="<?= e($b['name'] ?? '') ?>" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;">
+                    </div>
                   <?php endif; ?>
-                  <span class="text-xs font-bold text-navy-500">Brand Item</span>
+                  <span class="text-xs font-bold text-navy-500" style="white-space:nowrap;">Brand Item</span>
                 </div>
-                <button type="button" class="btn-remove-row">Delete</button>
+                <button type="button" class="btn-remove-row" style="flex-shrink:0;">Delete</button>
               </div>
               <div>
                 <label class="about-field-label">Brand Name</label>

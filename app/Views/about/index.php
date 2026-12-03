@@ -250,28 +250,30 @@ ob_start();
   .brand-pill {
     width: 190px;
     flex-shrink: 0;
-    background: rgba(197, 209, 227, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 14px;
-    padding: 0.9rem 1.25rem;
+    padding: 0.95rem 1.35rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 70px;
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    min-height: 72px;
+    box-shadow: 0 8px 24px rgba(2, 12, 32, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
   .brand-pill img {
-    max-height: 36px;
+    max-height: 38px;
     width: auto;
     max-width: 100%;
     object-fit: contain;
     display: block;
+    filter: none;
   }
   .brand-pill:hover {
     transform: translateY(-3px);
-    background: rgba(214, 224, 238, 0.96);
-    border-color: rgba(42, 139, 255, 0.65);
+    background: #ffffff;
+    border-color: rgba(42, 139, 255, 0.85);
+    box-shadow: 0 12px 28px rgba(10, 92, 255, 0.28);
   }
 
   /* What We Perceive: Donut Chart + Accordion */
