@@ -39,6 +39,7 @@ return [
     ['POST', '/admin/services/update',   'Admin\ServiceController',   'update'],
     ['GET',  '/admin/settings',          'Admin\SettingController',   'index'],
     ['POST', '/admin/settings/update',   'Admin\SettingController',   'update'],
+    ['POST', '/admin/settings/test-mail', 'Admin\SettingController',  'testMail'],
 
     // API endpoints
     ['GET',  '/api/v1/health',     'Api\HealthController',    'ping'],

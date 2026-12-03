@@ -5,6 +5,7 @@ namespace App\Controllers\Admin;
 
 use Src\Request;
 use Src\Response;
+use Src\Mailer;
 use App\Models\Setting;
 use Src\Middleware\AdminAuthMiddleware;
 
@@ -56,9 +57,23 @@ class SettingController {
             'footer_solutions_links'     => $decodeFooterList('footer_solutions_links', $footerDefaults['solutions']),
         ];
 
+        $mailConfig = (array) config('mail', []);
+        $mailStatus = [
+            'host'         => (string)($mailConfig['host'] ?? 'mail.activelk.com'),
+            'port'         => (int)($mailConfig['port'] ?? 465),
+            'encryption'   => strtolower((string)($mailConfig['encryption'] ?? 'ssl')),
+            'username'     => (string)($mailConfig['username'] ?? ''),
+            'password_set' => trim((string)($mailConfig['password'] ?? '')) !== '',
+            'from_address' => (string)($mailConfig['from']['address'] ?? 'noreply@activelk.com'),
+            'from_name'    => (string)($mailConfig['from']['name'] ?? 'Active Solutions'),
+            'to_address'   => (string)($mailConfig['to']['default'] ?? 'sales@activelk.com'),
+            'auto_reply'   => !empty($mailConfig['auto_reply']),
+        ];
+
         return view('admin/settings/index', [
-            'settings' => $settings,
-            'pageHeading' => 'General Site Settings',
+            'settings'     => $settings,
+            'mailStatus'   => $mailStatus,
+            'pageHeading'  => 'General Site Settings',
             'pageSubtitle' => 'Update contact information, business address and global site configuration'
         ]);
     }
@@ -138,8 +153,113 @@ class SettingController {
         Setting::set('footer_company_links', json_encode($companyLinks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         Setting::set('footer_solutions_links', json_encode($solutionsLinks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
+        // SMTP Mail Configuration
+        $mailKeys = [
+            'mail_host',
+            'mail_port',
+            'mail_encryption',
+            'mail_username',
+            'mail_from_address',
+            'mail_from_name',
+            'mail_to_address',
+        ];
+        foreach ($mailKeys as $mk) {
+            $val = trim((string)$req->post($mk, ''));
+            if ($mk === 'mail_encryption') {
+                $val = strtolower($val);
+                if (!in_array($val, ['ssl', 'tls', 'none'], true)) {
+                    $val = 'ssl';
+                }
+            }
+            if ($mk === 'mail_port') {
+                $portNum = (int)$val;
+                $val = (string)($portNum > 0 && $portNum <= 65535 ? $portNum : 465);
+            }
+            Setting::set($mk, $val);
+        }
+
+        // Only overwrite saved SMTP password if a new one was entered
+        $newMailPassword = (string)$req->post('mail_password', '');
+        if ($newMailPassword !== '') {
+            Setting::set('mail_password', $newMailPassword);
+        }
+
+        Setting::set('mail_auto_reply', $req->post('mail_auto_reply') ? '1' : '0');
+
         $_SESSION['flash_success'] = 'Site settings updated successfully.';
         $res = new Response();
         return $res->redirect(url('/admin/settings'));
+    }
+
+    public function testMail(Request $req): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) {
+            return json(['status' => 'error', 'message' => 'Unauthorized.'], 401);
+        }
+
+        $payload = $req->json();
+        $baseConfig = (array) config('mail', []);
+
+        $host = trim((string)($payload['host'] ?? ''));
+        $port = (int)($payload['port'] ?? 0);
+        $enc  = strtolower(trim((string)($payload['encryption'] ?? '')));
+        $user = trim((string)($payload['username'] ?? ''));
+        $pass = (string)($payload['password'] ?? '');
+        $fromAddr = trim((string)($payload['from_address'] ?? ''));
+        $fromName = trim((string)($payload['from_name'] ?? ''));
+
+        $testConfig = $baseConfig;
+        if ($host !== '') $testConfig['host'] = $host;
+        if ($port > 0 && $port <= 65535) $testConfig['port'] = $port;
+        if (in_array($enc, ['ssl', 'tls', 'none'], true)) $testConfig['encryption'] = $enc;
+        if ($user !== '') $testConfig['username'] = $user;
+        if ($pass !== '') $testConfig['password'] = $pass;
+        if ($fromAddr !== '') $testConfig['from']['address'] = $fromAddr;
+        if ($fromName !== '') $testConfig['from']['name'] = $fromName;
+
+        $recipient = trim((string)($payload['recipient'] ?? $req->post('recipient', '')));
+        if ($recipient === '') {
+            $recipient = (string)($testConfig['to']['default'] ?? 'sales@activelk.com');
+        }
+
+        if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+            return json(['status' => 'error', 'message' => 'Please enter a valid recipient email address.'], 422);
+        }
+
+        $mailer = new Mailer($testConfig);
+        $conn = $mailer->testConnection();
+        if (!$conn['ok']) {
+            return json([
+                'status'  => 'error',
+                'message' => 'SMTP connection failed: ' . $conn['message'],
+            ], 500);
+        }
+
+        $rendered = $mailer->renderTemplate('auto-reply', [
+            'emailTitle'     => 'SMTP Test Email',
+            'emailPreheader' => 'SMTP connection test from Active Solutions Admin.',
+            'name'           => 'Admin',
+            'summary_title'  => 'your SMTP configuration test',
+            'summary_note'   => 'This test confirms that cPanel/hosting webmail SMTP is connected and delivering emails from activelk.com.',
+        ]);
+
+        $sent = $mailer->send(
+            $recipient,
+            '[Test Email] Active Solutions SMTP Working',
+            $rendered['html'],
+            $rendered['text']
+        );
+
+        if (!$sent) {
+            return json([
+                'status'  => 'error',
+                'message' => 'Connected to SMTP, but sending failed: ' . $mailer->getLastError(),
+            ], 500);
+        }
+
+        return json([
+            'status'  => 'success',
+            'message' => "Test email sent successfully to {$recipient}.",
+        ]);
     }
 }

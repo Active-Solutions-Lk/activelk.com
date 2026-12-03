@@ -68,14 +68,15 @@ class ValidateContactForm {
             'isValid' => empty($this->errors),
             'errors'  => $this->errors,
             'clean'   => [
-                'name'        => htmlspecialchars($name, ENT_QUOTES, 'UTF-8'),
-                'email'       => strtolower($email),
-                'company'     => htmlspecialchars($company, ENT_QUOTES, 'UTF-8'),
-                'phone'       => $phone,
-                'interest'    => htmlspecialchars($interest, ENT_QUOTES, 'UTF-8'),
-                'reason'      => $reason,
-                'source_page' => htmlspecialchars($sourcePage, ENT_QUOTES, 'UTF-8'),
-                'message'     => htmlspecialchars($message, ENT_QUOTES, 'UTF-8'),
+                'name'         => htmlspecialchars($name, ENT_QUOTES, 'UTF-8'),
+                'email'        => strtolower($email),
+                'company'      => htmlspecialchars($company, ENT_QUOTES, 'UTF-8'),
+                'phone'        => $phone,
+                'interest'     => htmlspecialchars($interest, ENT_QUOTES, 'UTF-8'),
+                'reason'       => $reason,
+                'product_name' => htmlspecialchars($productName, ENT_QUOTES, 'UTF-8'),
+                'source_page'  => htmlspecialchars($sourcePage, ENT_QUOTES, 'UTF-8'),
+                'message'      => htmlspecialchars($message, ENT_QUOTES, 'UTF-8'),
             ]
         ];
     }

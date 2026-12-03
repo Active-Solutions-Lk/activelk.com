@@ -7,6 +7,7 @@ use Src\Request;
 use Src\Response;
 use App\Actions\ValidateResellerForm;
 use App\Actions\SaveResellerLead;
+use App\Actions\SendResellerEmail;
 use Src\Middleware\RateLimitMiddleware;
 
 class ResellerController {
@@ -41,20 +42,16 @@ class ResellerController {
 
         try {
             $saver->handle($cleanData);
-            $saver->logFallback($cleanData);
-
-            return json([
-                'status'  => 'success',
-                'message' => 'Thank you for applying! Our partner onboarding team will review your application and contact you shortly.',
-            ]);
         } catch (\Throwable $e) {
-            // Fallback: log to file even if DB table is not migrated yet
-            $saver->logFallback($cleanData);
-
-            return json([
-                'status'  => 'success',
-                'message' => 'Thank you! Your reseller registration request was received.',
-            ]);
+            // Continue so fallback log & email still capture the application
         }
+
+        $saver->logFallback($cleanData);
+        (new SendResellerEmail())->handle($cleanData);
+
+        return json([
+            'status'  => 'success',
+            'message' => 'Thank you for applying! Our partner onboarding team will review your application and contact you shortly.',
+        ]);
     }
 }

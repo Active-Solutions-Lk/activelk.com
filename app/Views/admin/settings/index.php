@@ -8,24 +8,149 @@ ob_start();
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
+  .settings-row-3 {
+    display: grid;
+    grid-template-columns: 1.5fr 0.75fr 1fr;
+    gap: 1rem;
+  }
   @media (max-width: 768px) {
-    .settings-row-2 {
+    .settings-row-2,
+    .settings-row-3 {
       grid-template-columns: 1fr;
     }
   }
+  .smtp-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .smtp-status-badge.is-ok {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+  }
+  .smtp-status-badge.is-warn {
+    background: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+  }
+  .smtp-pw-btn {
+    height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .smtp-pw-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+  .smtp-actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+  }
+  .smtp-test-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 320px;
+  }
+  .smtp-test-btn {
+    height: 40px;
+    padding: 0 1.2rem;
+    border-radius: 9999px;
+    border: 1.5px solid #0a5cff;
+    background: #eff6ff;
+    color: #0a5cff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .smtp-test-btn:hover:not(:disabled) {
+    background: #0a5cff;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(10, 92, 255, 0.22);
+  }
+  .smtp-test-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .smtp-alert {
+    display: none;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .smtp-alert.is-success {
+    display: block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .smtp-alert.is-error {
+    display: block;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
   .footer-link-row {
     display: grid;
-    grid-template-columns: 1fr 1.2fr auto auto;
-    gap: 0.65rem;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0.5rem;
     align-items: center;
-    padding: 0.6rem;
+    padding: 0.65rem;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
   }
-  @media (max-width: 768px) {
+  .footer-link-row > label {
+    justify-self: start;
+  }
+  .footer-link-row > .remove-footer-link {
+    justify-self: end;
+  }
+  @media (max-width: 900px) {
+    .footer-links-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
     .footer-link-row {
       grid-template-columns: 1fr;
+    }
+    .footer-link-row > .remove-footer-link {
+      justify-self: start;
     }
   }
 </style>
@@ -252,7 +377,7 @@ ob_start();
           <button type="button" class="text-xs font-bold text-brand bg-sky-50 border border-sky-200 rounded-lg px-3 py-1.5 cursor-pointer"
                   data-add-footer-link="footer-company-list" data-prefix="footer_company_links">+ Add Company Link</button>
         </div>
-        <div id="footer-company-list" class="flex flex-col" style="gap:0.65rem;" data-next-index="<?= count($companyLinks) ?>">
+        <div id="footer-company-list" class="footer-links-grid" data-next-index="<?= count($companyLinks) ?>">
           <?php foreach ($companyLinks as $ci => $cl): ?>
             <div class="footer-link-row">
               <input type="text" name="footer_company_links[<?= $ci ?>][label]" value="<?= e($cl['label'] ?? '') ?>" placeholder="Link Label" class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit bg-white">
@@ -275,7 +400,7 @@ ob_start();
           <button type="button" class="text-xs font-bold text-brand bg-sky-50 border border-sky-200 rounded-lg px-3 py-1.5 cursor-pointer"
                   data-add-footer-link="footer-solutions-list" data-prefix="footer_solutions_links">+ Add Solution Link</button>
         </div>
-        <div id="footer-solutions-list" class="flex flex-col" style="gap:0.65rem;" data-next-index="<?= count($solutionsLinks) ?>">
+        <div id="footer-solutions-list" class="footer-links-grid" data-next-index="<?= count($solutionsLinks) ?>">
           <?php foreach ($solutionsLinks as $si => $sl): ?>
             <div class="footer-link-row">
               <input type="text" name="footer_solutions_links[<?= $si ?>][label]" value="<?= e($sl['label'] ?? '') ?>" placeholder="Link Label" class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-inherit bg-white">
@@ -295,6 +420,117 @@ ob_start();
           Save Settings
         </button>
       </div>
+    </div>
+
+    <!-- SMTP Mail & Connection Settings -->
+    <?php $ms = (array)($mailStatus ?? []); ?>
+    <div class="admin-card flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-base font-bold text-navy m-0">SMTP Mail &amp; Connection Settings</h2>
+          <p class="text-xs text-slate-500 m-0 mt-0.5">Manage cPanel / hosting webmail SMTP for Contact, Product Inquiry, and Re-Seller emails.</p>
+        </div>
+        <?php if (!empty($ms['password_set'])): ?>
+          <span class="smtp-status-badge is-ok">&#10003; Password Saved</span>
+        <?php else: ?>
+          <span class="smtp-status-badge is-warn">Password Not Set</span>
+        <?php endif; ?>
+      </div>
+
+      <div class="settings-row-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_host">SMTP Host</label>
+          <input type="text" id="mail_host" name="mail_host" value="<?= e((string)($ms['host'] ?? 'mail.activelk.com')) ?>"
+                 placeholder="mail.activelk.com"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_port">SMTP Port</label>
+          <input type="number" id="mail_port" name="mail_port" value="<?= e((string)($ms['port'] ?? 465)) ?>"
+                 min="1" max="65535" placeholder="465"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_encryption">Encryption</label>
+          <?php $encVal = strtolower((string)($ms['encryption'] ?? 'ssl')); ?>
+          <select id="mail_encryption" name="mail_encryption"
+                  class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit bg-white">
+            <option value="ssl" <?= $encVal === 'ssl' ? 'selected' : '' ?>>SSL / SMTPS (Port 465)</option>
+            <option value="tls" <?= $encVal === 'tls' ? 'selected' : '' ?>>TLS / STARTTLS (Port 587)</option>
+            <option value="none" <?= $encVal === 'none' ? 'selected' : '' ?>>None (Unencrypted)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_username">SMTP Username (Mailbox)</label>
+          <input type="text" id="mail_username" name="mail_username" value="<?= e((string)($ms['username'] ?? '')) ?>"
+                 placeholder="noreply@activelk.com" autocomplete="off"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_password">SMTP Password</label>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <input type="password" id="mail_password" name="mail_password" value=""
+                   placeholder="<?= !empty($ms['password_set']) ? '•••••••• (leave blank to keep current)' : 'Enter mailbox password' ?>"
+                   autocomplete="new-password"
+                   class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+            <button type="button" id="toggle-mail-pw" class="smtp-pw-btn">Show</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-row-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_from_address">From Email Address</label>
+          <input type="email" id="mail_from_address" name="mail_from_address" value="<?= e((string)($ms['from_address'] ?? 'noreply@activelk.com')) ?>"
+                 placeholder="noreply@activelk.com"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_from_name">From Name</label>
+          <input type="text" id="mail_from_name" name="mail_from_name" value="<?= e((string)($ms['from_name'] ?? 'Active Solutions')) ?>"
+                 placeholder="Active Solutions"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="mail_to_address">Lead Inbox (All Forms)</label>
+          <input type="email" id="mail_to_address" name="mail_to_address" value="<?= e((string)($ms['to_address'] ?? 'sales@activelk.com')) ?>"
+                 placeholder="sales@activelk.com"
+                 class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <label style="display:inline-flex;align-items:center;gap:0.5rem;font-size:12px;color:#334155;cursor:pointer;font-weight:600;">
+          <input type="checkbox" id="mail_auto_reply" name="mail_auto_reply" value="1" <?= !empty($ms['auto_reply']) ? 'checked' : '' ?> style="accent-color:#0a5cff;">
+          <span>Send automatic confirmation email to visitors after submitting Contact, Inquiry, or Re-Seller forms</span>
+        </label>
+      </div>
+
+      <div class="smtp-actions-bar">
+        <div class="smtp-test-group">
+          <input type="email" id="test-mail-recipient" value="<?= e((string)($ms['to_address'] ?? 'sales@activelk.com')) ?>"
+                 placeholder="sales@activelk.com"
+                 class="h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit"
+                 style="min-width:220px;flex:1;max-width:280px;">
+          <button type="button" id="btn-test-mail" class="smtp-test-btn">
+            Test Connection &amp; Send Test Email
+          </button>
+        </div>
+
+        <button type="submit" class="btn h-10 px-6 text-xs font-semibold cursor-pointer border-0" style="white-space:nowrap;">
+          Save All Settings
+        </button>
+      </div>
+
+      <div id="test-mail-result" class="smtp-alert"></div>
     </div>
   </form>
 </div>
@@ -329,6 +565,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const rem = e.target.closest('.remove-footer-link');
     if (rem) rem.closest('.footer-link-row')?.remove();
   });
+
+  const togglePwBtn = document.getElementById('toggle-mail-pw');
+  const mailPwInput = document.getElementById('mail_password');
+  if (togglePwBtn && mailPwInput) {
+    togglePwBtn.addEventListener('click', () => {
+      const isPw = mailPwInput.type === 'password';
+      mailPwInput.type = isPw ? 'text' : 'password';
+      togglePwBtn.textContent = isPw ? 'Hide' : 'Show';
+    });
+  }
+
+  const testBtn = document.getElementById('btn-test-mail');
+  const testRecipient = document.getElementById('test-mail-recipient');
+  const testResult = document.getElementById('test-mail-result');
+  if (testBtn && testRecipient && testResult) {
+    testBtn.addEventListener('click', async () => {
+      const original = testBtn.textContent;
+      testBtn.disabled = true;
+      testBtn.textContent = 'Testing SMTP...';
+      testResult.className = 'smtp-alert';
+      testResult.textContent = '';
+      try {
+        const res = await fetch('<?= url('/admin/settings/test-mail') ?>', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            recipient: testRecipient.value.trim(),
+            host: document.getElementById('mail_host')?.value.trim() || '',
+            port: document.getElementById('mail_port')?.value.trim() || '',
+            encryption: document.getElementById('mail_encryption')?.value || '',
+            username: document.getElementById('mail_username')?.value.trim() || '',
+            password: document.getElementById('mail_password')?.value || '',
+            from_address: document.getElementById('mail_from_address')?.value.trim() || '',
+            from_name: document.getElementById('mail_from_name')?.value.trim() || ''
+          }),
+        });
+        const data = await res.json();
+        testResult.className = res.ok && data.status === 'success'
+          ? 'smtp-alert is-success'
+          : 'smtp-alert is-error';
+        testResult.textContent = data.message || 'Test completed.';
+      } catch (err) {
+        testResult.className = 'smtp-alert is-error';
+        testResult.textContent = 'Network error while testing SMTP connection.';
+      } finally {
+        testBtn.disabled = false;
+        testBtn.textContent = original;
+      }
+    });
+  }
 });
 </script>
 <?php
