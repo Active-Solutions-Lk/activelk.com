@@ -323,10 +323,17 @@ ob_start();
       <?php endif; ?>
 
       <div class="pd-actions">
-        <a class="btn" href="<?= url('/contact?product=' . urlencode($brandName . ' ' . $modelName)) ?>">
+        <button type="button"
+                class="btn border-0 cursor-pointer font-inherit gap-2"
+                data-inquire-btn
+                data-product="<?= e($modelName) ?>"
+                data-brand="<?= e($brandName) ?>"
+                data-category="<?= e($category !== '' ? $category : $subtitle) ?>"
+                data-image="<?= asset($product['image'] ?? 'assets/img/brands/' . $brandSlug . '.png') ?>"
+                data-source="/products/<?= e($product['slug'] ?? '') ?>">
           <span>Request Quote / Inquire</span>
           <?= icon('arrow') ?>
-        </a>
+        </button>
 
         <?php if ($datasheetHref !== ''): ?>
           <a class="pd-btn-secondary" href="<?= e($datasheetHref) ?>" target="_blank" rel="noopener noreferrer">
@@ -394,5 +401,6 @@ ob_start();
   <?php endif; ?>
 </div>
 <?php
+component('inquiry-modal');
 $content = ob_get_clean();
 require dirname(__DIR__) . '/layout/base.php';

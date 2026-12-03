@@ -18,6 +18,7 @@ class DashboardController {
         $products = Product::getAllActive();
         
         $contactCount = 0;
+        $productInquiryCount = 0;
         $resellerCount = 0;
         $recentContacts = [];
         $recentResellers = [];
@@ -25,6 +26,7 @@ class DashboardController {
         try {
             $db = Product::getDb();
             $contactCount = (int)$db->query("SELECT COUNT(*) FROM contact_leads")->fetchColumn();
+            $productInquiryCount = (int)$db->query("SELECT COUNT(*) FROM contact_leads WHERE source_page LIKE '/products%' OR message LIKE '[Product Inquiry:%'")->fetchColumn();
             $resellerCount = (int)$db->query("SELECT COUNT(*) FROM reseller_leads")->fetchColumn();
 
             $stmt = $db->query("SELECT * FROM contact_leads ORDER BY id DESC LIMIT 5");
@@ -45,6 +47,7 @@ class DashboardController {
             'totalProducts' => count($products),
             'brandCounts' => $brandCounts,
             'contactCount' => $contactCount,
+            'productInquiryCount' => $productInquiryCount,
             'resellerCount' => $resellerCount,
             'recentContacts' => $recentContacts,
             'recentResellers' => $recentResellers,

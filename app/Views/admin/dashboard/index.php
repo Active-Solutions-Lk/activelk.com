@@ -79,37 +79,37 @@ ob_start();
 <div class="dashboard-container">
   <!-- KPI Metrics Grid: 1 Row 4 Columns -->
   <div class="kpi-row-grid">
-    <div class="kpi-card">
+    <a href="<?= url('/admin/products') ?>" class="kpi-card no-underline">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Total Products</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$totalProducts ?></div>
         <div class="text-xs text-brand font-medium">Active in Catalog</div>
       </div>
-    </div>
+    </a>
 
-    <div class="kpi-card">
+    <a href="<?= url('/admin/leads?tab=product') ?>" class="kpi-card no-underline">
       <div class="kpi-card-inner">
-        <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Synology NAS</div>
-        <div class="text-3xl font-extrabold text-navy"><?= (int)($brandCounts['SYNOLOGY'] ?? 0) ?></div>
-        <div class="text-xs text-navy-400 font-medium">Models configured</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Product Inquiries</div>
+        <div class="text-3xl font-extrabold text-navy"><?= (int)($productInquiryCount ?? 0) ?></div>
+        <div class="text-xs text-brand font-medium">Quote &amp; product requests</div>
       </div>
-    </div>
+    </a>
 
-    <div class="kpi-card">
+    <a href="<?= url('/admin/leads?tab=contact') ?>" class="kpi-card no-underline">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Contact Inquiries</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$contactCount ?></div>
-        <div class="text-xs text-emerald-600 font-medium">Total leads received</div>
+        <div class="text-xs text-emerald-600 font-medium">Total inquiries received</div>
       </div>
-    </div>
+    </a>
 
-    <div class="kpi-card">
+    <a href="<?= url('/admin/leads?tab=reseller') ?>" class="kpi-card no-underline">
       <div class="kpi-card-inner">
         <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Reseller Leads</div>
         <div class="text-3xl font-extrabold text-navy"><?= (int)$resellerCount ?></div>
         <div class="text-xs text-navy-400 font-medium">Partner applications</div>
       </div>
-    </div>
+    </a>
   </div>
 
   <!-- Quick Action Banner -->
@@ -117,7 +117,7 @@ ob_start();
     <div style="flex: 1; min-width: 260px;">
       <h2 style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0 0 0.35rem 0;">Catalog &amp; Product Management</h2>
       <p style="font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); margin: 0; line-height: 1.5; max-width: 650px;">
-        Add new Synology, BDCOM, DrayTek, or Acronis devices, update specifications, and assign filter tags matching customer preferences.
+        Add new Synology, BDCOM, DrayTek, Acronis, SYNALYZE, or VaultNX solutions, update specifications, and assign filter tags matching customer preferences.
       </p>
     </div>
     <div style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap;">
@@ -143,11 +143,15 @@ ob_start();
         <div class="flex flex-col divide-y divide-slate-100">
           <?php foreach ($recentContacts as $c): ?>
             <div class="py-3 flex flex-col gap-1 text-xs">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-navy"><?= e($c['name'] ?? 'Inquiry') ?></span>
                 <span class="text-slate-400"><?= e(date('M d, H:i', strtotime($c['created_at'] ?? 'now'))) ?></span>
               </div>
-              <div class="text-slate-600 truncate"><?= e($c['email'] ?? '') ?> • Reason: <span class="font-semibold text-brand"><?= e($c['reason'] ?? 'Sales') ?></span></div>
+              <div class="text-slate-600 truncate">
+                <?= e($c['email'] ?? '') ?> • Product / Topic:
+                <span class="font-semibold text-brand"><?= e($c['interest'] ?? ($c['reason'] ?? 'General')) ?></span>
+                • <span class="uppercase font-bold text-[10px] text-slate-500"><?= e($c['status'] ?? 'new') ?></span>
+              </div>
               <div class="text-slate-500 line-clamp-1 italic"><?= e($c['message'] ?? 'No message body') ?></div>
             </div>
           <?php endforeach; ?>
@@ -161,7 +165,7 @@ ob_start();
     <div class="admin-card flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
         <h3 class="text-sm font-bold text-navy">Recent Re-Seller Applications</h3>
-        <a href="<?= url('/admin/leads') ?>" class="text-xs text-brand hover:underline font-semibold">View All</a>
+        <a href="<?= url('/admin/leads?tab=reseller') ?>" class="text-xs text-brand hover:underline font-semibold">View All</a>
       </div>
 
       <?php if (!empty($recentResellers)): ?>

@@ -442,10 +442,17 @@ ob_start();
               <a class="product-details-btn" href="<?= $detailUrl ?>">
                 <span>View Details</span>
               </a>
-              <a class="product-inquire-btn" href="<?= url('/contact?product=' . urlencode($p['model_name'])) ?>">
+              <button type="button"
+                      class="product-inquire-btn border-0 cursor-pointer font-inherit"
+                      data-inquire-btn
+                      data-product="<?= e($p['model_name']) ?>"
+                      data-brand="<?= e($p['brand_name'] ?? strtoupper((string)$p['brand_slug'])) ?>"
+                      data-category="<?= e($p['category'] ?? ($p['subtitle'] ?? '')) ?>"
+                      data-image="<?= asset($p['image']) ?>"
+                      data-source="/products/<?= e($p['slug']) ?>">
                 <span>Inquire</span>
                 <?= icon('arrow') ?>
-              </a>
+              </button>
             </div>
           </article>
         <?php endforeach; ?>
@@ -576,5 +583,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <?php
+component('inquiry-modal');
 $content = ob_get_clean();
 require dirname(__DIR__) . '/layout/base.php';
