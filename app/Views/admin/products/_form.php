@@ -10,6 +10,7 @@ $brandSlug    = $product['brand_slug'] ?? 'synology';
 $category     = $product['category'] ?? '';
 $modelName    = $product['model_name'] ?? '';
 $subtitle     = $product['subtitle'] ?? '';
+$sortOrder    = (int)($product['sort_order'] ?? 0);
 $description  = $product['description'] ?? '';
 $datasheetUrl = $product['datasheet_url'] ?? '';
 $currentImage = $product['image'] ?? '';
@@ -662,6 +663,15 @@ $tagGroupsByBrand = [
               <label class="pf-label" for="subtitle"><span>Subtitle / Badge</span></label>
               <input type="text" id="subtitle" name="subtitle"
                      value="<?= e($subtitle) ?>" placeholder="e.g. 4 Bay 1U RPSU or 16 Port PoE" class="pf-input">
+            </div>
+          </div>
+
+          <div class="pf-grid-2">
+            <div>
+              <label class="pf-label" for="sort_order"><span>Display Order</span></label>
+              <input type="number" id="sort_order" name="sort_order" min="0"
+                     value="<?= (int)$sortOrder ?>" placeholder="0" class="pf-input">
+              <div style="font-size:0.72rem;color:#64748b;margin-top:0.35rem;">Lower numbers appear first on the Products page (0, 1, 2...).</div>
             </div>
           </div>
 

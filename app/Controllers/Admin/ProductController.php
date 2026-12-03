@@ -57,6 +57,7 @@ class ProductController {
         $model = trim((string)$req->post('model_name', ''));
         $category = trim((string)$req->post('category', ''));
         $subtitle = trim((string)$req->post('subtitle', ''));
+        $sortOrder = max(0, (int)$req->post('sort_order', 0));
         $tags = (array)$req->post('filter_tags', []);
         $rawFeatures = trim((string)$req->post('features_text', ''));
         $description = trim((string)$req->post('description', ''));
@@ -98,21 +99,22 @@ class ProductController {
         try {
             $db = Product::getDb();
             $stmt = $db->prepare("
-                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, description, image, features, specifications, datasheet_url, filter_tags, is_active)
-                VALUES (:brand, :model, :slug, :cat, :sub, :desc, :img, :feat, :specs, :sheet, :tags, 1)
+                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, description, image, features, specifications, datasheet_url, filter_tags, sort_order, is_active)
+                VALUES (:brand, :model, :slug, :cat, :sub, :desc, :img, :feat, :specs, :sheet, :tags, :sort_order, 1)
             ");
             $stmt->execute([
-                'brand' => $brand,
-                'model' => $model,
-                'slug'  => $slug,
-                'cat'   => $category,
-                'sub'   => $subtitle,
-                'desc'  => $description !== '' ? $description : null,
-                'img'   => $imagePath,
-                'feat'  => json_encode($features),
-                'specs' => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
-                'sheet' => $datasheetUrl !== '' ? $datasheetUrl : null,
-                'tags'  => json_encode(array_merge([$brand], $tags))
+                'brand'      => $brand,
+                'model'      => $model,
+                'slug'       => $slug,
+                'cat'        => $category,
+                'sub'        => $subtitle,
+                'desc'       => $description !== '' ? $description : null,
+                'img'        => $imagePath,
+                'feat'       => json_encode($features),
+                'specs'      => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+                'sheet'      => $datasheetUrl !== '' ? $datasheetUrl : null,
+                'tags'       => json_encode(array_merge([$brand], $tags)),
+                'sort_order' => $sortOrder,
             ]);
             $_SESSION['flash_success'] = "Product '{$model}' created successfully.";
         } catch (\Throwable $e) {
@@ -155,6 +157,7 @@ class ProductController {
         $model = trim((string)$req->post('model_name', ''));
         $category = trim((string)$req->post('category', ''));
         $subtitle = trim((string)$req->post('subtitle', ''));
+        $sortOrder = max(0, (int)$req->post('sort_order', 0));
         $tags = (array)$req->post('filter_tags', []);
         $rawFeatures = trim((string)$req->post('features_text', ''));
         $description = trim((string)$req->post('description', ''));
@@ -199,22 +202,23 @@ class ProductController {
             $stmt = $db->prepare("
                 UPDATE products 
                 SET brand_slug = :brand, model_name = :model, slug = :slug, category = :cat, subtitle = :sub, 
-                    description = :desc, image = :img, features = :feat, specifications = :specs, datasheet_url = :sheet, filter_tags = :tags
+                    description = :desc, image = :img, features = :feat, specifications = :specs, datasheet_url = :sheet, filter_tags = :tags, sort_order = :sort_order
                 WHERE id = :id
             ");
             $stmt->execute([
-                'id'    => $id,
-                'brand' => $brand,
-                'model' => $model,
-                'slug'  => $slug,
-                'cat'   => $category,
-                'sub'   => $subtitle,
-                'desc'  => $description !== '' ? $description : null,
-                'img'   => $imagePath,
-                'feat'  => json_encode($features),
-                'specs' => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
-                'sheet' => $datasheetUrl !== '' ? $datasheetUrl : null,
-                'tags'  => json_encode(array_merge([$brand], $tags))
+                'id'         => $id,
+                'brand'      => $brand,
+                'model'      => $model,
+                'slug'       => $slug,
+                'cat'        => $category,
+                'sub'        => $subtitle,
+                'desc'       => $description !== '' ? $description : null,
+                'img'        => $imagePath,
+                'feat'       => json_encode($features),
+                'specs'      => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+                'sheet'      => $datasheetUrl !== '' ? $datasheetUrl : null,
+                'tags'       => json_encode(array_merge([$brand], $tags)),
+                'sort_order' => $sortOrder,
             ]);
             $_SESSION['flash_success'] = "Product '{$model}' updated successfully.";
         } catch (\Throwable $e) {
@@ -223,6 +227,50 @@ class ProductController {
 
         $res = new Response();
         return $res->redirect(url('/admin/products'));
+    }
+
+    public function reorder(Request $req): Response {
+        $auth = (new AdminAuthMiddleware())->handle($req);
+        if ($auth) {
+            return json(['status' => 'error', 'message' => 'Unauthorized.'], 401);
+        }
+
+        $payload = $req->json();
+        $orders = $payload['orders'] ?? null;
+        if (!is_array($orders) || empty($orders)) {
+            return json(['status' => 'error', 'message' => 'No product order data provided.'], 422);
+        }
+
+        try {
+            $db = Product::getDb();
+            $db->beginTransaction();
+            $stmt = $db->prepare("UPDATE products SET sort_order = :sort_order WHERE id = :id");
+
+            foreach ($orders as $item) {
+                $id = (int)($item['id'] ?? 0);
+                $sortOrder = max(0, (int)($item['sort_order'] ?? 0));
+                if ($id > 0) {
+                    $stmt->execute([
+                        'id'         => $id,
+                        'sort_order' => $sortOrder,
+                    ]);
+                }
+            }
+
+            $db->commit();
+            return json([
+                'status'  => 'success',
+                'message' => 'Product display order saved successfully.',
+            ]);
+        } catch (\Throwable $e) {
+            if (isset($db) && $db->inTransaction()) {
+                $db->rollBack();
+            }
+            return json([
+                'status'  => 'error',
+                'message' => 'Failed to save product order.',
+            ], 500);
+        }
     }
 
     public function delete(Request $req, array $params): Response {
