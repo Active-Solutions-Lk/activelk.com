@@ -109,6 +109,131 @@ $currentUri = (new \Src\Request())->path();
         position: static;
       }
     }
+
+    /* Bottom-Right Toast Notifications */
+    .admin-toast-stack {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 380px;
+      width: calc(100vw - 2rem);
+      pointer-events: none;
+    }
+    .admin-toast {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.95rem 1rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(15, 23, 42, 0.06);
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .admin-toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .admin-toast.is-leaving {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+    .admin-toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .admin-toast-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    .admin-toast--success .admin-toast-icon {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+    .admin-toast--error .admin-toast-icon {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+    .admin-toast-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .admin-toast-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 0.15rem;
+    }
+    .admin-toast-msg {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+      word-break: break-word;
+    }
+    .admin-toast-close {
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 0.2rem;
+      line-height: 1;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .admin-toast-close:hover {
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+    .admin-toast-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      transform-origin: left center;
+      animation: adminToastBar 4.5s linear forwards;
+    }
+    .admin-toast--success .admin-toast-progress {
+      background: #10b981;
+    }
+    .admin-toast--error .admin-toast-progress {
+      background: #ef4444;
+    }
+    .admin-toast:hover .admin-toast-progress {
+      animation-play-state: paused;
+    }
+    @keyframes adminToastBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    @media (max-width: 640px) {
+      .admin-toast-stack {
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+        width: auto;
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -190,23 +315,74 @@ $currentUri = (new \Src\Request())->path();
       </header>
 
       <main class="admin-main">
-        <?php if (!empty($_SESSION['flash_success'])): ?>
-          <div class="mb-5 p-3.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-medium">
-            <?= e($_SESSION['flash_success']) ?>
-          </div>
-          <?php unset($_SESSION['flash_success']); ?>
-        <?php endif; ?>
-
-        <?php if (!empty($_SESSION['flash_error'])): ?>
-          <div class="mb-5 p-3.5 bg-red-50 text-red-800 border border-red-200 rounded-xl text-xs font-medium">
-            <?= e($_SESSION['flash_error']) ?>
-          </div>
-          <?php unset($_SESSION['flash_error']); ?>
-        <?php endif; ?>
-
         <?= $content ?? '' ?>
       </main>
     </div>
   </div>
+
+  <?php
+    $toasts = [];
+    if (!empty($_SESSION['flash_success'])) {
+        $toasts[] = ['type' => 'success', 'title' => 'Success', 'message' => (string)$_SESSION['flash_success']];
+        unset($_SESSION['flash_success']);
+    }
+    if (!empty($_SESSION['flash_error'])) {
+        $toasts[] = ['type' => 'error', 'title' => 'Error', 'message' => (string)$_SESSION['flash_error']];
+        unset($_SESSION['flash_error']);
+    }
+  ?>
+  <?php if (!empty($toasts)): ?>
+    <div id="admin-toast-stack" class="admin-toast-stack" role="status" aria-live="polite">
+      <?php foreach ($toasts as $t): ?>
+        <div class="admin-toast admin-toast--<?= e($t['type']) ?>">
+          <div class="admin-toast-icon" aria-hidden="true">
+            <?php if ($t['type'] === 'success'): ?>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <?php else: ?>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            <?php endif; ?>
+          </div>
+          <div class="admin-toast-body">
+            <p class="admin-toast-title"><?= e($t['title']) ?></p>
+            <p class="admin-toast-msg"><?= e($t['message']) ?></p>
+          </div>
+          <button type="button" class="admin-toast-close" aria-label="Close notification">&times;</button>
+          <div class="admin-toast-progress"></div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#admin-toast-stack .admin-toast').forEach((toast, idx) => {
+          requestAnimationFrame(() => {
+            setTimeout(() => toast.classList.add('is-visible'), idx * 80);
+          });
+
+          let remaining = 4500;
+          let startedAt = Date.now();
+          const dismiss = () => {
+            if (toast.classList.contains('is-leaving')) return;
+            toast.classList.add('is-leaving');
+            setTimeout(() => toast.remove(), 260);
+          };
+
+          let timer = setTimeout(dismiss, remaining);
+
+          toast.addEventListener('mouseenter', () => {
+            clearTimeout(timer);
+            remaining = Math.max(400, remaining - (Date.now() - startedAt));
+          });
+          toast.addEventListener('mouseleave', () => {
+            startedAt = Date.now();
+            timer = setTimeout(dismiss, remaining);
+          });
+          toast.querySelector('.admin-toast-close')?.addEventListener('click', () => {
+            clearTimeout(timer);
+            dismiss();
+          });
+        });
+      });
+    </script>
+  <?php endif; ?>
 </body>
 </html>
