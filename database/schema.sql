@@ -97,3 +97,29 @@ CREATE TABLE IF NOT EXISTS admin_users (
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS career_posts (
+  id                   INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title                VARCHAR(180) NOT NULL,
+  slug                 VARCHAR(180) NOT NULL UNIQUE,
+  department           VARCHAR(100) NOT NULL,
+  employment_type      ENUM('full_time','part_time','contract','internship') DEFAULT 'full_time',
+  work_mode            ENUM('onsite','hybrid','remote') DEFAULT 'onsite',
+  location             VARCHAR(120) DEFAULT 'Colombo, Sri Lanka',
+  experience_level     VARCHAR(80) NULL,
+  salary_range         VARCHAR(100) NULL,
+  image                VARCHAR(255) NULL,
+  summary              VARCHAR(300) NULL,
+  description          TEXT NULL,
+  responsibilities     JSON NULL,
+  requirements         JSON NULL,
+  benefits             JSON NULL,
+  apply_email          VARCHAR(255) NULL,
+  application_deadline DATE NULL,
+  is_featured          TINYINT(1) DEFAULT 0,
+  is_active            TINYINT(1) DEFAULT 1,
+  sort_order           INT DEFAULT 0,
+  published_at         DATETIME NULL,
+  created_at           TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at           TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

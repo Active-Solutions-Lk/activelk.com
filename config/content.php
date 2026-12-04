@@ -31,7 +31,10 @@ return [
     // About / Services / Projects point to #contact for now: change them to your real pages.
     'nav' => [
         ['label' => 'Home', 'href' => '/', 'goto' => 0, 'icon' => 'home'],
-        ['label' => 'About', 'href' => '/about'],
+        ['label' => 'About', 'href' => '/about', 'children' => [
+            ['label' => 'About Us', 'href' => '/about'],
+            ['label' => 'Careers', 'href' => '/careers'],
+        ]],
         ['label' => 'Services', 'href' => '/services'],
         ['label' => 'Products', 'href' => '/products', 'children' => [
             ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology'],

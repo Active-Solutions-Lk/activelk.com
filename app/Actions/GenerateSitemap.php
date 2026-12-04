@@ -12,10 +12,21 @@ class GenerateSitemap {
         $urls = [
             '/',
             '/about',
+            '/careers',
             '/services',
             '/products',
             '/contact',
         ];
+
+        try {
+            foreach (\App\Models\CareerPost::getActive() as $career) {
+                if (!empty($career['slug'])) {
+                    $urls[] = '/careers/' . $career['slug'];
+                }
+            }
+        } catch (\Throwable $e) {
+            // Skip dynamic career URLs if DB is unavailable
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

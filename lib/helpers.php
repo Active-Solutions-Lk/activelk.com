@@ -217,6 +217,7 @@ if (!function_exists('footer_default_links')) {
             'company' => [
                 ['label' => 'Home', 'href' => '/', 'external' => false],
                 ['label' => 'About Us', 'href' => '/about', 'external' => false],
+                ['label' => 'Careers', 'href' => '/careers', 'external' => false],
                 ['label' => 'Services & Support', 'href' => '/services', 'external' => false],
                 ['label' => 'Products Catalog', 'href' => '/products', 'external' => false],
                 ['label' => 'Re-Seller Register', 'href' => '/reseller-register', 'external' => false],

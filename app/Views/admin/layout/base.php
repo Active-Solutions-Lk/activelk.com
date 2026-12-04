@@ -266,6 +266,10 @@ $currentUri = (new \Src\Request())->path();
           <?= icon('sparkle') ?>
           <span>Services Page</span>
         </a>
+        <a href="<?= url('/admin/careers') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/careers') ? 'is-active' : '' ?>">
+          <?= icon('bulb') ?>
+          <span>Careers</span>
+        </a>
         <a href="<?= url('/admin/settings') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/settings') ? 'is-active' : '' ?>">
           <?= icon('headset') ?>
           <span>Site Settings</span>
@@ -305,6 +309,14 @@ $currentUri = (new \Src\Request())->path();
           <?php if ($currentUri === '/admin/products/create' || preg_match('#^/admin/products/\d+/edit$#', $currentUri)): ?>
             <a href="<?= url('/admin/products') ?>" class="btn h-9 px-4 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
               <span>← Back to Products</span>
+            </a>
+          <?php elseif ($currentUri === '/admin/careers/create' || preg_match('#^/admin/careers/\d+/edit$#', $currentUri)): ?>
+            <a href="<?= url('/admin/careers') ?>" class="btn h-9 px-4 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <span>← Back to Careers</span>
+            </a>
+          <?php elseif (str_starts_with($currentUri, '/admin/careers')): ?>
+            <a href="<?= url('/admin/careers/create') ?>" class="btn h-9 px-4 text-xs font-semibold">
+              <span>+ Post Career</span>
             </a>
           <?php else: ?>
             <a href="<?= url('/admin/products/create') ?>" class="btn h-9 px-4 text-xs font-semibold">

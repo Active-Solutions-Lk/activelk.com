@@ -63,6 +63,13 @@ try {
         echo "[OK] Added product detail columns (" . count($alterStmts) . ").\n\n";
     }
 
+    // Ensure career_posts image column exists on existing installations
+    $careerCols = $pdo->query("SHOW COLUMNS FROM career_posts")->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('image', $careerCols, true)) {
+        $pdo->exec("ALTER TABLE career_posts ADD COLUMN image VARCHAR(255) NULL AFTER salary_range");
+        echo "[OK] Added image column to career_posts.\n\n";
+    }
+
     $seedFile = __DIR__ . '/seed.sql';
     if (file_exists($seedFile)) {
         echo "Seeding initial data from database/seed.sql...\n";
