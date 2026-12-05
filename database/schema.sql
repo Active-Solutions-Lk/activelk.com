@@ -77,6 +77,8 @@ CREATE TABLE IF NOT EXISTS products (
   features    JSON NULL,
   specifications JSON NULL,
   datasheet_url VARCHAR(255) NULL,
+  website_url   VARCHAR(255) NULL,
+  website_label VARCHAR(80) NULL,
   filter_tags JSON NULL,
   is_featured TINYINT(1) DEFAULT 0,
   is_active   TINYINT(1) DEFAULT 1,

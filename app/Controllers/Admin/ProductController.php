@@ -66,6 +66,8 @@ class ProductController {
         if ($uploadedSheet = $this->handleDatasheetUpload($_FILES['datasheet_file'] ?? null)) {
             $datasheetUrl = $uploadedSheet;
         }
+        $websiteUrl   = trim((string)$req->post('website_url', ''));
+        $websiteLabel = trim((string)$req->post('website_label', ''));
 
         // Split features by newline
         $features = array_values(array_filter(
@@ -99,8 +101,8 @@ class ProductController {
         try {
             $db = Product::getDb();
             $stmt = $db->prepare("
-                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, description, image, features, specifications, datasheet_url, filter_tags, sort_order, is_active)
-                VALUES (:brand, :model, :slug, :cat, :sub, :desc, :img, :feat, :specs, :sheet, :tags, :sort_order, 1)
+                INSERT INTO products (brand_slug, model_name, slug, category, subtitle, description, image, features, specifications, datasheet_url, website_url, website_label, filter_tags, sort_order, is_active)
+                VALUES (:brand, :model, :slug, :cat, :sub, :desc, :img, :feat, :specs, :sheet, :web_url, :web_label, :tags, :sort_order, 1)
             ");
             $stmt->execute([
                 'brand'      => $brand,
@@ -113,6 +115,8 @@ class ProductController {
                 'feat'       => json_encode($features),
                 'specs'      => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
                 'sheet'      => $datasheetUrl !== '' ? $datasheetUrl : null,
+                'web_url'    => $websiteUrl !== '' ? $websiteUrl : null,
+                'web_label'  => $websiteLabel !== '' ? $websiteLabel : null,
                 'tags'       => json_encode(array_merge([$brand], $tags)),
                 'sort_order' => $sortOrder,
             ]);
@@ -166,6 +170,8 @@ class ProductController {
         if ($uploadedSheet = $this->handleDatasheetUpload($_FILES['datasheet_file'] ?? null)) {
             $datasheetUrl = $uploadedSheet;
         }
+        $websiteUrl   = trim((string)$req->post('website_url', ''));
+        $websiteLabel = trim((string)$req->post('website_label', ''));
 
         $features = array_values(array_filter(
             array_map('trim', explode("\n", $rawFeatures)),
@@ -202,7 +208,7 @@ class ProductController {
             $stmt = $db->prepare("
                 UPDATE products 
                 SET brand_slug = :brand, model_name = :model, slug = :slug, category = :cat, subtitle = :sub, 
-                    description = :desc, image = :img, features = :feat, specifications = :specs, datasheet_url = :sheet, filter_tags = :tags, sort_order = :sort_order
+                    description = :desc, image = :img, features = :feat, specifications = :specs, datasheet_url = :sheet, website_url = :web_url, website_label = :web_label, filter_tags = :tags, sort_order = :sort_order
                 WHERE id = :id
             ");
             $stmt->execute([
@@ -217,6 +223,8 @@ class ProductController {
                 'feat'       => json_encode($features),
                 'specs'      => !empty($specs) ? json_encode($specs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
                 'sheet'      => $datasheetUrl !== '' ? $datasheetUrl : null,
+                'web_url'    => $websiteUrl !== '' ? $websiteUrl : null,
+                'web_label'  => $websiteLabel !== '' ? $websiteLabel : null,
                 'tags'       => json_encode(array_merge([$brand], $tags)),
                 'sort_order' => $sortOrder,
             ]);

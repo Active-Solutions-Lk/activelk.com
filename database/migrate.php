@@ -58,6 +58,12 @@ try {
     if (!in_array('datasheet_url', $existingCols, true)) {
         $alterStmts[] = "ADD COLUMN datasheet_url VARCHAR(255) NULL AFTER specifications";
     }
+    if (!in_array('website_url', $existingCols, true)) {
+        $alterStmts[] = "ADD COLUMN website_url VARCHAR(255) NULL AFTER datasheet_url";
+    }
+    if (!in_array('website_label', $existingCols, true)) {
+        $alterStmts[] = "ADD COLUMN website_label VARCHAR(80) NULL AFTER website_url";
+    }
     if (!empty($alterStmts)) {
         $pdo->exec("ALTER TABLE products " . implode(', ', $alterStmts));
         echo "[OK] Added product detail columns (" . count($alterStmts) . ").\n\n";

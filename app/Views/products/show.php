@@ -12,6 +12,8 @@ $tags      = is_array($product['filter_tags'] ?? null) ? $product['filter_tags']
 $specs     = is_array($product['specifications'] ?? null) ? $product['specifications'] : [];
 $desc      = trim((string)($product['description'] ?? ''));
 $datasheet = trim((string)($product['datasheet_url'] ?? ''));
+$websiteUrl = trim((string)($product['website_url'] ?? ''));
+$websiteLabel = trim((string)($product['website_label'] ?? '')) ?: 'Visit Website';
 
 $title = "{$brandName} {$modelName} | Active Solutions";
 $description = $desc !== ''
@@ -334,6 +336,13 @@ ob_start();
           <span>Request Quote / Inquire</span>
           <?= icon('arrow') ?>
         </button>
+
+        <?php if ($websiteUrl !== ''): ?>
+          <a class="pd-btn-secondary" href="<?= e($websiteUrl) ?>" target="_blank" rel="noopener noreferrer">
+            <span><?= e($websiteLabel) ?></span>
+            <?= icon('arrow') ?>
+          </a>
+        <?php endif; ?>
 
         <?php if ($datasheetHref !== ''): ?>
           <a class="pd-btn-secondary" href="<?= e($datasheetHref) ?>" target="_blank" rel="noopener noreferrer">

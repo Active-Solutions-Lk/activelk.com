@@ -13,6 +13,8 @@ $subtitle     = $product['subtitle'] ?? '';
 $sortOrder    = (int)($product['sort_order'] ?? 0);
 $description  = $product['description'] ?? '';
 $datasheetUrl = $product['datasheet_url'] ?? '';
+$websiteUrl   = $product['website_url'] ?? '';
+$websiteLabel = $product['website_label'] ?? '';
 $currentImage = $product['image'] ?? '';
 $featuresText = implode("\n", $product['features'] ?? []);
 $currentSpecs = is_array($product['specifications'] ?? null) ? $product['specifications'] : [];
@@ -731,6 +733,27 @@ $tagGroupsByBrand = [
               </label>
             </div>
             <p class="pf-hint" id="datasheet-file-hint">Supports external datasheet links or direct `.pdf` uploads.</p>
+          </div>
+
+          <div class="pf-grid-2">
+            <div>
+              <label class="pf-label" for="website_url">
+                <span>Product Website URL</span>
+                <?php if ($websiteUrl !== ''): ?>
+                  <a href="<?= e($websiteUrl) ?>" target="_blank" rel="noopener noreferrer" class="text-brand no-underline hover:underline" style="text-transform:none;letter-spacing:0;">Open link ↗</a>
+                <?php endif; ?>
+              </label>
+              <input type="url" id="website_url" name="website_url" value="<?= e($websiteUrl) ?>"
+                     placeholder="https://www.synalyze.net/" class="pf-input">
+              <p class="pf-hint">Optional external product/portal link shown on the product page.</p>
+            </div>
+
+            <div>
+              <label class="pf-label" for="website_label"><span>Website Button Label</span></label>
+              <input type="text" id="website_label" name="website_label" value="<?= e($websiteLabel) ?>"
+                     placeholder="Visit Website" class="pf-input">
+              <p class="pf-hint">Defaults to <strong>Visit Website</strong> if left blank.</p>
+            </div>
           </div>
         </div>
       </section>
