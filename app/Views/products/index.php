@@ -318,6 +318,43 @@ ob_start();
     grid-column: 1 / -1;
   }
 
+  /* Show More Pagination */
+  .products-load-more-wrap {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .products-load-more-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+  }
+  .products-load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding: 0 1.75rem;
+    border: none;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #2a8bff, #0a5cff);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(10, 92, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .products-load-more-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(10, 92, 255, 0.34);
+  }
+
   /* Responsive Adjustments */
   @media (max-width: 900px) {
     .catalog-layout {
@@ -463,6 +500,14 @@ ob_start();
           <button type="button" class="btn" id="clear-filters-btn">View All Products</button>
         </div>
       </div>
+
+      <div class="products-load-more-wrap" id="products-load-more-wrap">
+        <p class="products-load-more-count" id="products-load-more-count"></p>
+        <button type="button" class="products-load-more-btn" id="show-more-btn">
+          <span id="show-more-label">Show More</span>
+          <?= icon('down') ?>
+        </button>
+      </div>
     </main>
   </div>
 </div>
@@ -476,7 +521,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const noProductsMsg = document.getElementById('no-products-msg');
   const resetBtn = document.getElementById('reset-filters');
   const clearBtn = document.getElementById('clear-filters-btn');
+  const loadMoreWrap = document.getElementById('products-load-more-wrap');
+  const loadMoreCount = document.getElementById('products-load-more-count');
+  const showMoreBtn = document.getElementById('show-more-btn');
+  const showMoreLabel = document.getElementById('show-more-label');
 
+  const PAGE_SIZE = 10;
+  let visibleLimit = PAGE_SIZE;
   let currentBrand = '<?= e($selectedBrand ?? "synology") ?>';
 
   const applyFilters = () => {
@@ -484,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter(cb => cb.checked)
       .map(cb => cb.value.toLowerCase());
 
-    let visibleCount = 0;
+    const matchedCards = [];
 
     productCards.forEach(card => {
       const cardBrand = card.getAttribute('data-brand') || '';
@@ -505,15 +556,38 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (brandMatch && tagsMatch) {
-        card.style.display = 'flex';
-        visibleCount++;
+        matchedCards.push(card);
       } else {
         card.style.display = 'none';
       }
     });
 
+    const totalMatched = matchedCards.length;
+    const shownCount = Math.min(totalMatched, visibleLimit);
+
+    matchedCards.forEach((card, idx) => {
+      card.style.display = idx < visibleLimit ? 'flex' : 'none';
+    });
+
     if (noProductsMsg) {
-      noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      noProductsMsg.style.display = totalMatched === 0 ? 'block' : 'none';
+    }
+
+    if (loadMoreWrap && loadMoreCount && showMoreBtn && showMoreLabel) {
+      if (totalMatched > 0) {
+        loadMoreWrap.style.display = 'flex';
+        loadMoreCount.textContent = `Showing ${shownCount} of ${totalMatched} product${totalMatched === 1 ? '' : 's'}`;
+        const remaining = totalMatched - shownCount;
+        if (remaining > 0) {
+          showMoreBtn.style.display = 'inline-flex';
+          const nextBatch = Math.min(PAGE_SIZE, remaining);
+          showMoreLabel.textContent = `Show More (${nextBatch} more)`;
+        } else {
+          showMoreBtn.style.display = 'none';
+        }
+      } else {
+        loadMoreWrap.style.display = 'none';
+      }
     }
 
     // Dynamic Filter Sidebar: highlight relevant group or show all if "all" selected
@@ -525,6 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
         sec.style.display = 'none';
       }
     });
+
+    return matchedCards;
   };
 
   // Brand Tab Switch
@@ -534,6 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('is-active');
       currentBrand = tab.getAttribute('data-brand') || 'synology';
       checkboxes.forEach(cb => cb.checked = false);
+      visibleLimit = PAGE_SIZE;
 
       // Update URL query state without page reload
       const newUrl = new URL(window.location);
@@ -554,12 +631,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Checkbox state change
   checkboxes.forEach(cb => {
-    cb.addEventListener('change', applyFilters);
+    cb.addEventListener('change', () => {
+      visibleLimit = PAGE_SIZE;
+      applyFilters();
+    });
+  });
+
+  // Show More Products click
+  showMoreBtn?.addEventListener('click', () => {
+    const prevLimit = visibleLimit;
+    visibleLimit += PAGE_SIZE;
+    const matchedCards = applyFilters();
+    const newlyRevealed = matchedCards.slice(prevLimit, visibleLimit);
+
+    if (typeof gsap !== 'undefined' && newlyRevealed.length > 0) {
+      gsap.fromTo(newlyRevealed,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.35, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+      );
+    }
   });
 
   // Reset Filters
   const resetAll = () => {
     checkboxes.forEach(cb => cb.checked = false);
+    visibleLimit = PAGE_SIZE;
     applyFilters();
   };
 
