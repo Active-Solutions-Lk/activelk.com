@@ -57,9 +57,9 @@ ob_start();
         <!-- Bottom-Left Section Progress Indicator (Matching snapshot: dots + slider track) -->
         <div class="hero-counter-slider" data-hero aria-hidden="true">
           <div class="hc-dots">
-            <span class="hc-dot is-active"></span>
-            <span class="hc-dot"></span>
-            <span class="hc-dot"></span>
+            <?php foreach ($sections as $i => $s): ?>
+              <span class="hc-dot<?= $i === 0 ? ' is-active' : '' ?>"></span>
+            <?php endforeach; ?>
           </div>
           <div class="hc-track"><div class="hc-fill" id="hc-fill"></div></div>
         </div>

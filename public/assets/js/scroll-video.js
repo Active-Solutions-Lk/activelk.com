@@ -89,11 +89,11 @@
   const tick = () => {
     cur += (target - cur) * 0.15;
     if (Math.abs(target - cur) < 0.004) cur = target;
-    if (Math.abs(cur - last) > 1 / 48 || (cur === target && cur !== last)) {
+    if (!vid.seeking && (Math.abs(cur - last) > 1 / 30 || (cur === target && cur !== last))) {
       vid.currentTime = Math.min(cur, (isFinite(vid.duration) ? vid.duration : Infinity) - 0.001);
       last = cur;
     }
-    raf = cur !== target ? requestAnimationFrame(tick) : 0;
+    raf = (cur !== target || cur !== last) ? requestAnimationFrame(tick) : 0;
   };
 
   const onScroll = () => {
@@ -156,4 +156,11 @@
     addEventListener('resize', onScroll);
     onScroll();
   }, { once: true });
+
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      last = -1;
+      requestAnimationFrame(onScroll);
+    }
+  });
 })();

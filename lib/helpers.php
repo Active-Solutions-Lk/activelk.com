@@ -78,11 +78,12 @@ if (!function_exists('url')) {
     function url(string $path = ''): string {
         $baseUrl = rtrim((string) config('app.url', ''), '/');
         
-        // Auto-detect dynamic host and scheme if accessed via LAN IP / other device
+        // Auto-detect dynamic host, scheme, and base path from the current request
         if (!empty($_SERVER['HTTP_HOST'])) {
             $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-            $parsed = parse_url($baseUrl);
-            $basePath = isset($parsed['path']) ? rtrim($parsed['path'], '/') : '';
+            $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+            $baseDir = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+            $basePath = preg_replace('#/public$#', '', $baseDir);
             $baseUrl = $scheme . $_SERVER['HTTP_HOST'] . $basePath;
         }
 

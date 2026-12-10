@@ -13,8 +13,8 @@ return [
         'tail_vh'     => 40,   // empty scroll after the last hold
     ],
     'video' => [
-        'desktop' => 'assets/video/scroll-1080.mp4',
-        'mobile'  => 'assets/video/scroll-720.mp4',
+        'desktop' => 'assets/video/Final vid.mp4',
+        'mobile'  => 'assets/video/Final vid.mp4',
         'poster'  => 'assets/video/poster.jpg',
     ],
     'hero' => [
@@ -66,10 +66,20 @@ return [
          'badge' => 'DrayTek', 'title' => 'Secure connectivity, everywhere',
          'body' => 'VPN-ready routers and firewalls for branches and growing teams.',
          'cta' => ['View routers', '/products?brand=draytek']],
+        ['id' => 'acronis', 'label' => 'Cyber Protection', 'side' => 'right', 'tone' => 'light', 'objX' => 30,
+         't' => [22, 23.2, 27.0, 27.6], 'vh' => [70, 200, 40],
+         'badge' => 'Acronis', 'title' => 'Complete backup & cyber protection',
+         'body' => 'All-in-one cloud backup, disaster recovery, and AI-powered anti-ransomware for endpoints, servers, and NAS.',
+         'cta' => ['View Acronis solutions', '/products?brand=acronis']],
         ['id' => 'software', 'label' => 'SYNALYZE', 'side' => 'left', 'tone' => 'light', 'objX' => 70,
-         't' => [22, 24, 27.166, 27.166], 'vh' => [80, 200, 0],
+         't' => [27.6, 28.8, 32.6, 33.2], 'vh' => [70, 200, 40],
          'badge' => 'SYNALYZE', 'title' => 'See every file event instantly',
          'body' => 'SYNALYZE turns NAS logs into real-time alerts and audit-ready reports.',
-         'cta' => ['Book a demo', 'https://www.synalyze.net/']],
+         'cta' => ['View SYNALYZE solutions', '/products?brand=synalyze']],
+        ['id' => 'vaultnx', 'label' => 'VaultNX', 'side' => 'left', 'tone' => 'light', 'objX' => 70,
+         't' => [33.2, 34.5, 38.9, 38.9], 'vh' => [80, 200, 0],
+         'badge' => 'VaultNX', 'title' => 'Local-first encrypted NAS vault',
+         'body' => 'Per-file AES-256 authenticated encryption over SMB with zero cloud subscriptions required.',
+         'cta' => ['View VaultNX solutions', '/products?brand=vaultnx']],
     ],
 ];
