@@ -53,6 +53,10 @@ class SettingController {
             'footer_partner_cta_href'    => Setting::get('footer_partner_cta_href', '/reseller-register'),
             'footer_support_label'       => Setting::get('footer_support_label', 'Support'),
             'footer_support_href'        => Setting::get('footer_support_href', '/contact'),
+            'footer_privacy_label'       => Setting::get('footer_privacy_label', 'Privacy Policy'),
+            'footer_privacy_href'        => Setting::get('footer_privacy_href', '/privacy-policy'),
+            'footer_terms_label'         => Setting::get('footer_terms_label', 'Terms of Use'),
+            'footer_terms_href'          => Setting::get('footer_terms_href', '/terms-of-use'),
             'footer_company_links'       => $decodeFooterList('footer_company_links', $footerDefaults['company']),
             'footer_solutions_links'     => $decodeFooterList('footer_solutions_links', $footerDefaults['solutions']),
         ];
@@ -127,6 +131,10 @@ class SettingController {
             'footer_partner_cta_href',
             'footer_support_label',
             'footer_support_href',
+            'footer_privacy_label',
+            'footer_privacy_href',
+            'footer_terms_label',
+            'footer_terms_href',
         ];
         foreach ($footerButtonKeys as $fk) {
             Setting::set($fk, trim((string)$req->post($fk, '')));

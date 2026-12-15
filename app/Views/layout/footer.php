@@ -31,6 +31,10 @@ $partnerCtaLabel   = trim((string) Setting::get('footer_partner_cta_label', 'Bec
 $partnerCtaHref    = trim((string) Setting::get('footer_partner_cta_href', '/reseller-register'));
 $supportLinkLabel  = trim((string) Setting::get('footer_support_label', 'Support'));
 $supportLinkHref   = trim((string) Setting::get('footer_support_href', '/contact'));
+$privacyLinkLabel  = trim((string) Setting::get('footer_privacy_label', 'Privacy Policy'));
+$privacyLinkHref   = trim((string) Setting::get('footer_privacy_href', '/privacy-policy'));
+$termsLinkLabel    = trim((string) Setting::get('footer_terms_label', 'Terms of Use'));
+$termsLinkHref     = trim((string) Setting::get('footer_terms_href', '/terms-of-use'));
 ?>
 <footer id="contact" class="footer">
   <!-- Top Pre-Footer CTA -->
@@ -146,6 +150,12 @@ $supportLinkHref   = trim((string) Setting::get('footer_support_href', '/contact
         <p class="m-0 text-slate-400">© <?= date('Y') ?> Active Solutions. All rights reserved.</p>
         <div class="footer-bottom-links">
           <span>Value Added Distributor · Sri Lanka</span>
+          <?php if ($privacyLinkLabel !== ''): ?>
+            <a href="<?= e(footer_link_href($privacyLinkHref)) ?>"><?= e($privacyLinkLabel) ?></a>
+          <?php endif; ?>
+          <?php if ($termsLinkLabel !== ''): ?>
+            <a href="<?= e(footer_link_href($termsLinkHref)) ?>"><?= e($termsLinkLabel) ?></a>
+          <?php endif; ?>
           <?php if ($supportLinkLabel !== ''): ?>
             <a href="<?= e(footer_link_href($supportLinkHref)) ?>"><?= e($supportLinkLabel) ?></a>
           <?php endif; ?>

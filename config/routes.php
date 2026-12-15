@@ -17,6 +17,8 @@ return [
     ['POST', '/contact',           'ContactController',    'store'],
     ['GET',  '/reseller-register', 'ResellerController',   'index'],
     ['POST', '/reseller-register', 'ResellerController',   'store'],
+    ['GET',  '/privacy-policy',    'LegalController',      'privacyPolicy'],
+    ['GET',  '/terms-of-use',      'LegalController',      'termsOfUse'],
 
     // Admin Portal
     ['GET',  '/admin/login',             'Admin\AuthController',      'showLogin'],
@@ -40,6 +42,8 @@ return [
     ['POST', '/admin/about/update',      'Admin\AboutController',     'update'],
     ['GET',  '/admin/services',          'Admin\ServiceController',   'edit'],
     ['POST', '/admin/services/update',   'Admin\ServiceController',   'update'],
+    ['GET',  '/admin/legal',             'Admin\LegalController',     'edit'],
+    ['POST', '/admin/legal/update',      'Admin\LegalController',     'update'],
     ['GET',  '/admin/careers',                'Admin\CareerController', 'index'],
     ['GET',  '/admin/careers/create',         'Admin\CareerController', 'create'],
     ['POST', '/admin/careers/store',          'Admin\CareerController', 'store'],

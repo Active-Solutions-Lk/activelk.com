@@ -270,6 +270,10 @@ $currentUri = (new \Src\Request())->path();
           <?= icon('bulb') ?>
           <span>Careers</span>
         </a>
+        <a href="<?= url('/admin/legal') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/legal') ? 'is-active' : '' ?>">
+          <?= icon('shield') ?>
+          <span>Legal Pages</span>
+        </a>
         <a href="<?= url('/admin/settings') ?>" class="admin-nav-item <?= str_starts_with($currentUri, '/admin/settings') ? 'is-active' : '' ?>">
           <?= icon('headset') ?>
           <span>Site Settings</span>

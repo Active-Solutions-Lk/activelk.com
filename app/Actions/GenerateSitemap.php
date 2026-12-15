@@ -16,6 +16,8 @@ class GenerateSitemap {
             '/services',
             '/products',
             '/contact',
+            '/privacy-policy',
+            '/terms-of-use',
         ];
 
         try {

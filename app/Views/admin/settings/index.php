@@ -358,14 +358,40 @@ ob_start();
 
       <div class="settings-row-2">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_support_label">Bottom Bar Link Label</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_support_label">Bottom Bar Support Label</label>
           <input type="text" id="footer_support_label" name="footer_support_label" value="<?= e($settings['footer_support_label'] ?? '') ?>"
                  placeholder="Support" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_support_href">Bottom Bar Link URL</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_support_href">Bottom Bar Support URL</label>
           <input type="text" id="footer_support_href" name="footer_support_href" value="<?= e($settings['footer_support_href'] ?? '') ?>"
                  placeholder="/contact" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_privacy_label">Bottom Bar Privacy Policy Label</label>
+          <input type="text" id="footer_privacy_label" name="footer_privacy_label" value="<?= e($settings['footer_privacy_label'] ?? '') ?>"
+                 placeholder="Privacy Policy" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_privacy_href">Bottom Bar Privacy Policy URL</label>
+          <input type="text" id="footer_privacy_href" name="footer_privacy_href" value="<?= e($settings['footer_privacy_href'] ?? '') ?>"
+                 placeholder="/privacy-policy" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+      </div>
+
+      <div class="settings-row-2">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_terms_label">Bottom Bar Terms of Use Label</label>
+          <input type="text" id="footer_terms_label" name="footer_terms_label" value="<?= e($settings['footer_terms_label'] ?? '') ?>"
+                 placeholder="Terms of Use" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-600 mb-1.5" for="footer_terms_href">Bottom Bar Terms of Use URL</label>
+          <input type="text" id="footer_terms_href" name="footer_terms_href" value="<?= e($settings['footer_terms_href'] ?? '') ?>"
+                 placeholder="/terms-of-use" class="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs font-inherit">
         </div>
       </div>
 
