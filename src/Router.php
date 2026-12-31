@@ -20,8 +20,13 @@ class Router {
 
             $params = $this->match($pattern, $reqPath);
             if ($params !== false) {
-                // Prepend App\Controllers\ if not fully qualified
-                $controllerClass = strpos($target, '\\') !== false ? $target : "App\\Controllers\\{$target}";
+                // Normalize controller class name
+                $target = ltrim($target, '\\');
+                if (str_starts_with($target, 'App\\Controllers\\')) {
+                    $controllerClass = $target;
+                } else {
+                    $controllerClass = "App\\Controllers\\{$target}";
+                }
                 
                 if (!class_exists($controllerClass)) {
                     $res = new Response();

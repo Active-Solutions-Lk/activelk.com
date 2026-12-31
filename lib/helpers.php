@@ -78,11 +78,12 @@ if (!function_exists('url')) {
     function url(string $path = ''): string {
         $baseUrl = rtrim((string) config('app.url', ''), '/');
         
-        // Auto-detect dynamic host and scheme if accessed via LAN IP / other device
+        // Auto-detect dynamic host, scheme, and base path from the current request
         if (!empty($_SERVER['HTTP_HOST'])) {
             $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
-            $parsed = parse_url($baseUrl);
-            $basePath = isset($parsed['path']) ? rtrim($parsed['path'], '/') : '';
+            $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+            $baseDir = rtrim(str_replace('\\', '/', dirname($scriptName)), '/');
+            $basePath = preg_replace('#/public$#', '', $baseDir);
             $baseUrl = $scheme . $_SERVER['HTTP_HOST'] . $basePath;
         }
 
@@ -142,6 +143,95 @@ if (!function_exists('icon')) {
             'sparkle' => '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>'
         ];
         $path = $icons[$name] ?? '<circle cx="12" cy="12" r="10"/>';
-        return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $path . '</svg>';
+        return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $path . '</svg>';
+    }
+}
+
+if (!function_exists('social_links')) {
+    /**
+     * Returns configured company social media links with SVG paths.
+     */
+    function social_links(): array {
+        $items = [
+            [
+                'key'   => 'social_linkedin',
+                'label' => 'LinkedIn',
+                'href'  => \App\Models\Setting::get('social_linkedin', 'https://lk.linkedin.com/company/active-solutions-sri-lanka'),
+                'svg'   => '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+            ],
+            [
+                'key'   => 'social_facebook',
+                'label' => 'Facebook',
+                'href'  => \App\Models\Setting::get('social_facebook', 'https://www.facebook.com/activelk/'),
+                'svg'   => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+            ],
+            [
+                'key'   => 'social_instagram',
+                'label' => 'Instagram',
+                'href'  => \App\Models\Setting::get('social_instagram', 'https://www.instagram.com/activesolutionssl/'),
+                'svg'   => '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+            ],
+            [
+                'key'   => 'social_youtube',
+                'label' => 'YouTube',
+                'href'  => \App\Models\Setting::get('social_youtube', ''),
+                'svg'   => '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/>',
+            ],
+            [
+                'key'   => 'social_x',
+                'label' => 'X (Twitter)',
+                'href'  => \App\Models\Setting::get('social_x', ''),
+                'svg'   => '<path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>',
+            ],
+        ];
+
+        return array_values(array_filter($items, static fn(array $item): bool => trim((string) $item['href']) !== ''));
+    }
+}
+
+if (!function_exists('footer_link_href')) {
+    /**
+     * Resolves an internal path or external URL for footer links.
+     */
+    function footer_link_href(string $href): string {
+        $href = trim($href);
+        if (
+            $href === ''
+            || str_starts_with($href, '#')
+            || str_starts_with($href, 'http://')
+            || str_starts_with($href, 'https://')
+            || str_starts_with($href, 'mailto:')
+            || str_starts_with($href, 'tel:')
+        ) {
+            return $href !== '' ? $href : '#';
+        }
+        return url($href);
+    }
+}
+
+if (!function_exists('footer_default_links')) {
+    /**
+     * Default link lists for the footer Company and Solutions columns.
+     */
+    function footer_default_links(): array {
+        return [
+            'company' => [
+                ['label' => 'Home', 'href' => '/', 'external' => false],
+                ['label' => 'About Us', 'href' => '/about', 'external' => false],
+                ['label' => 'Careers', 'href' => '/careers', 'external' => false],
+                ['label' => 'Services & Support', 'href' => '/services', 'external' => false],
+                ['label' => 'Products Catalog', 'href' => '/products', 'external' => false],
+                ['label' => 'Re-Seller Register', 'href' => '/reseller-register', 'external' => false],
+                ['label' => 'Contact Us', 'href' => '/contact', 'external' => false],
+            ],
+            'solutions' => [
+                ['label' => 'Storage (Synology NAS)', 'href' => '/products?brand=synology', 'external' => false],
+                ['label' => 'Switching (BDCOM)', 'href' => '/products?brand=bdcom', 'external' => false],
+                ['label' => 'Routing (DrayTek)', 'href' => '/products?brand=draytek', 'external' => false],
+                ['label' => 'Backup & Security (Acronis)', 'href' => '/products?brand=acronis', 'external' => false],
+                ['label' => 'NAS Log Analytics (SYNALYZE) ↗', 'href' => 'https://www.synalyze.net/', 'external' => true],
+                ['label' => 'Encrypted NAS Vault (VaultNX) ↗', 'href' => 'https://www.vaultnx.com/', 'external' => true],
+            ],
+        ];
     }
 }

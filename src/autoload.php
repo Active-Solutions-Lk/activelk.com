@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 spl_autoload_register(function ($class) {
     $prefixes = [
-        'App\\' => dirname(__DIR__) . '/app/',
-        'Src\\' => dirname(__DIR__) . '/src/',
+        'App\\'                => dirname(__DIR__) . '/app/',
+        'Src\\'                => dirname(__DIR__) . '/src/',
+        'PHPMailer\\PHPMailer\\' => dirname(__DIR__) . '/lib/PHPMailer/src/',
     ];
 
     foreach ($prefixes as $prefix => $baseDir) {

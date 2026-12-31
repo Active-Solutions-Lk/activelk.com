@@ -7,6 +7,38 @@ import { initCounters } from './modules/counters.js';
 import { initThreeHero } from './modules/three-scene.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Global Mobile Navigation Toggle (all pages)
+  const topbar = document.getElementById('topbar');
+  const navToggle = document.querySelector('.nav-toggle');
+  if (topbar && navToggle) {
+    const closeNav = () => {
+      topbar.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = topbar.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (topbar.classList.contains('is-open') && !e.target.closest('#topbar')) {
+        closeNav();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && topbar.classList.contains('is-open')) {
+        closeNav();
+      }
+    });
+
+    topbar.querySelectorAll('.mainnav a').forEach((link) => {
+      link.addEventListener('click', closeNav);
+    });
+  }
+
   // 1. Lenis smooth scroll & GSAP synchronization
   initLenis();
 

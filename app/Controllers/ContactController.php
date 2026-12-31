@@ -40,22 +40,18 @@ class ContactController {
         $cleanData = $validation['clean'];
 
         try {
-            // 3. Save Lead via Action
+            // 3. Save Lead to database
             (new SaveContactLead())->handle($cleanData);
-            // 4. Send Email / Alert via Action
-            (new SendContactEmail())->handle($cleanData);
-
-            return json([
-                'status'  => 'success',
-                'message' => 'Thank you for reaching out! Our technology consultants will connect with you shortly.'
-            ]);
         } catch (\Throwable $e) {
-            // Fallback: log regardless
-            (new SendContactEmail())->handle($cleanData);
-            return json([
-                'status'  => 'success',
-                'message' => 'Thank you! Your message was received.'
-            ]);
+            // Continue so email & fallback log still capture the lead even if DB is unavailable
         }
+
+        // 4. Send Email + log to storage/logs/leads.log
+        (new SendContactEmail())->handle($cleanData);
+
+        return json([
+            'status'  => 'success',
+            'message' => 'Thank you for reaching out! Our technology consultants will connect with you shortly.'
+        ]);
     }
 }

@@ -11,17 +11,23 @@ class GenerateSitemap {
         $baseUrl = rtrim((string) config('app.url', 'http://localhost'), '/');
         $urls = [
             '/',
-            '/solutions',
-            '/projects',
+            '/about',
+            '/careers',
+            '/services',
+            '/products',
             '/contact',
+            '/privacy-policy',
+            '/terms-of-use',
         ];
 
-        // Dynamic solutions
-        $solutions = Solution::getActiveSolutions();
-        foreach ($solutions as $s) {
-            if (($s['id'] ?? '') !== 'intro') {
-                $urls[] = '/solutions/' . $s['id'];
+        try {
+            foreach (\App\Models\CareerPost::getActive() as $career) {
+                if (!empty($career['slug'])) {
+                    $urls[] = '/careers/' . $career['slug'];
+                }
             }
+        } catch (\Throwable $e) {
+            // Skip dynamic career URLs if DB is unavailable
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

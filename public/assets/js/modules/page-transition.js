@@ -19,6 +19,15 @@ export function initPageTransitions() {
     },
   });
 
+  // Reset overlay when restored from browser back/forward cache (bfcache)
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      gsap.killTweensOf(overlay);
+      gsap.set(overlay, { scaleY: 0 });
+      overlay.style.pointerEvents = 'none';
+    }
+  });
+
   // Intercept local navigational links
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a');
